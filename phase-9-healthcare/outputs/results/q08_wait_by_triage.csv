@@ -1,0 +1,5 @@
+TriageLevel,Admissions,AvgWaitMinutes,MaxWaitMinutes
+Low,880,164.42,403
+Medium,1395,117.77,306
+High,841,72.88,208
+Critical,384,47.02,166

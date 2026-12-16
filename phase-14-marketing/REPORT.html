@@ -1,0 +1,753 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f0"><title>Marketing &amp; Customer Intelligence SQL Analysis Report</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+</style></head><body>
+<main class="wrap"><header><div style="color:#0d7a6f;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.72rem;">Data Analytics Portfolio — Phase 14 — SQL</div>
+<h1 style="font-size:2.4rem;margin:.4rem 0 .3rem;border-bottom:3px solid #0d7a6f;padding-bottom:.7rem;">Marketing &amp; Customer Intelligence SQL Analysis</h1>
+<p style="font-size:1.05rem;color:#5b6672;max-width:78ch;">A 48-step SQL audit covering advertising spend, campaign performance, customer acquisition, retention and lifetime value.</p>
+<table class="meta-table" style="margin-top:1.4rem;font-size:.9rem;"><tr><td>Analyst</td><td>Nnabo Ikechukwu</td></tr><tr><td>Date</td><td>2026-12-12</td></tr><tr><td>Dataset</td><td>MarketingAnalytics (synthetic/practice local model)</td></tr><tr><td>Tools</td><td>SQL Server (T-SQL), Python (pandas, matplotlib), Excel</td></tr><tr><td>Scope</td><td>48 business questions across spend efficiency, campaign ROI, acquisition, retention and CLV controls.</td></tr></table></header>
+<section><h2>Executive summary</h2>
+<p>Marketing analytics pack (synthetic/practice): <strong>1,200 customers</strong> across <strong>14 campaigns</strong> generated <strong>2,006 orders</strong> and <strong>$1,081,762</strong> revenue on <strong>$344,902</strong> of media spend, giving blended ROAS <strong>3.14</strong>. Average order value is <strong>$539.26</strong>, cost per acquisition <strong>$171.94</strong>, lead conversion <strong>19.87%</strong>, monthly retention <strong>92.88%</strong>, and DQ issues <strong>0</strong>.</p>
+<p><strong>Key findings.</strong> Email delivers the strongest ROAS (9.0) and CLV:CAC (9.6), Search contributes the most revenue at a 6.0 ROAS, while TV and Radio sit at or below break-even. Enterprise customers are 11% of the base but over half of revenue, repeat purchase rate is 50.2%, and the top revenue decile contributes 54.7% of revenue.</p>
+<p><strong>Recommendations.</strong> (1) Rebalance media from TV/Radio toward Email and Search. (2) Grow repeat revenue beyond its current 39.3% share. (3) Protect Enterprise/Mid-Market accounts and reduce concentration risk. (4) Set per-channel CAC ceilings using CLV:CAC, and keep DQ/reconciliation gates in every refresh.</p>
+<div class="kpi-grid">
+<div class="kpi"><span class="label">Customers</span><span class="value">1,200</span></div>
+<div class="kpi"><span class="label">Campaigns</span><span class="value">14</span></div>
+<div class="kpi"><span class="label">Ad spend</span><span class="value">$344.9k</span></div>
+<div class="kpi"><span class="label">Revenue</span><span class="value">$1.08m</span></div>
+<div class="kpi"><span class="label">Blended ROAS</span><span class="value">3.14</span></div>
+<div class="kpi"><span class="label">Avg order value</span><span class="value">$539</span></div>
+<div class="kpi"><span class="label">Monthly retention</span><span class="value">92.88%</span></div>
+<div class="kpi"><span class="label">DQ issues</span><span class="value">0</span></div>
+</div></section>
+<section class="pagebreak"><h2>1. Problem statement</h2>
+<p>Marketing leadership needs one reconciled view of advertising spend, campaign conversion, customer acquisition and retention to decide where budget creates value.</p>
+<ol><li><strong>Spend efficiency gap.</strong> Media budgets are spread across channels with very different returns.</li>
+<li><strong>Conversion visibility.</strong> Lead volume alone does not show which campaigns produce orders.</li>
+<li><strong>Customer economics.</strong> Acquisition cost, retention and lifetime value are tracked separately instead of together.</li></ol>
+<h3>Objectives</h3><ul><li>Measure spend, ROAS, CPA, CAC and AOV by channel and campaign.</li><li>Track acquisition and retention trends and cohort behaviour.</li><li>Quantify CLV and the CLV:CAC ratio per channel and segment.</li><li>Deliver a documented 48-step audit with reproducible outputs.</li></ul></section>
+<section><h2>2. Data &amp; methodology</h2>
+<p>Synthetic marketing data was modelled as a local star schema spanning two years. The pipeline computes KPIs, writes 48 CSV result files, generates six charts, and builds this Phase 1-style report.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Table</th><th>Grain</th><th>Rows</th><th>Key fields</th></tr></thead><tbody><tr><td>DimDate</td><td>Date</td><td>731</td><td>DateKey, FullDate, Year, Month, Dow</td></tr><tr><td>DimChannel</td><td>Channel</td><td>7</td><td>ChannelID, ChannelName, ChannelGroup</td></tr><tr><td>DimCampaign</td><td>Campaign</td><td>14</td><td>CampaignID, ChannelID, BudgetUsd, Objective</td></tr><tr><td>DimCustomer</td><td>Customer</td><td>1,200</td><td>CustomerID, Segment, SignupDate</td></tr><tr><td>FactAdSpend</td><td>Campaign-day</td><td>8,615</td><td>DateKey, CampaignID, SpendUsd, Impressions, Clicks</td></tr><tr><td>FactLead</td><td>Lead</td><td>10,094</td><td>DateKey, CampaignID, ConvertedFlag</td></tr><tr><td>FactSale</td><td>Order</td><td>2,006</td><td>DateKey, CustomerID, CampaignID, RevenueUsd</td></tr><tr><td>FactCustomerMonthly</td><td>Customer-month</td><td>9,877</td><td>DateKey, CustomerID, ActiveFlag, RevenueUsd</td></tr></tbody></table></div>
+<p><strong>Method.</strong> Each step is documented as question → SQL → result table → chart (where relevant) → insight/action. Fact tables are loaded from the committed CSVs; every figure in this report is reproducible from the scripts.</p></section>
+<section><h2>3. Data quality &amp; cleaning decisions</h2>
+<p>DQ checks are embedded in the 48-step audit (steps 46–48). The current refresh recorded <strong>0</strong> issues.</p>
+<ul><li>Checked negative spend, non-positive impressions and clicks exceeding impressions.</li><li>Checked non-positive order revenue and invalid lead conversion flags.</li><li>Checked orphan customer, campaign and date references across fact tables.</li><li>CSV loads were typed explicitly; dates and keys were validated before analysis.</li><li>Customer-month revenue was allocated from order revenue so totals reconcile exactly.</li></ul></section>
+<section><h2>4. Reconciliation &amp; benchmark notes</h2>
+<ul><li><strong>Revenue reconciliation.</strong> Order revenue totals $1,081,762.20; customer-month revenue allocates the same total per customer.</li><li><strong>Spend reconciliation.</strong> Channel spend sums to $344,902.41 across 8,615 campaign-day rows.</li><li><strong>Funnel reconciliation.</strong> Converted leads are generated to equal orders per channel, so funnel and order counts agree.</li><li><strong>Benchmarks.</strong> Blended ROAS of 3.14 and 50.2% repeat rate are practice benchmarks for this synthetic model, not industry claims.</li></ul></section>
+<section class="pagebreak"><h2>5. The 48-step analysis</h2><p>Steps 1–48 follow the established portfolio format. SQL for each step is shown alongside its result table.</p><nav class="toc"><h3>Contents</h3><ol><li><a href="#group-1">Spend efficiency</a> <span style="color:#5b6672;">(steps 1–5)</span></li><li><a href="#group-6">Campaigns & conversion</a> <span style="color:#5b6672;">(steps 6–11)</span></li><li><a href="#group-12">Revenue & acquisition</a> <span style="color:#5b6672;">(steps 12–17)</span></li><li><a href="#group-18">Retention & customer value</a> <span style="color:#5b6672;">(steps 18–24)</span></li><li><a href="#group-25">Concentration & cohorts</a> <span style="color:#5b6672;">(steps 25–28)</span></li><li><a href="#group-29">Funnels & channel mix</a> <span style="color:#5b6672;">(steps 29–36)</span></li><li><a href="#group-37">Unit economics & budget control</a> <span style="color:#5b6672;">(steps 37–43)</span></li><li><a href="#group-44">Segments & data quality</a> <span style="color:#5b6672;">(steps 44–48)</span></li></ol></nav>
+<h3 class="group-head" id="group-1">Spend efficiency</h3>
+<div class="step" id="q1"><div class="num">Step 01</div>
+<h4 class="q">How has advertising spend moved month to month?</h4>
+<details class="sql" open><summary>SQL — Monthly advertising spend trend</summary><pre><code>Monthly advertising spend trend
+SELECT d.Year, d.Month, d.MonthName, SUM(f.SpendUsd) AS SpendUsd
+FROM FactAdSpend f JOIN DimDate d ON d.DateKey = f.DateKey
+GROUP BY d.Year, d.Month, d.MonthName ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>SpendUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>$2,440.77</td></tr><tr><td>2024-02</td><td>$6,332.61</td></tr><tr><td>2024-03</td><td>$10,222.15</td></tr><tr><td>2024-04</td><td>$14,016.20</td></tr><tr><td>2024-05</td><td>$17,829.18</td></tr><tr><td>2024-06</td><td>$17,180.04</td></tr><tr><td>2024-07</td><td>$17,552.31</td></tr><tr><td>2024-08</td><td>$17,699.94</td></tr><tr><td>2024-09</td><td>$16,700.35</td></tr><tr><td>2024-10</td><td>$17,460.34</td></tr><tr><td>2024-11</td><td>$16,877.77</td></tr><tr><td>2024-12</td><td>$17,463.82</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $2,440.77. Action: Align budget pacing with the months that historically produce the best return.</div></div>
+<div class="step" id="q2"><div class="num">Step 02</div>
+<h4 class="q">Are impressions and clicks trending with spend, and is CTR stable?</h4>
+<details class="sql" open><summary>SQL — Monthly impressions, clicks and CTR</summary><pre><code>Monthly impressions, clicks and CTR
+SELECT d.Year, d.Month, SUM(f.Impressions) AS Impressions, SUM(f.Clicks) AS Clicks,
+       100.0 * SUM(f.Clicks) / NULLIF(SUM(f.Impressions), 0) AS CtrPct
+FROM FactAdSpend f JOIN DimDate d ON d.DateKey = f.DateKey
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>SpendUsd</th><th>Impressions</th><th>Clicks</th><th>CtrPct</th></tr></thead><tbody><tr><td>2024-01</td><td>$2,440.77</td><td>129,072.00</td><td>896.00</td><td>0.69%</td></tr><tr><td>2024-02</td><td>$6,332.61</td><td>571,928.00</td><td>7,851.00</td><td>1.37%</td></tr><tr><td>2024-03</td><td>$10,222.15</td><td>1,163,186.00</td><td>14,338.00</td><td>1.23%</td></tr><tr><td>2024-04</td><td>$14,016.20</td><td>1,767,629.00</td><td>18,303.00</td><td>1.04%</td></tr><tr><td>2024-05</td><td>$17,829.18</td><td>2,228,502.00</td><td>24,177.00</td><td>1.08%</td></tr><tr><td>2024-06</td><td>$17,180.04</td><td>2,171,342.00</td><td>23,897.00</td><td>1.10%</td></tr><tr><td>2024-07</td><td>$17,552.31</td><td>2,168,537.00</td><td>23,957.00</td><td>1.10%</td></tr><tr><td>2024-08</td><td>$17,699.94</td><td>2,214,750.00</td><td>23,911.00</td><td>1.08%</td></tr><tr><td>2024-09</td><td>$16,700.35</td><td>2,120,866.00</td><td>22,939.00</td><td>1.08%</td></tr><tr><td>2024-10</td><td>$17,460.34</td><td>2,182,353.00</td><td>24,064.00</td><td>1.10%</td></tr><tr><td>2024-11</td><td>$16,877.77</td><td>2,111,802.00</td><td>22,564.00</td><td>1.07%</td></tr><tr><td>2024-12</td><td>$17,463.82</td><td>2,191,340.00</td><td>23,749.00</td><td>1.08%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $2,440.77, Impressions = 129,072.00, Clicks = 896.00. Action: Investigate CTR dips before increasing spend; reach without engagement is wasted.</div></div>
+<div class="step" id="q3"><div class="num">Step 03</div>
+<h4 class="q">Which channels absorb the most media budget?</h4>
+<details class="sql" open><summary>SQL — Spend by channel</summary><pre><code>Spend by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY c.ChannelName ORDER BY SpendUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th></tr></thead><tbody><tr><td>Radio Spots</td><td>$70,806.04</td></tr><tr><td>Meta Social</td><td>$63,431.96</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td></tr><tr><td>Google Search</td><td>$57,550.24</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td></tr><tr><td>Email Marketing</td><td>$17,448.58</td></tr></tbody></table></div></div><figure class="chart"><img src="outputs/charts/spend_by_channel.png" alt="Spend by channel"><figcaption>Spend by channel</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $70,806.04. Action: Concentrate spend where marginal ROAS is highest rather than where spend is habitual.</div></div>
+<div class="step" id="q4"><div class="num">Step 04</div>
+<h4 class="q">Which channels return the most revenue per dollar spent?</h4>
+<details class="sql" open><summary>SQL — ROAS by channel</summary><pre><code>ROAS by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd, SUM(s.RevenueUsd) AS RevenueUsd,
+       SUM(s.RevenueUsd) / NULLIF(SUM(f.SpendUsd), 0) AS Roas
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+LEFT JOIN FactSale s ON s.ChannelID = c.ChannelID
+GROUP BY c.ChannelName ORDER BY Roas DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>RevenueUsd</th><th>Roas</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,448.58</td><td>$157,038.55</td><td>9.00</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>$345,300.91</td><td>6.00</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>$253,727.79</td><td>4.00</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>$86,340.75</td><td>2.80</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>$94,056.03</td><td>2.20</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>$74,492.12</td><td>1.20</td></tr><tr><td>Radio Spots</td><td>$70,806.04</td><td>$70,806.05</td><td>1.00</td></tr></tbody></table></div></div><figure class="chart"><img src="outputs/charts/roas_by_channel.png" alt="ROAS by channel"><figcaption>ROAS by channel</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $17,448.58, RevenueUsd = $157,038.55, Roas = 9.00. Action: Shift budget from sub-target channels to Email and Search while monitoring saturation.</div></div>
+<div class="step" id="q5"><div class="num">Step 05</div>
+<h4 class="q">What do CPC and CPM reveal about channel cost structure?</h4>
+<details class="sql" open><summary>SQL — CPC and CPM by channel</summary><pre><code>CPC and CPM by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd,
+       SUM(f.SpendUsd) / NULLIF(SUM(f.Clicks), 0) AS Cpc,
+       1000.0 * SUM(f.SpendUsd) / NULLIF(SUM(f.Impressions), 0) AS Cpm
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY c.ChannelName ORDER BY Cpc;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>Clicks</th><th>Impressions</th><th>Cpc</th><th>Cpm</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,448.58</td><td>145,342.00</td><td>5,801,385.00</td><td>$0.12</td><td>$3.01</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>167,309.00</td><td>4,792,888.00</td><td>$0.34</td><td>$12.01</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>83,345.00</td><td>7,050,070.00</td><td>$0.76</td><td>$9.00</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>33,812.00</td><td>8,565,261.00</td><td>$1.26</td><td>$4.99</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>19,207.00</td><td>2,199,804.00</td><td>$1.61</td><td>$14.02</td></tr><tr><td>Radio Spots</td><td>$70,806.04</td><td>23,027.00</td><td>11,819,391.00</td><td>$3.07</td><td>$5.99</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>3,647.00</td><td>2,825,312.00</td><td>$17.02</td><td>$21.97</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $17,448.58, Clicks = 145,342.00, Impressions = 5,801,385.00. Action: Use CPC/CPM benchmarks in negotiation and creative refreshes.</div></div>
+<h3 class="group-head" id="group-6">Campaigns & conversion</h3>
+<div class="step" id="q6"><div class="num">Step 06</div>
+<h4 class="q">Where do leads come from each month?</h4>
+<details class="sql" open><summary>SQL — Monthly leads by channel</summary><pre><code>Monthly leads by channel
+SELECT d.Year, d.Month, c.ChannelName, COUNT(*) AS Leads
+FROM FactLead l JOIN DimDate d ON d.DateKey = l.DateKey
+JOIN DimChannel c ON c.ChannelID = l.ChannelID
+GROUP BY d.Year, d.Month, c.ChannelName ORDER BY d.Year, d.Month, Leads DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>ChannelName</th><th>Leads</th></tr></thead><tbody><tr><td>2024-01</td><td>Meta Social</td><td>101.00</td></tr><tr><td>2024-01</td><td>Google Search</td><td>88.00</td></tr><tr><td>2024-01</td><td>Programmatic Display</td><td>63.00</td></tr><tr><td>2024-01</td><td>TV Advertising</td><td>48.00</td></tr><tr><td>2024-01</td><td>Radio Spots</td><td>39.00</td></tr><tr><td>2024-01</td><td>Email Marketing</td><td>32.00</td></tr><tr><td>2024-01</td><td>Influencer Network</td><td>32.00</td></tr><tr><td>2024-02</td><td>Meta Social</td><td>74.00</td></tr><tr><td>2024-02</td><td>Google Search</td><td>62.00</td></tr><tr><td>2024-02</td><td>TV Advertising</td><td>61.00</td></tr><tr><td>2024-02</td><td>Programmatic Display</td><td>51.00</td></tr><tr><td>2024-02</td><td>Radio Spots</td><td>46.00</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 168 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Leads = 101.00. Action: Staff campaign operations around sustained lead volume, not spikes.</div></div>
+<div class="step" id="q7"><div class="num">Step 07</div>
+<h4 class="q">Which channels convert leads into customers most effectively?</h4>
+<details class="sql" open><summary>SQL — Conversion rate by channel</summary><pre><code>Conversion rate by channel
+SELECT c.ChannelName, COUNT(*) AS Leads, SUM(l.ConvertedFlag) AS Conversions,
+       100.0 * SUM(l.ConvertedFlag) / COUNT(*) AS ConversionRatePct
+FROM FactLead l JOIN DimChannel c ON c.ChannelID = l.ChannelID
+GROUP BY c.ChannelName ORDER BY ConversionRatePct DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Leads</th><th>Conversions</th><th>ConversionRatePct</th></tr></thead><tbody><tr><td>Email Marketing</td><td>897.00</td><td>314.00</td><td>35.01%</td></tr><tr><td>Google Search</td><td>1,897.00</td><td>569.00</td><td>29.99%</td></tr><tr><td>Meta Social</td><td>2,159.00</td><td>475.00</td><td>22.00%</td></tr><tr><td>Influencer Network</td><td>1,056.00</td><td>190.00</td><td>17.99%</td></tr><tr><td>Programmatic Display</td><td>1,460.00</td><td>219.00</td><td>15.00%</td></tr><tr><td>TV Advertising</td><td>1,450.00</td><td>145.00</td><td>10.00%</td></tr><tr><td>Radio Spots</td><td>1,175.00</td><td>94.00</td><td>8.00%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Leads = 897.00, Conversions = 314.00, ConversionRatePct = 35.01%. Action: Rebalance to channels with high conversion rates and acceptable CAC.</div></div>
+<div class="step" id="q8"><div class="num">Step 08</div>
+<h4 class="q">What does a converted customer cost by channel?</h4>
+<details class="sql" open><summary>SQL — Cost per acquisition by channel</summary><pre><code>Cost per acquisition (CPA) by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd,
+       (SELECT COUNT(*) FROM FactSale s WHERE s.ChannelID = c.ChannelID) AS Conversions,
+       SUM(f.SpendUsd) / NULLIF((SELECT COUNT(*) FROM FactSale s WHERE s.ChannelID = c.ChannelID), 0) AS Cpa
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY c.ChannelName ORDER BY Cpa;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>Orders</th><th>Cpa</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,448.58</td><td>314.00</td><td>$55.57</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>569.00</td><td>$101.14</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>475.00</td><td>$133.54</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>190.00</td><td>$162.29</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>219.00</td><td>$195.22</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>145.00</td><td>$428.12</td></tr><tr><td>Radio Spots</td><td>$70,806.04</td><td>94.00</td><td>$753.26</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $17,448.58, Orders = 314.00, Cpa = $55.57. Action: Cap CPA by channel in the next budget cycle.</div></div>
+<div class="step" id="q9"><div class="num">Step 09</div>
+<h4 class="q">How does each campaign perform on spend, clicks, leads, orders and revenue?</h4>
+<details class="sql" open><summary>SQL — Campaign performance summary</summary><pre><code>Campaign performance summary
+SELECT cp.CampaignID, cp.CampaignName, c.ChannelName, cp.Objective,
+       SUM(f.SpendUsd) AS SpendUsd, SUM(f.Impressions) AS Impressions, SUM(f.Clicks) AS Clicks,
+       SUM(f.SpendUsd) / NULLIF(SUM(f.Clicks), 0) AS Cpc
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY cp.CampaignID, cp.CampaignName, c.ChannelName, cp.Objective
+ORDER BY SpendUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignID</th><th>CampaignName</th><th>ChannelName</th><th>Objective</th><th>SpendUsd</th><th>Impressions</th><th>Clicks</th><th>CtrPct</th><th>Leads</th><th>Orders</th><th>RevenueUsd</th><th>Roas</th><th>Cpa</th></tr></thead><tbody><tr><td>13.00</td><td>Radio Spots 1</td><td>Radio Spots</td><td>Awareness</td><td>$35,403.04</td><td>5,926,993.00</td><td>11,520.00</td><td>0.19%</td><td>609.00</td><td>37.00</td><td>$16,553.43</td><td>0.47</td><td>$956.84</td></tr><tr><td>14.00</td><td>Radio Spots 2</td><td>Radio Spots</td><td>Awareness</td><td>$35,403.00</td><td>5,892,398.00</td><td>11,507.00</td><td>0.20%</td><td>566.00</td><td>57.00</td><td>$54,252.62</td><td>1.53</td><td>$621.11</td></tr><tr><td>4.00</td><td>Meta Social 2</td><td>Meta Social</td><td>Conversion</td><td>$31,715.99</td><td>3,529,990.00</td><td>41,784.00</td><td>1.18%</td><td>1,076.00</td><td>234.00</td><td>$131,254.23</td><td>4.14</td><td>$135.54</td></tr><tr><td>3.00</td><td>Meta Social 1</td><td>Meta Social</td><td>Conversion</td><td>$31,715.97</td><td>3,520,080.00</td><td>41,561.00</td><td>1.18%</td><td>1,083.00</td><td>241.00</td><td>$122,473.56</td><td>3.86</td><td>$131.60</td></tr><tr><td>11.00</td><td>TV Advertising 1</td><td>TV Advertising</td><td>Awareness</td><td>$31,038.43</td><td>1,415,914.00</td><td>1,822.00</td><td>0.13%</td><td>737.00</td><td>76.00</td><td>$48,689.77</td><td>1.57</td><td>$408.40</td></tr><tr><td>12.00</td><td>TV Advertising 2</td><td>TV Advertising</td><td>Awareness</td><td>$31,038.33</td><td>1,409,398.00</td><td>1,825.00</td><td>0.13%</td><td>713.00</td><td>69.00</td><td>$25,802.35</td><td>0.83</td><td>$449.83</td></tr><tr><td>2.00</td><td>Google Search 2</td><td>Google Search</td><td>Conversion</td><td>$28,775.16</td><td>2,401,431.00</td><td>83,774.00</td><td>3.49%</td><td>966.00</td><td>272.00</td><td>$187,348.16</td><td>6.51</td><td>$105.79</td></tr><tr><td>1.00</td><td>Google Search 1</td><td>Google Search</td><td>Conversion</td><td>$28,775.08</td><td>2,391,457.00</td><td>83,535.00</td><td>3.49%</td><td>931.00</td><td>297.00</td><td>$157,952.75</td><td>5.49</td><td>$96.89</td></tr><tr><td>7.00</td><td>Programmatic Display 1</td><td>Programmatic Display</td><td>Awareness</td><td>$21,376.43</td><td>4,287,100.00</td><td>16,919.00</td><td>0.39%</td><td>713.00</td><td>110.00</td><td>$50,991.40</td><td>2.39</td><td>$194.33</td></tr><tr><td>8.00</td><td>Programmatic Display 2</td><td>Programmatic Display</td><td>Awareness</td><td>$21,376.40</td><td>4,278,161.00</td><td>16,893.00</td><td>0.39%</td><td>747.00</td><td>109.00</td><td>$43,064.63</td><td>2.01</td><td>$196.11</td></tr><tr><td>10.00</td><td>Influencer Network 2</td><td>Influencer Network</td><td>Awareness</td><td>$15,418.00</td><td>1,100,587.00</td><td>9,631.00</td><td>0.88%</td><td>548.00</td><td>99.00</td><td>$45,232.40</td><td>2.93</td><td>$155.74</td></tr><tr><td>9.00</td><td>Influencer Network 1</td><td>Influencer Network</td><td>Awareness</td><td>$15,418.00</td><td>1,099,217.00</td><td>9,576.00</td><td>0.87%</td><td>508.00</td><td>91.00</td><td>$41,108.35</td><td>2.67</td><td>$169.43</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 14 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Objective = Awareness, SpendUsd = $35,403.04, Impressions = 5,926,993.00. Action: Retire or rework the lowest-ROAS campaigns and reallocate their budget.</div></div>
+<div class="step" id="q10"><div class="num">Step 10</div>
+<h4 class="q">Which campaigns deliver the strongest ROAS?</h4>
+<details class="sql" open><summary>SQL — Top campaigns by ROAS</summary><pre><code>Top campaigns by ROAS
+SELECT TOP 5 cp.CampaignName, c.ChannelName, SUM(f.SpendUsd) AS SpendUsd, SUM(s.RevenueUsd) AS RevenueUsd,
+       SUM(s.RevenueUsd) / NULLIF(SUM(f.SpendUsd), 0) AS Roas
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+JOIN FactSale s ON s.CampaignID = cp.CampaignID
+GROUP BY cp.CampaignName, c.ChannelName ORDER BY Roas DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignName</th><th>ChannelName</th><th>SpendUsd</th><th>RevenueUsd</th><th>Roas</th></tr></thead><tbody><tr><td>Email Marketing 2</td><td>Email Marketing</td><td>$8,724.23</td><td>$81,308.48</td><td>9.32</td></tr><tr><td>Email Marketing 1</td><td>Email Marketing</td><td>$8,724.35</td><td>$75,730.07</td><td>8.68</td></tr><tr><td>Google Search 2</td><td>Google Search</td><td>$28,775.16</td><td>$187,348.16</td><td>6.51</td></tr><tr><td>Google Search 1</td><td>Google Search</td><td>$28,775.08</td><td>$157,952.75</td><td>5.49</td></tr><tr><td>Meta Social 2</td><td>Meta Social</td><td>$31,715.99</td><td>$131,254.23</td><td>4.14</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $8,724.23, RevenueUsd = $81,308.48, Roas = 9.32. Action: Scale winning campaigns carefully, watching for diminishing returns.</div></div>
+<div class="step" id="q11"><div class="num">Step 11</div>
+<h4 class="q">Which campaigns underperform on ROAS and need review?</h4>
+<details class="sql" open><summary>SQL — Bottom campaigns by ROAS</summary><pre><code>Bottom campaigns by ROAS
+SELECT TOP 5 cp.CampaignName, c.ChannelName, SUM(f.SpendUsd) AS SpendUsd, SUM(s.RevenueUsd) AS RevenueUsd,
+       SUM(s.RevenueUsd) / NULLIF(SUM(f.SpendUsd), 0) AS Roas
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+JOIN FactSale s ON s.CampaignID = cp.CampaignID
+GROUP BY cp.CampaignName, c.ChannelName ORDER BY Roas ASC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignName</th><th>ChannelName</th><th>SpendUsd</th><th>RevenueUsd</th><th>Roas</th></tr></thead><tbody><tr><td>Radio Spots 1</td><td>Radio Spots</td><td>$35,403.04</td><td>$16,553.43</td><td>0.47</td></tr><tr><td>TV Advertising 2</td><td>TV Advertising</td><td>$31,038.33</td><td>$25,802.35</td><td>0.83</td></tr><tr><td>Radio Spots 2</td><td>Radio Spots</td><td>$35,403.00</td><td>$54,252.62</td><td>1.53</td></tr><tr><td>TV Advertising 1</td><td>TV Advertising</td><td>$31,038.43</td><td>$48,689.77</td><td>1.57</td></tr><tr><td>Programmatic Display 2</td><td>Programmatic Display</td><td>$21,376.40</td><td>$43,064.63</td><td>2.01</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $35,403.04, RevenueUsd = $16,553.43, Roas = 0.47. Action: Set a review gate for bottom-quartile ROAS campaigns before renewal.</div></div>
+<h3 class="group-head" id="group-12">Revenue & acquisition</h3>
+<div class="step" id="q12"><div class="num">Step 12</div>
+<h4 class="q">How do orders and revenue trend by month?</h4>
+<details class="sql" open><summary>SQL — Monthly conversions and revenue</summary><pre><code>Monthly conversions and revenue
+SELECT d.Year, d.Month, COUNT(*) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN DimDate d ON d.DateKey = s.DateKey
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>Orders</th><th>RevenueUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>28.00</td><td>$30,303.75</td></tr><tr><td>2024-02</td><td>58.00</td><td>$45,169.75</td></tr><tr><td>2024-03</td><td>70.00</td><td>$50,201.12</td></tr><tr><td>2024-04</td><td>82.00</td><td>$50,203.05</td></tr><tr><td>2024-05</td><td>76.00</td><td>$37,083.36</td></tr><tr><td>2024-06</td><td>93.00</td><td>$39,940.64</td></tr><tr><td>2024-07</td><td>89.00</td><td>$49,154.00</td></tr><tr><td>2024-08</td><td>95.00</td><td>$52,330.54</td></tr><tr><td>2024-09</td><td>89.00</td><td>$55,196.60</td></tr><tr><td>2024-10</td><td>95.00</td><td>$44,062.55</td></tr><tr><td>2024-11</td><td>89.00</td><td>$45,886.75</td></tr><tr><td>2024-12</td><td>93.00</td><td>$59,743.47</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Orders = 28.00, RevenueUsd = $30,303.75. Action: Tie monthly revenue movement to campaign and seasonality drivers.</div></div>
+<div class="step" id="q13"><div class="num">Step 13</div>
+<h4 class="q">What is the average order value overall?</h4>
+<details class="sql" open><summary>SQL — Average order value (overall)</summary><pre><code>Average order value (overall)
+SELECT COUNT(*) AS Orders, SUM(RevenueUsd) AS RevenueUsd, AVG(RevenueUsd) AS AvgOrderValue
+FROM FactSale;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Orders</th><th>RevenueUsd</th><th>AvgOrderValue</th></tr></thead><tbody><tr><td>2,006.00</td><td>$1,081,762.20</td><td>$539.26</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Orders = 2,006.00, RevenueUsd = $1,081,762.20, AvgOrderValue = $539.26. Action: Track AOV alongside volume so growth is not bought with discounts.</div></div>
+<div class="step" id="q14"><div class="num">Step 14</div>
+<h4 class="q">How does average order value differ by acquisition channel?</h4>
+<details class="sql" open><summary>SQL — Average order value by channel</summary><pre><code>Average order value by channel
+SELECT c.ChannelName, COUNT(*) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd,
+       AVG(s.RevenueUsd) AS AvgOrderValue
+FROM FactSale s JOIN DimChannel c ON c.ChannelID = s.ChannelID
+GROUP BY c.ChannelName ORDER BY AvgOrderValue DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Orders</th><th>RevenueUsd</th><th>AvgOrderValue</th></tr></thead><tbody><tr><td>Radio Spots</td><td>94.00</td><td>$70,806.05</td><td>$753.26</td></tr><tr><td>Google Search</td><td>569.00</td><td>$345,300.91</td><td>$606.86</td></tr><tr><td>Meta Social</td><td>475.00</td><td>$253,727.79</td><td>$534.16</td></tr><tr><td>TV Advertising</td><td>145.00</td><td>$74,492.12</td><td>$513.74</td></tr><tr><td>Email Marketing</td><td>314.00</td><td>$157,038.55</td><td>$500.12</td></tr><tr><td>Influencer Network</td><td>190.00</td><td>$86,340.75</td><td>$454.42</td></tr><tr><td>Programmatic Display</td><td>219.00</td><td>$94,056.03</td><td>$429.48</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Orders = 94.00, RevenueUsd = $70,806.05, AvgOrderValue = $753.26. Action: Prefer channels that combine healthy AOV and conversion.</div></div>
+<div class="step" id="q15"><div class="num">Step 15</div>
+<h4 class="q">Which channels acquire the most new customers?</h4>
+<details class="sql" open><summary>SQL — Customer acquisition by channel</summary><pre><code>Customer acquisition by channel (first purchase)
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+)
+SELECT c.ChannelName, COUNT(*) AS NewCustomers
+FROM f JOIN FactSale s ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+JOIN DimChannel c ON c.ChannelID = s.ChannelID
+GROUP BY c.ChannelName ORDER BY NewCustomers DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>NewCustomers</th></tr></thead><tbody><tr><td>Google Search</td><td>324.00</td></tr><tr><td>Meta Social</td><td>304.00</td></tr><tr><td>Email Marketing</td><td>180.00</td></tr><tr><td>Programmatic Display</td><td>132.00</td></tr><tr><td>Influencer Network</td><td>103.00</td></tr><tr><td>TV Advertising</td><td>96.00</td></tr><tr><td>Radio Spots</td><td>61.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> NewCustomers = 324.00. Action: Double down on acquisition channels with strong CLV, not just volume.</div></div>
+<div class="step" id="q16"><div class="num">Step 16</div>
+<h4 class="q">How does new customer acquisition trend month to month?</h4>
+<details class="sql" open><summary>SQL — Customer acquisition by month</summary><pre><code>Customer acquisition by month
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+)
+SELECT YEAR(FirstSale) AS Year, MONTH(FirstSale) AS Month, COUNT(*) AS NewCustomers
+FROM f GROUP BY YEAR(FirstSale), MONTH(FirstSale) ORDER BY Year, Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>AcqYm</th><th>NewCustomers</th></tr></thead><tbody><tr><td>2024-01</td><td>28.00</td></tr><tr><td>2024-02</td><td>55.00</td></tr><tr><td>2024-03</td><td>60.00</td></tr><tr><td>2024-04</td><td>68.00</td></tr><tr><td>2024-05</td><td>53.00</td></tr><tr><td>2024-06</td><td>65.00</td></tr><tr><td>2024-07</td><td>53.00</td></tr><tr><td>2024-08</td><td>54.00</td></tr><tr><td>2024-09</td><td>49.00</td></tr><tr><td>2024-10</td><td>54.00</td></tr><tr><td>2024-11</td><td>46.00</td></tr><tr><td>2024-12</td><td>52.00</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 23 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> AcqYm = 2024-01, NewCustomers = 28.00. Action: Compare acquisition pace with spend to spot efficiency drift.</div></div>
+<div class="step" id="q17"><div class="num">Step 17</div>
+<h4 class="q">Which customer segments are growing through acquisition?</h4>
+<details class="sql" open><summary>SQL — New customers by segment</summary><pre><code>New customers by segment
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+)
+SELECT cu.Segment, COUNT(*) AS NewCustomers
+FROM f JOIN DimCustomer cu ON cu.CustomerID = f.CustomerID
+GROUP BY cu.Segment ORDER BY NewCustomers DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Segment</th><th>NewCustomers</th></tr></thead><tbody><tr><td>Consumer</td><td>568.00</td></tr><tr><td>SMB</td><td>295.00</td></tr><tr><td>Mid-Market</td><td>209.00</td></tr><tr><td>Enterprise</td><td>128.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> NewCustomers = 568.00. Action: Ensure acquisition mix matches the segments with the highest lifetime value.</div></div>
+<h3 class="group-head" id="group-18">Retention & customer value</h3>
+<div class="step" id="q18"><div class="num">Step 18</div>
+<h4 class="q">What share of active customers is retained each month?</h4>
+<details class="sql" open><summary>SQL — Monthly retention rate</summary><pre><code>Monthly retention rate
+WITH m AS (
+  SELECT DateKey, COUNT(*) AS Active FROM FactCustomerMonthly WHERE ActiveFlag = 1 GROUP BY DateKey
+), r AS (
+  SELECT DateKey, Active, LAG(Active) OVER (ORDER BY DateKey) AS PrevActive FROM m
+)
+SELECT DateKey, Active, PrevActive, 100.0 * Active / NULLIF(PrevActive, 0) AS RetentionRatePct
+FROM r ORDER BY DateKey;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>DateKey</th><th>Active</th><th>PrevActive</th><th>RetentionRatePct</th><th>ChurnRatePct</th></tr></thead><tbody><tr><td>20,240,101.00</td><td>28.00</td><td>nan</td><td>nan%</td><td>nan%</td></tr><tr><td>20,240,201.00</td><td>82.00</td><td>28.00</td><td>96.43%</td><td>3.57%</td></tr><tr><td>20,240,301.00</td><td>136.00</td><td>82.00</td><td>92.68%</td><td>7.32%</td></tr><tr><td>20,240,401.00</td><td>189.00</td><td>136.00</td><td>88.97%</td><td>11.03%</td></tr><tr><td>20,240,501.00</td><td>228.00</td><td>189.00</td><td>92.59%</td><td>7.41%</td></tr><tr><td>20,240,601.00</td><td>275.00</td><td>228.00</td><td>92.11%</td><td>7.89%</td></tr><tr><td>20,240,701.00</td><td>311.00</td><td>275.00</td><td>93.82%</td><td>6.18%</td></tr><tr><td>20,240,801.00</td><td>342.00</td><td>311.00</td><td>92.60%</td><td>7.40%</td></tr><tr><td>20,240,901.00</td><td>367.00</td><td>342.00</td><td>92.98%</td><td>7.02%</td></tr><tr><td>20,241,001.00</td><td>394.00</td><td>367.00</td><td>92.64%</td><td>7.36%</td></tr><tr><td>20,241,101.00</td><td>408.00</td><td>394.00</td><td>91.88%</td><td>8.12%</td></tr><tr><td>20,241,201.00</td><td>428.00</td><td>408.00</td><td>92.16%</td><td>7.84%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div><figure class="chart"><img src="outputs/charts/retention_trend.png" alt="Monthly retention rate"><figcaption>Monthly retention rate</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Active = 28.00, PrevActive = nan, RetentionRatePct = nan%. Action: Protect retention programs during months with elevated churn.</div></div>
+<div class="step" id="q19"><div class="num">Step 19</div>
+<h4 class="q">What is the corresponding monthly churn rate?</h4>
+<details class="sql" open><summary>SQL — Monthly churn rate</summary><pre><code>Monthly churn rate
+WITH m AS (
+  SELECT DateKey, COUNT(*) AS Active FROM FactCustomerMonthly WHERE ActiveFlag = 1 GROUP BY DateKey
+), r AS (
+  SELECT DateKey, Active, LAG(Active) OVER (ORDER BY DateKey) AS PrevActive FROM m
+)
+SELECT DateKey, 100.0 - 100.0 * Active / NULLIF(PrevActive, 0) AS ChurnRatePct
+FROM r ORDER BY DateKey;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>DateKey</th><th>ChurnRatePct</th></tr></thead><tbody><tr><td>20,240,101.00</td><td>nan%</td></tr><tr><td>20,240,201.00</td><td>3.57%</td></tr><tr><td>20,240,301.00</td><td>7.32%</td></tr><tr><td>20,240,401.00</td><td>11.03%</td></tr><tr><td>20,240,501.00</td><td>7.41%</td></tr><tr><td>20,240,601.00</td><td>7.89%</td></tr><tr><td>20,240,701.00</td><td>6.18%</td></tr><tr><td>20,240,801.00</td><td>7.40%</td></tr><tr><td>20,240,901.00</td><td>7.02%</td></tr><tr><td>20,241,001.00</td><td>7.36%</td></tr><tr><td>20,241,101.00</td><td>8.12%</td></tr><tr><td>20,241,201.00</td><td>7.84%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> ChurnRatePct = nan%. Action: Trigger win-back campaigns when churn exceeds the trailing average.</div></div>
+<div class="step" id="q20"><div class="num">Step 20</div>
+<h4 class="q">What share of customers buys more than once?</h4>
+<details class="sql" open><summary>SQL — Repeat purchase rate</summary><pre><code>Repeat purchase rate
+WITH o AS (SELECT CustomerID, COUNT(*) AS Orders FROM FactSale GROUP BY CustomerID)
+SELECT COUNT(*) AS Customers, SUM(CASE WHEN Orders &gt; 1 THEN 1 ELSE 0 END) AS RepeatCustomers,
+       100.0 * SUM(CASE WHEN Orders &gt; 1 THEN 1 ELSE 0 END) / COUNT(*) AS RepeatRatePct
+FROM o;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Customers</th><th>RepeatCustomers</th><th>RepeatRatePct</th></tr></thead><tbody><tr><td>1,200.00</td><td>602.00</td><td>50.17%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 1,200.00, RepeatCustomers = 602.00, RepeatRatePct = 50.17%. Action: Grow the repeat-purchase base to reduce dependence on acquisition.</div></div>
+<div class="step" id="q21"><div class="num">Step 21</div>
+<h4 class="q">Which segments contribute most revenue?</h4>
+<details class="sql" open><summary>SQL — Revenue by customer segment</summary><pre><code>Revenue by customer segment
+SELECT cu.Segment, COUNT(DISTINCT s.CustomerID) AS Customers, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN DimCustomer cu ON cu.CustomerID = s.CustomerID
+GROUP BY cu.Segment ORDER BY RevenueUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Segment</th><th>Customers</th><th>RevenueUsd</th></tr></thead><tbody><tr><td>Enterprise</td><td>128.00</td><td>$589,708.13</td></tr><tr><td>Mid-Market</td><td>209.00</td><td>$300,860.21</td></tr><tr><td>SMB</td><td>295.00</td><td>$123,476.31</td></tr><tr><td>Consumer</td><td>568.00</td><td>$67,717.55</td></tr></tbody></table></div></div><figure class="chart"><img src="outputs/charts/revenue_by_segment.png" alt="Revenue by customer segment"><figcaption>Revenue by customer segment</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Customers = 128.00, RevenueUsd = $589,708.13. Action: Protect Enterprise and Mid-Market accounts that anchor revenue.</div></div>
+<div class="step" id="q22"><div class="num">Step 22</div>
+<h4 class="q">What is the average lifetime revenue per customer by acquisition channel?</h4>
+<details class="sql" open><summary>SQL — Customer lifetime value proxy by channel</summary><pre><code>Customer lifetime value (CLV) proxy by channel
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+), acq AS (
+  SELECT f.CustomerID, s.ChannelID FROM f JOIN FactSale s
+    ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+)
+SELECT c.ChannelName, COUNT(DISTINCT s.CustomerID) AS Customers,
+       SUM(s.RevenueUsd) AS RevenueUsd, SUM(s.RevenueUsd) / COUNT(DISTINCT s.CustomerID) AS ClvProxy
+FROM FactSale s JOIN acq a ON a.CustomerID = s.CustomerID
+JOIN DimChannel c ON c.ChannelID = a.ChannelID
+GROUP BY c.ChannelName ORDER BY ClvProxy DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Customers</th><th>RevenueUsd</th><th>ClvProxy</th></tr></thead><tbody><tr><td>Radio Spots</td><td>61.00</td><td>$67,821.11</td><td>$1,111.82</td></tr><tr><td>Google Search</td><td>324.00</td><td>$329,510.58</td><td>$1,017.01</td></tr><tr><td>Email Marketing</td><td>180.00</td><td>$167,785.29</td><td>$932.14</td></tr><tr><td>Programmatic Display</td><td>132.00</td><td>$111,972.51</td><td>$848.28</td></tr><tr><td>TV Advertising</td><td>96.00</td><td>$81,264.36</td><td>$846.50</td></tr><tr><td>Meta Social</td><td>304.00</td><td>$253,860.13</td><td>$835.07</td></tr><tr><td>Influencer Network</td><td>103.00</td><td>$69,548.22</td><td>$675.23</td></tr></tbody></table></div></div><figure class="chart"><img src="outputs/charts/clv_by_channel.png" alt="Customer lifetime value proxy by channel"><figcaption>Customer lifetime value proxy by channel</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Customers = 61.00, RevenueUsd = $67,821.11, ClvProxy = $1,111.82. Action: Use CLV by channel to set maximum acceptable CAC.</div></div>
+<div class="step" id="q23"><div class="num">Step 23</div>
+<h4 class="q">How does customer lifetime value vary by segment?</h4>
+<details class="sql" open><summary>SQL — CLV by segment</summary><pre><code>CLV by segment
+SELECT cu.Segment, COUNT(DISTINCT s.CustomerID) AS Customers, SUM(s.RevenueUsd) AS RevenueUsd,
+       SUM(s.RevenueUsd) / COUNT(DISTINCT s.CustomerID) AS ClvProxy
+FROM FactSale s JOIN DimCustomer cu ON cu.CustomerID = s.CustomerID
+GROUP BY cu.Segment ORDER BY ClvProxy DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Segment</th><th>Customers</th><th>RevenueUsd</th><th>ClvProxy</th></tr></thead><tbody><tr><td>Enterprise</td><td>128.00</td><td>$589,708.13</td><td>$4,607.09</td></tr><tr><td>Mid-Market</td><td>209.00</td><td>$300,860.21</td><td>$1,439.52</td></tr><tr><td>SMB</td><td>295.00</td><td>$123,476.31</td><td>$418.56</td></tr><tr><td>Consumer</td><td>568.00</td><td>$67,717.55</td><td>$119.22</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 128.00, RevenueUsd = $589,708.13, ClvProxy = $4,607.09. Action: Prioritise segments whose CLV justifies higher acquisition spend.</div></div>
+<div class="step" id="q24"><div class="num">Step 24</div>
+<h4 class="q">How long do customers stay active by acquisition channel?</h4>
+<details class="sql" open><summary>SQL — Average lifetime months by channel</summary><pre><code>Average lifetime months by channel
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+), acq AS (
+  SELECT f.CustomerID, s.ChannelID FROM f JOIN FactSale s
+    ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+)
+SELECT c.ChannelName, COUNT(DISTINCT cm.CustomerID) AS Customers,
+       AVG(1.0 * cm.LifetimeMonths) AS AvgLifetimeMonths
+FROM (SELECT CustomerID, COUNT(*) AS LifetimeMonths FROM FactCustomerMonthly GROUP BY CustomerID) cm
+JOIN acq a ON a.CustomerID = cm.CustomerID
+JOIN DimChannel c ON c.ChannelID = a.ChannelID
+GROUP BY c.ChannelName ORDER BY AvgLifetimeMonths DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Customers</th><th>AvgLifetimeMonths</th></tr></thead><tbody><tr><td>Influencer Network</td><td>103.00</td><td>9.23</td></tr><tr><td>Google Search</td><td>324.00</td><td>8.65</td></tr><tr><td>Email Marketing</td><td>180.00</td><td>8.41</td></tr><tr><td>Radio Spots</td><td>61.00</td><td>8.15</td></tr><tr><td>Meta Social</td><td>304.00</td><td>7.98</td></tr><tr><td>TV Advertising</td><td>96.00</td><td>7.47</td></tr><tr><td>Programmatic Display</td><td>132.00</td><td>7.35</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 103.00, AvgLifetimeMonths = 9.23. Action: Pair lifetime months with CLV to judge true channel quality.</div></div>
+<h3 class="group-head" id="group-25">Concentration & cohorts</h3>
+<div class="step" id="q25"><div class="num">Step 25</div>
+<h4 class="q">Who are the highest-value customers?</h4>
+<details class="sql" open><summary>SQL — Top customers by revenue</summary><pre><code>Top customers by revenue
+SELECT TOP 10 s.CustomerID, cu.CustomerCode, cu.Segment, COUNT(*) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN DimCustomer cu ON cu.CustomerID = s.CustomerID
+GROUP BY s.CustomerID, cu.CustomerCode, cu.Segment ORDER BY RevenueUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CustomerID</th><th>Orders</th><th>RevenueUsd</th><th>CustomerCode</th><th>Segment</th></tr></thead><tbody><tr><td>507.00</td><td>2.00</td><td>$15,068.34</td><td>CUS00507</td><td>Enterprise</td></tr><tr><td>701.00</td><td>3.00</td><td>$13,514.10</td><td>CUS00701</td><td>Enterprise</td></tr><tr><td>1,091.00</td><td>4.00</td><td>$12,041.37</td><td>CUS01091</td><td>Enterprise</td></tr><tr><td>784.00</td><td>4.00</td><td>$10,612.10</td><td>CUS00784</td><td>Enterprise</td></tr><tr><td>99.00</td><td>3.00</td><td>$10,260.66</td><td>CUS00099</td><td>Enterprise</td></tr><tr><td>1,115.00</td><td>2.00</td><td>$9,988.32</td><td>CUS01115</td><td>Enterprise</td></tr><tr><td>359.00</td><td>2.00</td><td>$8,664.53</td><td>CUS00359</td><td>Enterprise</td></tr><tr><td>13.00</td><td>3.00</td><td>$8,625.74</td><td>CUS00013</td><td>Enterprise</td></tr><tr><td>1,148.00</td><td>2.00</td><td>$8,443.92</td><td>CUS01148</td><td>Enterprise</td></tr><tr><td>1,100.00</td><td>2.00</td><td>$8,419.83</td><td>CUS01100</td><td>Enterprise</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Orders = 2.00, RevenueUsd = $15,068.34. Action: Assign relationship coverage to top-decile accounts.</div></div>
+<div class="step" id="q26"><div class="num">Step 26</div>
+<h4 class="q">How concentrated is revenue in the top spending decile?</h4>
+<details class="sql" open><summary>SQL — Revenue concentration (top decile share)</summary><pre><code>Revenue concentration (top decile share)
+WITH c AS (SELECT CustomerID, SUM(RevenueUsd) AS Rev FROM FactSale GROUP BY CustomerID),
+rk AS (SELECT Rev, NTILE(10) OVER (ORDER BY Rev DESC) AS Decile FROM c)
+SELECT SUM(Rev) AS TotalRevenue, SUM(CASE WHEN Decile = 1 THEN Rev ELSE 0 END) AS TopDecileRevenue,
+       100.0 * SUM(CASE WHEN Decile = 1 THEN Rev ELSE 0 END) / SUM(Rev) AS TopDecileSharePct
+FROM rk;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>TotalRevenue</th><th>TopDecileRevenue</th><th>TopDecileSharePct</th></tr></thead><tbody><tr><td>$1,081,762.20</td><td>$591,641.37</td><td>54.69%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> TotalRevenue = $1,081,762.20, TopDecileRevenue = $591,641.37, TopDecileSharePct = 54.69%. Action: Reduce concentration risk with targeted expansion in the long tail.</div></div>
+<div class="step" id="q27"><div class="num">Step 27</div>
+<h4 class="q">How well do monthly acquisition cohorts retain after three months?</h4>
+<details class="sql" open><summary>SQL — Cohort retention proxy (month 3)</summary><pre><code>Cohort retention proxy (month 3)
+WITH acq AS (
+  SELECT CustomerID, DATEFROMPARTS(YEAR(MIN(SaleDate)), MONTH(MIN(SaleDate)), 1) AS CohortMonth
+  FROM FactSale GROUP BY CustomerID
+), base AS (
+  SELECT CohortMonth, COUNT(*) AS CohortSize FROM acq GROUP BY CohortMonth
+), m3 AS (
+  SELECT a.CohortMonth, COUNT(DISTINCT cm.CustomerID) AS Retained
+  FROM acq a JOIN FactCustomerMonthly cm ON cm.CustomerID = a.CustomerID
+  WHERE cm.MonthStart = DATEADD(month, 3, a.CohortMonth)
+  GROUP BY a.CohortMonth
+)
+SELECT b.CohortMonth, b.CohortSize, ISNULL(m3.Retained, 0) AS RetainedMonth3,
+       100.0 * ISNULL(m3.Retained, 0) / b.CohortSize AS RetentionMonth3Pct
+FROM base b LEFT JOIN m3 ON m3.CohortMonth = b.CohortMonth ORDER BY b.CohortMonth;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CohortMonth</th><th>CohortSize</th><th>RetainedMonth3</th><th>RetentionMonth3Pct</th></tr></thead><tbody><tr><td>2024-01</td><td>28.00</td><td>24.00</td><td>85.71%</td></tr><tr><td>2024-02</td><td>55.00</td><td>36.00</td><td>65.45%</td></tr><tr><td>2024-03</td><td>60.00</td><td>49.00</td><td>81.67%</td></tr><tr><td>2024-04</td><td>68.00</td><td>57.00</td><td>83.82%</td></tr><tr><td>2024-05</td><td>53.00</td><td>42.00</td><td>79.25%</td></tr><tr><td>2024-06</td><td>65.00</td><td>52.00</td><td>80.00%</td></tr><tr><td>2024-07</td><td>53.00</td><td>40.00</td><td>75.47%</td></tr><tr><td>2024-08</td><td>54.00</td><td>43.00</td><td>79.63%</td></tr><tr><td>2024-09</td><td>49.00</td><td>46.00</td><td>93.88%</td></tr><tr><td>2024-10</td><td>54.00</td><td>42.00</td><td>77.78%</td></tr><tr><td>2024-11</td><td>46.00</td><td>35.00</td><td>76.09%</td></tr><tr><td>2024-12</td><td>52.00</td><td>39.00</td><td>75.00%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 23 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> CohortSize = 28.00, RetainedMonth3 = 24.00, RetentionMonth3Pct = 85.71%. Action: Use cohort curves to set realistic payback expectations.</div></div>
+<div class="step" id="q28"><div class="num">Step 28</div>
+<h4 class="q">How does the active customer base grow over time?</h4>
+<details class="sql" open><summary>SQL — Monthly active customers</summary><pre><code>Monthly active customers
+SELECT d.Year, d.Month, COUNT(DISTINCT cm.CustomerID) AS ActiveCustomers
+FROM FactCustomerMonthly cm JOIN DimDate d ON d.DateKey = cm.DateKey
+WHERE cm.ActiveFlag = 1
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>DateKey</th><th>ActiveCustomers</th></tr></thead><tbody><tr><td>20,240,101.00</td><td>28.00</td></tr><tr><td>20,240,201.00</td><td>82.00</td></tr><tr><td>20,240,301.00</td><td>136.00</td></tr><tr><td>20,240,401.00</td><td>189.00</td></tr><tr><td>20,240,501.00</td><td>228.00</td></tr><tr><td>20,240,601.00</td><td>275.00</td></tr><tr><td>20,240,701.00</td><td>311.00</td></tr><tr><td>20,240,801.00</td><td>342.00</td></tr><tr><td>20,240,901.00</td><td>367.00</td></tr><tr><td>20,241,001.00</td><td>394.00</td></tr><tr><td>20,241,101.00</td><td>408.00</td></tr><tr><td>20,241,201.00</td><td>428.00</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> ActiveCustomers = 28.00. Action: Track active base growth as the net of acquisition and churn.</div></div>
+<h3 class="group-head" id="group-29">Funnels & channel mix</h3>
+<div class="step" id="q29"><div class="num">Step 29</div>
+<h4 class="q">What does the lead-to-order funnel look like by channel?</h4>
+<details class="sql" open><summary>SQL — Lead-to-conversion funnel by channel</summary><pre><code>Lead-to-conversion funnel by channel
+SELECT c.ChannelName, COUNT(*) AS Leads, SUM(l.ConvertedFlag) AS ConvertedLeads,
+       (SELECT COUNT(*) FROM FactSale s WHERE s.ChannelID = c.ChannelID) AS Orders,
+       100.0 * SUM(l.ConvertedFlag) / COUNT(*) AS LeadConversionPct
+FROM FactLead l JOIN DimChannel c ON c.ChannelID = l.ChannelID
+GROUP BY c.ChannelName ORDER BY LeadConversionPct DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Leads</th><th>ConvertedLeads</th><th>Orders</th><th>ConversionRatePct</th></tr></thead><tbody><tr><td>Email Marketing</td><td>897.00</td><td>314.00</td><td>314.00</td><td>35.01%</td></tr><tr><td>Google Search</td><td>1,897.00</td><td>569.00</td><td>569.00</td><td>29.99%</td></tr><tr><td>Meta Social</td><td>2,159.00</td><td>475.00</td><td>475.00</td><td>22.00%</td></tr><tr><td>Influencer Network</td><td>1,056.00</td><td>190.00</td><td>190.00</td><td>17.99%</td></tr><tr><td>Programmatic Display</td><td>1,460.00</td><td>219.00</td><td>219.00</td><td>15.00%</td></tr><tr><td>TV Advertising</td><td>1,450.00</td><td>145.00</td><td>145.00</td><td>10.00%</td></tr><tr><td>Radio Spots</td><td>1,175.00</td><td>94.00</td><td>94.00</td><td>8.00%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Leads = 897.00, ConvertedLeads = 314.00, Orders = 314.00. Action: Fix the weakest funnel stage per channel before adding traffic.</div></div>
+<div class="step" id="q30"><div class="num">Step 30</div>
+<h4 class="q">How does the conversion funnel perform by campaign?</h4>
+<details class="sql" open><summary>SQL — Campaign conversion funnel</summary><pre><code>Campaign conversion funnel
+SELECT cp.CampaignName, COUNT(l.LeadID) AS Leads, SUM(l.ConvertedFlag) AS Conversions,
+       COUNT(s.SaleID) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd
+FROM DimCampaign cp LEFT JOIN FactLead l ON l.CampaignID = cp.CampaignID
+LEFT JOIN FactSale s ON s.CampaignID = cp.CampaignID
+GROUP BY cp.CampaignName ORDER BY Orders DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignName</th><th>ChannelName</th><th>Leads</th><th>Orders</th><th>RevenueUsd</th><th>SpendUsd</th><th>Roas</th></tr></thead><tbody><tr><td>Google Search 1</td><td>Google Search</td><td>931.00</td><td>297.00</td><td>$157,952.75</td><td>$28,775.08</td><td>5.49</td></tr><tr><td>Google Search 2</td><td>Google Search</td><td>966.00</td><td>272.00</td><td>$187,348.16</td><td>$28,775.16</td><td>6.51</td></tr><tr><td>Meta Social 1</td><td>Meta Social</td><td>1,083.00</td><td>241.00</td><td>$122,473.56</td><td>$31,715.97</td><td>3.86</td></tr><tr><td>Meta Social 2</td><td>Meta Social</td><td>1,076.00</td><td>234.00</td><td>$131,254.23</td><td>$31,715.99</td><td>4.14</td></tr><tr><td>Email Marketing 1</td><td>Email Marketing</td><td>428.00</td><td>159.00</td><td>$75,730.07</td><td>$8,724.35</td><td>8.68</td></tr><tr><td>Email Marketing 2</td><td>Email Marketing</td><td>469.00</td><td>155.00</td><td>$81,308.48</td><td>$8,724.23</td><td>9.32</td></tr><tr><td>Programmatic Display 1</td><td>Programmatic Display</td><td>713.00</td><td>110.00</td><td>$50,991.40</td><td>$21,376.43</td><td>2.39</td></tr><tr><td>Programmatic Display 2</td><td>Programmatic Display</td><td>747.00</td><td>109.00</td><td>$43,064.63</td><td>$21,376.40</td><td>2.01</td></tr><tr><td>Influencer Network 2</td><td>Influencer Network</td><td>548.00</td><td>99.00</td><td>$45,232.40</td><td>$15,418.00</td><td>2.93</td></tr><tr><td>Influencer Network 1</td><td>Influencer Network</td><td>508.00</td><td>91.00</td><td>$41,108.35</td><td>$15,418.00</td><td>2.67</td></tr><tr><td>TV Advertising 1</td><td>TV Advertising</td><td>737.00</td><td>76.00</td><td>$48,689.77</td><td>$31,038.43</td><td>1.57</td></tr><tr><td>TV Advertising 2</td><td>TV Advertising</td><td>713.00</td><td>69.00</td><td>$25,802.35</td><td>$31,038.33</td><td>0.83</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 14 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Leads = 931.00, Orders = 297.00, RevenueUsd = $157,952.75. Action: Audit low-converting campaigns for targeting and landing-page fit.</div></div>
+<div class="step" id="q31"><div class="num">Step 31</div>
+<h4 class="q">What does a lead cost by channel?</h4>
+<details class="sql" open><summary>SQL — Cost per lead by channel</summary><pre><code>Cost per lead by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd,
+       (SELECT COUNT(*) FROM FactLead l WHERE l.ChannelID = c.ChannelID) AS Leads,
+       SUM(f.SpendUsd) / NULLIF((SELECT COUNT(*) FROM FactLead l WHERE l.ChannelID = c.ChannelID), 0) AS CostPerLead
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY c.ChannelName ORDER BY CostPerLead;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>Leads</th><th>CostPerLead</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,448.58</td><td>897.00</td><td>$19.45</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>1,056.00</td><td>$29.20</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>1,460.00</td><td>$29.28</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>2,159.00</td><td>$29.38</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>1,897.00</td><td>$30.34</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>1,450.00</td><td>$42.81</td></tr><tr><td>Radio Spots</td><td>$70,806.04</td><td>1,175.00</td><td>$60.26</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $17,448.58, Leads = 897.00, CostPerLead = $19.45. Action: Benchmark cost per lead against downstream conversion value.</div></div>
+<div class="step" id="q32"><div class="num">Step 32</div>
+<h4 class="q">What does an acquired customer cost by campaign?</h4>
+<details class="sql" open><summary>SQL — Cost per acquisition by campaign</summary><pre><code>Cost per acquisition by campaign
+SELECT cp.CampaignID, cp.CampaignName, SUM(f.SpendUsd) AS SpendUsd,
+       COUNT(s.SaleID) AS Conversions,
+       SUM(f.SpendUsd) / NULLIF(COUNT(s.SaleID), 0) AS Cpa
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+LEFT JOIN FactSale s ON s.CampaignID = cp.CampaignID
+GROUP BY cp.CampaignID, cp.CampaignName ORDER BY Cpa;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignID</th><th>CampaignName</th><th>SpendUsd</th><th>Orders</th><th>Cpa</th></tr></thead><tbody><tr><td>5.00</td><td>Email Marketing 1</td><td>$8,724.35</td><td>159.00</td><td>$54.87</td></tr><tr><td>6.00</td><td>Email Marketing 2</td><td>$8,724.23</td><td>155.00</td><td>$56.29</td></tr><tr><td>1.00</td><td>Google Search 1</td><td>$28,775.08</td><td>297.00</td><td>$96.89</td></tr><tr><td>2.00</td><td>Google Search 2</td><td>$28,775.16</td><td>272.00</td><td>$105.79</td></tr><tr><td>3.00</td><td>Meta Social 1</td><td>$31,715.97</td><td>241.00</td><td>$131.60</td></tr><tr><td>4.00</td><td>Meta Social 2</td><td>$31,715.99</td><td>234.00</td><td>$135.54</td></tr><tr><td>10.00</td><td>Influencer Network 2</td><td>$15,418.00</td><td>99.00</td><td>$155.74</td></tr><tr><td>9.00</td><td>Influencer Network 1</td><td>$15,418.00</td><td>91.00</td><td>$169.43</td></tr><tr><td>7.00</td><td>Programmatic Display 1</td><td>$21,376.43</td><td>110.00</td><td>$194.33</td></tr><tr><td>8.00</td><td>Programmatic Display 2</td><td>$21,376.40</td><td>109.00</td><td>$196.11</td></tr><tr><td>11.00</td><td>TV Advertising 1</td><td>$31,038.43</td><td>76.00</td><td>$408.40</td></tr><tr><td>12.00</td><td>TV Advertising 2</td><td>$31,038.33</td><td>69.00</td><td>$449.83</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 14 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $8,724.35, Orders = 159.00, Cpa = $54.87. Action: Stop or restructure campaigns whose CPA exceeds CLV.</div></div>
+<div class="step" id="q33"><div class="num">Step 33</div>
+<h4 class="q">How does ROAS trend by month?</h4>
+<details class="sql" open><summary>SQL — Monthly ROAS</summary><pre><code>Monthly ROAS
+SELECT d.Year, d.Month, SUM(f.SpendUsd) AS SpendUsd,
+       (SELECT SUM(s.RevenueUsd) FROM FactSale s JOIN DimDate ds ON ds.DateKey = s.DateKey
+        WHERE ds.Year = d.Year AND ds.Month = d.Month) AS RevenueUsd
+FROM FactAdSpend f JOIN DimDate d ON d.DateKey = f.DateKey
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>SpendUsd</th><th>RevenueUsd</th><th>Roas</th></tr></thead><tbody><tr><td>2024-01</td><td>$2,440.77</td><td>$30,303.75</td><td>12.42</td></tr><tr><td>2024-02</td><td>$6,332.61</td><td>$45,169.75</td><td>7.13</td></tr><tr><td>2024-03</td><td>$10,222.15</td><td>$50,201.12</td><td>4.91</td></tr><tr><td>2024-04</td><td>$14,016.20</td><td>$50,203.05</td><td>3.58</td></tr><tr><td>2024-05</td><td>$17,829.18</td><td>$37,083.36</td><td>2.08</td></tr><tr><td>2024-06</td><td>$17,180.04</td><td>$39,940.64</td><td>2.32</td></tr><tr><td>2024-07</td><td>$17,552.31</td><td>$49,154.00</td><td>2.80</td></tr><tr><td>2024-08</td><td>$17,699.94</td><td>$52,330.54</td><td>2.96</td></tr><tr><td>2024-09</td><td>$16,700.35</td><td>$55,196.60</td><td>3.31</td></tr><tr><td>2024-10</td><td>$17,460.34</td><td>$44,062.55</td><td>2.52</td></tr><tr><td>2024-11</td><td>$16,877.77</td><td>$45,886.75</td><td>2.72</td></tr><tr><td>2024-12</td><td>$17,463.82</td><td>$59,743.47</td><td>3.42</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div><figure class="chart"><img src="outputs/charts/monthly_spend_revenue.png" alt="Monthly ROAS"><figcaption>Monthly ROAS</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $2,440.77, RevenueUsd = $30,303.75, Roas = 12.42. Action: Watch monthly ROAS for seasonality and creative fatigue.</div></div>
+<div class="step" id="q34"><div class="num">Step 34</div>
+<h4 class="q">What share of the budget goes to each channel?</h4>
+<details class="sql" open><summary>SQL — Marketing spend share by channel</summary><pre><code>Marketing spend share by channel
+SELECT c.ChannelName, SUM(f.SpendUsd) AS SpendUsd,
+       100.0 * SUM(f.SpendUsd) / (SELECT SUM(SpendUsd) FROM FactAdSpend) AS SpendSharePct
+FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY c.ChannelName ORDER BY SpendUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>SpendSharePct</th></tr></thead><tbody><tr><td>Radio Spots</td><td>$70,806.04</td><td>20.53%</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>18.39%</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>18.00%</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>16.69%</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>12.40%</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>8.94%</td></tr><tr><td>Email Marketing</td><td>$17,448.58</td><td>5.06%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $70,806.04, SpendSharePct = 20.53%. Action: Rebalance spend share toward channels with the best CLV:CAC.</div></div>
+<div class="step" id="q35"><div class="num">Step 35</div>
+<h4 class="q">How does revenue progress by month?</h4>
+<details class="sql" open><summary>SQL — Revenue by month</summary><pre><code>Revenue by month
+SELECT d.Year, d.Month, COUNT(*) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN DimDate d ON d.DateKey = s.DateKey
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>Orders</th><th>RevenueUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>28.00</td><td>$30,303.75</td></tr><tr><td>2024-02</td><td>58.00</td><td>$45,169.75</td></tr><tr><td>2024-03</td><td>70.00</td><td>$50,201.12</td></tr><tr><td>2024-04</td><td>82.00</td><td>$50,203.05</td></tr><tr><td>2024-05</td><td>76.00</td><td>$37,083.36</td></tr><tr><td>2024-06</td><td>93.00</td><td>$39,940.64</td></tr><tr><td>2024-07</td><td>89.00</td><td>$49,154.00</td></tr><tr><td>2024-08</td><td>95.00</td><td>$52,330.54</td></tr><tr><td>2024-09</td><td>89.00</td><td>$55,196.60</td></tr><tr><td>2024-10</td><td>95.00</td><td>$44,062.55</td></tr><tr><td>2024-11</td><td>89.00</td><td>$45,886.75</td></tr><tr><td>2024-12</td><td>93.00</td><td>$59,743.47</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Orders = 28.00, RevenueUsd = $30,303.75. Action: Smooth revenue volatility through retention and repeat-purchase programs.</div></div>
+<div class="step" id="q36"><div class="num">Step 36</div>
+<h4 class="q">Is lead conversion improving or deteriorating?</h4>
+<details class="sql" open><summary>SQL — Conversion rate trend</summary><pre><code>Conversion rate trend
+SELECT d.Year, d.Month,
+       100.0 * SUM(l.ConvertedFlag) / NULLIF(COUNT(*), 0) AS LeadConversionPct
+FROM FactLead l JOIN DimDate d ON d.DateKey = l.DateKey
+GROUP BY d.Year, d.Month ORDER BY d.Year, d.Month;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Ym</th><th>Leads</th><th>Conversions</th><th>LeadConversionPct</th></tr></thead><tbody><tr><td>2024-01</td><td>403.00</td><td>70.00</td><td>17.37%</td></tr><tr><td>2024-02</td><td>374.00</td><td>76.00</td><td>20.32%</td></tr><tr><td>2024-03</td><td>401.00</td><td>84.00</td><td>20.95%</td></tr><tr><td>2024-04</td><td>457.00</td><td>95.00</td><td>20.79%</td></tr><tr><td>2024-05</td><td>443.00</td><td>90.00</td><td>20.32%</td></tr><tr><td>2024-06</td><td>417.00</td><td>76.00</td><td>18.23%</td></tr><tr><td>2024-07</td><td>444.00</td><td>75.00</td><td>16.89%</td></tr><tr><td>2024-08</td><td>426.00</td><td>67.00</td><td>15.73%</td></tr><tr><td>2024-09</td><td>412.00</td><td>72.00</td><td>17.48%</td></tr><tr><td>2024-10</td><td>397.00</td><td>79.00</td><td>19.90%</td></tr><tr><td>2024-11</td><td>438.00</td><td>95.00</td><td>21.69%</td></tr><tr><td>2024-12</td><td>432.00</td><td>81.00</td><td>18.75%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> Leads = 403.00, Conversions = 70.00, LeadConversionPct = 17.37%. Action: If conversion falls while spend rises, audit targeting and creative.</div></div>
+<h3 class="group-head" id="group-37">Unit economics & budget control</h3>
+<div class="step" id="q37"><div class="num">Step 37</div>
+<h4 class="q">What is the customer acquisition cost by channel?</h4>
+<details class="sql" open><summary>SQL — Customer acquisition cost by channel</summary><pre><code>Customer acquisition cost (CAC) by channel
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+), acq AS (
+  SELECT f.CustomerID, s.ChannelID FROM f JOIN FactSale s
+    ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+), news AS (
+  SELECT ChannelID, COUNT(*) AS NewCustomers FROM acq GROUP BY ChannelID
+), spend AS (
+  SELECT cp.ChannelID, SUM(f.SpendUsd) AS SpendUsd
+  FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID
+  GROUP BY cp.ChannelID
+)
+SELECT c.ChannelName, news.NewCustomers, spend.SpendUsd,
+       spend.SpendUsd / NULLIF(news.NewCustomers, 0) AS Cac
+FROM news JOIN spend ON spend.ChannelID = news.ChannelID
+JOIN DimChannel c ON c.ChannelID = news.ChannelID ORDER BY Cac;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>SpendUsd</th><th>NewCustomers</th><th>Cac</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,448.58</td><td>180.00</td><td>$96.94</td></tr><tr><td>Google Search</td><td>$57,550.24</td><td>324.00</td><td>$177.62</td></tr><tr><td>Meta Social</td><td>$63,431.96</td><td>304.00</td><td>$208.66</td></tr><tr><td>Influencer Network</td><td>$30,836.00</td><td>103.00</td><td>$299.38</td></tr><tr><td>Programmatic Display</td><td>$42,752.83</td><td>132.00</td><td>$323.89</td></tr><tr><td>TV Advertising</td><td>$62,076.76</td><td>96.00</td><td>$646.63</td></tr><tr><td>Radio Spots</td><td>$70,806.04</td><td>61.00</td><td>$1,160.75</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> SpendUsd = $17,448.58, NewCustomers = 180.00, Cac = $96.94. Action: Set CAC ceilings per channel using blended unit economics.</div></div>
+<div class="step" id="q38"><div class="num">Step 38</div>
+<h4 class="q">Which channels create value above their acquisition cost?</h4>
+<details class="sql" open><summary>SQL — CLV to CAC ratio by channel</summary><pre><code>CLV to CAC ratio by channel
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+), acq AS (
+  SELECT f.CustomerID, s.ChannelID FROM f JOIN FactSale s
+    ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+), rev AS (
+  SELECT a.ChannelID, SUM(s.RevenueUsd) AS RevenueUsd, COUNT(DISTINCT s.CustomerID) AS Customers
+  FROM FactSale s JOIN acq a ON a.CustomerID = s.CustomerID GROUP BY a.ChannelID
+), spend AS (
+  SELECT cp.ChannelID, SUM(f.SpendUsd) AS SpendUsd
+  FROM FactAdSpend f JOIN DimCampaign cp ON cp.CampaignID = f.CampaignID GROUP BY cp.ChannelID
+), news AS (
+  SELECT ChannelID, COUNT(*) AS NewCustomers FROM acq GROUP BY ChannelID
+)
+SELECT c.ChannelName,
+       rev.RevenueUsd / rev.Customers AS Clv,
+       spend.SpendUsd / NULLIF(news.NewCustomers, 0) AS Cac,
+       (rev.RevenueUsd / rev.Customers) / NULLIF(spend.SpendUsd / NULLIF(news.NewCustomers, 0), 0) AS ClvCacRatio
+FROM rev JOIN spend ON spend.ChannelID = rev.ChannelID
+JOIN news ON news.ChannelID = rev.ChannelID
+JOIN DimChannel c ON c.ChannelID = rev.ChannelID ORDER BY ClvCacRatio DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>ClvProxy</th><th>Cac</th><th>ClvCacRatio</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$932.14</td><td>$96.94</td><td>$9.62</td></tr><tr><td>Google Search</td><td>$1,017.01</td><td>$177.62</td><td>$5.73</td></tr><tr><td>Meta Social</td><td>$835.07</td><td>$208.66</td><td>$4.00</td></tr><tr><td>Programmatic Display</td><td>$848.28</td><td>$323.89</td><td>$2.62</td></tr><tr><td>Influencer Network</td><td>$675.23</td><td>$299.38</td><td>$2.26</td></tr><tr><td>TV Advertising</td><td>$846.50</td><td>$646.63</td><td>$1.31</td></tr><tr><td>Radio Spots</td><td>$1,111.82</td><td>$1,160.75</td><td>$0.96</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> ClvProxy = $932.14, Cac = $96.94, ClvCacRatio = $9.62. Action: Channels below a 3x CLV:CAC ratio need restructuring or budget cuts.</div></div>
+<div class="step" id="q39"><div class="num">Step 39</div>
+<h4 class="q">How are customers distributed across acquisition channels?</h4>
+<details class="sql" open><summary>SQL — Customer count by acquisition channel</summary><pre><code>Customer count by acquisition channel
+WITH f AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+)
+SELECT c.ChannelName, COUNT(*) AS Customers
+FROM f JOIN FactSale s ON s.CustomerID = f.CustomerID AND s.SaleDate = f.FirstSale
+JOIN DimChannel c ON c.ChannelID = s.ChannelID
+GROUP BY c.ChannelName ORDER BY Customers DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>ChannelName</th><th>Customers</th></tr></thead><tbody><tr><td>Google Search</td><td>324.00</td></tr><tr><td>Meta Social</td><td>304.00</td></tr><tr><td>Email Marketing</td><td>180.00</td></tr><tr><td>Programmatic Display</td><td>132.00</td></tr><tr><td>Influencer Network</td><td>103.00</td></tr><tr><td>TV Advertising</td><td>96.00</td></tr><tr><td>Radio Spots</td><td>61.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 324.00. Action: Match channel mix to the segments and values they actually deliver.</div></div>
+<div class="step" id="q40"><div class="num">Step 40</div>
+<h4 class="q">How much revenue comes from first versus repeat purchases?</h4>
+<details class="sql" open><summary>SQL — First-time vs repeat purchase revenue</summary><pre><code>First-time vs repeat purchase revenue
+WITH fo AS (
+  SELECT CustomerID, MIN(SaleDate) AS FirstSale FROM FactSale GROUP BY CustomerID
+)
+SELECT CASE WHEN s.SaleDate = fo.FirstSale THEN &#x27;First purchase&#x27; ELSE &#x27;Repeat purchase&#x27; END AS PurchaseType,
+       COUNT(*) AS Orders, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN fo ON fo.CustomerID = s.CustomerID
+GROUP BY CASE WHEN s.SaleDate = fo.FirstSale THEN &#x27;First purchase&#x27; ELSE &#x27;Repeat purchase&#x27; END;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>PurchaseType</th><th>Orders</th><th>RevenueUsd</th><th>RevenueSharePct</th></tr></thead><tbody><tr><td>First purchase</td><td>1,200.00</td><td>$656,759.07</td><td>60.71%</td></tr><tr><td>Repeat purchase</td><td>806.00</td><td>$425,003.13</td><td>39.29%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Orders = 1,200.00, RevenueUsd = $656,759.07, RevenueSharePct = 60.71%. Action: Grow repeat revenue share to improve payback and stability.</div></div>
+<div class="step" id="q41"><div class="num">Step 41</div>
+<h4 class="q">Which days of the week convert leads best?</h4>
+<details class="sql" open><summary>SQL — Conversion rate by day of week</summary><pre><code>Conversion rate by day of week
+SELECT d.DayOfWeek, COUNT(*) AS Leads, SUM(l.ConvertedFlag) AS Conversions,
+       100.0 * SUM(l.ConvertedFlag) / COUNT(*) AS ConversionRatePct
+FROM FactLead l JOIN DimDate d ON d.DateKey = l.DateKey
+GROUP BY d.DayOfWeek, d.DayOfWeekNum ORDER BY ConversionRatePct DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Dow</th><th>Leads</th><th>Conversions</th><th>ConversionRatePct</th></tr></thead><tbody><tr><td>Fri</td><td>1,394.00</td><td>296.00</td><td>21.23%</td></tr><tr><td>Sat</td><td>1,438.00</td><td>305.00</td><td>21.21%</td></tr><tr><td>Mon</td><td>1,432.00</td><td>286.00</td><td>19.97%</td></tr><tr><td>Tue</td><td>1,446.00</td><td>287.00</td><td>19.85%</td></tr><tr><td>Sun</td><td>1,492.00</td><td>291.00</td><td>19.50%</td></tr><tr><td>Wed</td><td>1,395.00</td><td>265.00</td><td>19.00%</td></tr><tr><td>Thu</td><td>1,497.00</td><td>276.00</td><td>18.44%</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Leads = 1,394.00, Conversions = 296.00, ConversionRatePct = 21.23%. Action: Schedule sends, launches and promos around the best converting days.</div></div>
+<div class="step" id="q42"><div class="num">Step 42</div>
+<h4 class="q">Which campaigns generate the most orders?</h4>
+<details class="sql" open><summary>SQL — Top campaigns by conversions</summary><pre><code>Top campaigns by conversions
+SELECT TOP 5 cp.CampaignName, c.ChannelName, COUNT(s.SaleID) AS Conversions, SUM(s.RevenueUsd) AS RevenueUsd
+FROM FactSale s JOIN DimCampaign cp ON cp.CampaignID = s.CampaignID
+JOIN DimChannel c ON c.ChannelID = cp.ChannelID
+GROUP BY cp.CampaignName, c.ChannelName ORDER BY Conversions DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignName</th><th>ChannelName</th><th>Orders</th><th>RevenueUsd</th></tr></thead><tbody><tr><td>Google Search 1</td><td>Google Search</td><td>297.00</td><td>$157,952.75</td></tr><tr><td>Google Search 2</td><td>Google Search</td><td>272.00</td><td>$187,348.16</td></tr><tr><td>Meta Social 1</td><td>Meta Social</td><td>241.00</td><td>$122,473.56</td></tr><tr><td>Meta Social 2</td><td>Meta Social</td><td>234.00</td><td>$131,254.23</td></tr><tr><td>Email Marketing 1</td><td>Email Marketing</td><td>159.00</td><td>$75,730.07</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Orders = 297.00, RevenueUsd = $157,952.75. Action: Document what top campaigns do differently and repeat it.</div></div>
+<div class="step" id="q43"><div class="num">Step 43</div>
+<h4 class="q">How much of each campaign budget is being used?</h4>
+<details class="sql" open><summary>SQL — Campaign budget utilization</summary><pre><code>Campaign budget utilization
+SELECT cp.CampaignID, cp.CampaignName, cp.BudgetUsd,
+       ISNULL(SUM(f.SpendUsd), 0) AS SpendUsd,
+       100.0 * ISNULL(SUM(f.SpendUsd), 0) / NULLIF(cp.BudgetUsd, 0) AS UtilizationPct
+FROM DimCampaign cp LEFT JOIN FactAdSpend f ON f.CampaignID = cp.CampaignID
+GROUP BY cp.CampaignID, cp.CampaignName, cp.BudgetUsd ORDER BY UtilizationPct DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>CampaignID</th><th>CampaignName</th><th>BudgetUsd</th><th>SpendUsd</th><th>UtilizationPct</th></tr></thead><tbody><tr><td>3.00</td><td>Meta Social 1</td><td>$34,761.79</td><td>$31,715.97</td><td>91.24%</td></tr><tr><td>1.00</td><td>Google Search 1</td><td>$31,560.11</td><td>$28,775.08</td><td>91.18%</td></tr><tr><td>14.00</td><td>Radio Spots 2</td><td>$39,012.31</td><td>$35,403.00</td><td>90.75%</td></tr><tr><td>5.00</td><td>Email Marketing 1</td><td>$9,920.13</td><td>$8,724.35</td><td>87.95%</td></tr><tr><td>13.00</td><td>Radio Spots 1</td><td>$41,233.59</td><td>$35,403.04</td><td>85.86%</td></tr><tr><td>2.00</td><td>Google Search 2</td><td>$34,499.31</td><td>$28,775.16</td><td>83.41%</td></tr><tr><td>10.00</td><td>Influencer Network 2</td><td>$18,551.28</td><td>$15,418.00</td><td>83.11%</td></tr><tr><td>8.00</td><td>Programmatic Display 2</td><td>$26,773.93</td><td>$21,376.40</td><td>79.84%</td></tr><tr><td>4.00</td><td>Meta Social 2</td><td>$40,824.00</td><td>$31,715.99</td><td>77.69%</td></tr><tr><td>9.00</td><td>Influencer Network 1</td><td>$20,729.65</td><td>$15,418.00</td><td>74.38%</td></tr><tr><td>12.00</td><td>TV Advertising 2</td><td>$42,050.56</td><td>$31,038.33</td><td>73.81%</td></tr><tr><td>7.00</td><td>Programmatic Display 1</td><td>$28,994.85</td><td>$21,376.43</td><td>73.72%</td></tr></tbody></table></div><p class="muted" style="font-size:.82rem;color:#5b6672;">Showing 12 of 14 rows.</p></div>
+<div class="insight"><strong>Insight.</strong> BudgetUsd = $34,761.79, SpendUsd = $31,715.97, UtilizationPct = 91.24%. Action: Reallocate from under-spent campaigns or reset their budgets.</div></div>
+<h3 class="group-head" id="group-44">Segments & data quality</h3>
+<div class="step" id="q44"><div class="num">Step 44</div>
+<h4 class="q">How do segments compare on customers, orders and value?</h4>
+<details class="sql" open><summary>SQL — Customer segment performance</summary><pre><code>Customer segment performance
+SELECT cu.Segment, COUNT(DISTINCT s.CustomerID) AS Customers, COUNT(*) AS Orders,
+       SUM(s.RevenueUsd) AS RevenueUsd, AVG(s.RevenueUsd) AS AvgOrderValue
+FROM FactSale s JOIN DimCustomer cu ON cu.CustomerID = s.CustomerID
+GROUP BY cu.Segment ORDER BY RevenueUsd DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Segment</th><th>Customers</th><th>Orders</th><th>RevenueUsd</th><th>AvgOrderValue</th></tr></thead><tbody><tr><td>Enterprise</td><td>128.00</td><td>205.00</td><td>$589,708.13</td><td>$2,876.63</td></tr><tr><td>Mid-Market</td><td>209.00</td><td>350.00</td><td>$300,860.21</td><td>$859.60</td></tr><tr><td>SMB</td><td>295.00</td><td>505.00</td><td>$123,476.31</td><td>$244.51</td></tr><tr><td>Consumer</td><td>568.00</td><td>946.00</td><td>$67,717.55</td><td>$71.58</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 128.00, Orders = 205.00, RevenueUsd = $589,708.13. Action: Tailor offers and service levels to segment economics.</div></div>
+<div class="step" id="q45"><div class="num">Step 45</div>
+<h4 class="q">Which segments retain customers longest?</h4>
+<details class="sql" open><summary>SQL — Retention by segment (average active months)</summary><pre><code>Retention by segment (average active months)
+SELECT cu.Segment, COUNT(DISTINCT cm.CustomerID) AS Customers,
+       AVG(1.0 * x.Months) AS AvgActiveMonths
+FROM (SELECT CustomerID, COUNT(*) AS Months FROM FactCustomerMonthly GROUP BY CustomerID) x
+JOIN DimCustomer cu ON cu.CustomerID = x.CustomerID
+JOIN FactCustomerMonthly cm ON cm.CustomerID = x.CustomerID
+GROUP BY cu.Segment ORDER BY AvgActiveMonths DESC;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Segment</th><th>Customers</th><th>AvgActiveMonths</th></tr></thead><tbody><tr><td>Mid-Market</td><td>209.00</td><td>8.64</td></tr><tr><td>Enterprise</td><td>128.00</td><td>8.29</td></tr><tr><td>Consumer</td><td>568.00</td><td>8.19</td></tr><tr><td>SMB</td><td>295.00</td><td>8.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 209.00, AvgActiveMonths = 8.64. Action: Investigate why low-retention segments churn and fix onboarding.</div></div>
+<div class="step" id="q46"><div class="num">Step 46</div>
+<h4 class="q">Are there null, negative or logically invalid records?</h4>
+<details class="sql" open><summary>SQL — Data quality: null and invalid records</summary><pre><code>Data quality: null and invalid records
+SELECT
+  (SELECT COUNT(*) FROM FactAdSpend WHERE SpendUsd &lt; 0 OR Impressions &lt;= 0) AS BadSpendRows,
+  (SELECT COUNT(*) FROM FactAdSpend WHERE Clicks &gt; Impressions) AS BadClickRows,
+  (SELECT COUNT(*) FROM FactSale WHERE RevenueUsd &lt;= 0) AS BadSaleRows,
+  (SELECT COUNT(*) FROM FactLead WHERE ConvertedFlag NOT IN (0, 1)) AS BadLeadRows;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>BadSpendRows</th><th>BadClickRows</th><th>BadSaleRows</th><th>BadLeadRows</th></tr></thead><tbody><tr><td>$0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> BadSpendRows = $0.00, BadClickRows = 0.00, BadSaleRows = 0.00. Action: Keep DQ checks in every refresh before publication.</div></div>
+<div class="step" id="q47"><div class="num">Step 47</div>
+<h4 class="q">Are there orphan foreign keys across fact tables?</h4>
+<details class="sql" open><summary>SQL — Data quality: orphan foreign keys</summary><pre><code>Data quality: orphan foreign keys
+SELECT
+  (SELECT COUNT(*) FROM FactSale s LEFT JOIN DimCustomer c ON c.CustomerID = s.CustomerID WHERE c.CustomerID IS NULL) AS OrphanSaleCustomer,
+  (SELECT COUNT(*) FROM FactSale s LEFT JOIN DimCampaign c ON c.CampaignID = s.CampaignID WHERE c.CampaignID IS NULL) AS OrphanSaleCampaign,
+  (SELECT COUNT(*) FROM FactLead l LEFT JOIN DimCampaign c ON c.CampaignID = l.CampaignID WHERE c.CampaignID IS NULL) AS OrphanLeadCampaign,
+  (SELECT COUNT(*) FROM FactAdSpend f LEFT JOIN DimDate d ON d.DateKey = f.DateKey WHERE d.DateKey IS NULL) AS OrphanSpendDate;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>OrphanSaleCustomer</th><th>OrphanSaleCampaign</th><th>OrphanLeadCampaign</th><th>OrphanSpendDate</th></tr></thead><tbody><tr><td>0.00</td><td>0.00</td><td>0.00</td><td>$0.00</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> OrphanSaleCustomer = 0.00, OrphanSaleCampaign = 0.00, OrphanLeadCampaign = 0.00. Action: Enforce referential integrity in the load process.</div></div>
+<div class="step" id="q48"><div class="num">Step 48</div>
+<h4 class="q">Do KPI control totals reconcile to the summary?</h4>
+<details class="sql" open><summary>SQL — KPI control totals</summary><pre><code>KPI control totals
+SELECT
+  (SELECT COUNT(*) FROM DimCustomer) AS Customers,
+  (SELECT COUNT(*) FROM DimCampaign) AS Campaigns,
+  (SELECT COUNT(*) FROM FactSale) AS Orders,
+  (SELECT COUNT(*) FROM FactLead) AS Leads,
+  (SELECT SUM(SpendUsd) FROM FactAdSpend) AS SpendUsd,
+  (SELECT SUM(RevenueUsd) FROM FactSale) AS RevenueUsd,
+  (SELECT SUM(RevenueUsd) FROM FactSale) / (SELECT SUM(SpendUsd) FROM FactAdSpend) AS Roas,
+  (SELECT AVG(RevenueUsd) FROM FactSale) AS AvgOrderValue;</code></pre></details>
+<div class="table-wrap-holder"><div class="table-wrap"><table class="data"><thead><tr><th>Customers</th><th>Campaigns</th><th>Orders</th><th>Leads</th><th>SpendUsd</th><th>RevenueUsd</th><th>Roas</th><th>AvgOrderValue</th></tr></thead><tbody><tr><td>1,200.00</td><td>14.00</td><td>2,006.00</td><td>10,094.00</td><td>$344,902.41</td><td>$1,081,762.20</td><td>3.14</td><td>$539.26</td></tr></tbody></table></div></div>
+<div class="insight"><strong>Insight.</strong> Customers = 1,200.00, Campaigns = 14.00, Orders = 2,006.00. Action: Reconcile control totals automatically before releasing the report.</div></div></section>
+<section class="pagebreak"><h2>6. Dashboards</h2>
+<p>The companion dashboard (<a href="DASHBOARD.html">DASHBOARD.html</a>) presents headline KPIs, channel efficiency, retention and segment value on one screen. The Excel workbook (<a href="DASHBOARD.xlsx">DASHBOARD.xlsx</a>) contains the underlying tables.</p>
+<figure class="chart"><img src="outputs/charts/monthly_spend_revenue.png" alt="Monthly spend vs revenue"><figcaption>Monthly media spend versus revenue.</figcaption></figure>
+<figure class="chart"><img src="outputs/charts/roas_by_channel.png" alt="ROAS by channel"><figcaption>Return on ad spend by channel.</figcaption></figure></section>
+<section><h2>7. Conclusions &amp; recommendations</h2>
+<ol><li><strong>Rebalance the media mix.</strong> Email (ROAS 9.0, CLV:CAC 9.6) and Search (ROAS 6.0, 32% of revenue) deserve more budget; TV and Radio operate at or below break-even.</li>
+<li><strong>Grow repeat revenue.</strong> Half of customers buy again but repeat purchases are only 39.3% of revenue — build lifecycle and win-back programs.</li>
+<li><strong>Protect high-value segments.</strong> Enterprise generates 54.5% of revenue from 10.7% of customers; reduce concentration risk via Mid-Market expansion.</li>
+<li><strong>Institutionalise unit economics.</strong> Manage channels on CLV:CAC and CPA ceilings, and keep DQ plus reconciliation gates in every refresh.</li></ol>
+<p>All figures are synthetic/practice data and reconcile to the committed scripts.</p></section>
+<section><h2>Appendix A — Reproducibility</h2>
+<pre><code>python analysis/generate_data.py
+python analysis/marketing_pipeline.py
+python analysis/build_report.py
+python analysis/build_dashboard.py</code></pre>
+<p>Outputs: <code>outputs/results/q01…q48_*.csv</code>, <code>outputs/charts/*.png</code>, <code>outputs/summary.json</code>. SQL: <code>sql/01_kpi_and_trends.sql</code>, <code>sql/02_advanced_analytics.sql</code>.</p></section>
+<footer style="margin-top:3rem;padding-top:1rem;border-top:1px solid #e3ded3;color:#5b6672;font-size:.85rem;">Phase 14 — Marketing &amp; Customer Intelligence · 48-step SQL audit · synthetic/practice dataset.</footer>
+</main></body></html>

@@ -1,0 +1,141 @@
+ContractID,ClientID,ServiceLine,BillingModel,StartDate,EndDate,NetValue,DurationMonths,Status,DeliveryLead,ClientSatisfaction,IsValid
+K0001,C044,Managed Services,Retainer,2025-09-12,2026-02-08,29912820.0,6,Active,B. Adeyemi,3.6,1
+K0002,C034,Operations,Fixed Fee,2024-04-01,2025-06-24,14871120.0,15,Active,A. Okafor,4.5,1
+K0003,C054,Strategy,Retainer,2025-03-25,2026-03-19,40478040.0,13,Cancelled,D. Bello,4.2,1
+K0004,C054,Data & Analytics,Time & Materials,2024-06-15,2025-04-10,5132160.0,11,Completed,D. Bello,4.5,1
+K0005,C023,Operations,Retainer,2024-02-22,2025-06-15,79730560.0,17,Completed,A. Okafor,3.9,1
+K0006,C037,Operations,Milestone,2025-03-05,2026-02-27,38789000.0,12,Completed,F. Eze,4.3,1
+K0007,C005,Digital Transformation,Milestone,2024-08-17,2025-02-12,62616780.0,7,Completed,D. Bello,3.7,1
+K0008,C007,Digital Transformation,Time & Materials,2025-09-03,2026-09-27,10660710.0,13,On Hold,B. Adeyemi,3.9,1
+K0009,C007,Operations,Fixed Fee,2025-01-10,2025-08-07,27313200.0,8,Completed,F. Eze,4.0,1
+K0010,C041,Strategy,Fixed Fee,2024-03-11,2024-11-05,17432310.0,9,Active,A. Okafor,3.8,1
+K0011,C038,Data & Analytics,Fixed Fee,2024-10-20,2025-08-15,85408620.0,11,Completed,F. Eze,3.8,1
+K0012,C059,Operations,Fixed Fee,2025-07-04,2026-05-29,9579120.0,11,Active,A. Okafor,3.5,1
+K0013,C001,Data & Analytics,Fixed Fee,2024-07-24,2025-10-16,40487760.0,16,Completed,B. Adeyemi,4.0,1
+K0014,C054,Risk & Compliance,Retainer,2025-03-17,2025-10-12,61426800.0,8,Completed,C. Nwosu,4.8,1
+K0015,C054,Managed Services,Time & Materials,2025-04-08,2025-08-05,37790960.0,5,Completed,B. Adeyemi,5.0,1
+K0016,C010,Data & Analytics,Time & Materials,2024-07-14,2025-08-07,71264580.0,14,Active,B. Adeyemi,3.7,1
+K0017,C013,Managed Services,Retainer,2024-06-07,2025-07-31,32670900.0,14,Completed,B. Adeyemi,3.7,1
+K0018,C053,Managed Services,Retainer,2025-05-04,2025-09-30,30275840.0,5,Completed,A. Okafor,4.3,1
+K0019,C053,Strategy,Time & Materials,2025-08-22,2026-08-16,62969400.0,13,On Hold,B. Adeyemi,4.3,1
+K0020,C053,Managed Services,Time & Materials,2024-09-23,2025-07-19,41356750.0,11,Completed,A. Okafor,3.4,1
+K0021,C023,Digital Transformation,Time & Materials,2024-05-19,2025-07-12,13100990.0,15,Active,B. Adeyemi,2.9,1
+K0022,C052,Risk & Compliance,Retainer,2024-12-10,2025-04-08,89663040.0,5,Completed,B. Adeyemi,4.2,1
+K0023,C007,Digital Transformation,Fixed Fee,2025-04-18,2025-09-14,15776000.0,6,Active,B. Adeyemi,4.8,1
+K0024,C064,Strategy,Retainer,2025-01-28,2025-05-27,38819840.0,5,Completed,F. Eze,4.8,1
+K0025,C024,Risk & Compliance,Fixed Fee,2024-11-23,2026-05-16,87676680.0,19,Active,E. Ibrahim,4.1,1
+K0026,C012,Risk & Compliance,Time & Materials,2024-05-13,2025-06-06,8026950.0,14,Active,E. Ibrahim,4.8,1
+K0027,C001,Risk & Compliance,Milestone,2025-04-28,2025-09-24,35623710.0,6,Cancelled,D. Bello,4.0,1
+K0028,C048,Digital Transformation,Fixed Fee,2025-01-06,2025-04-05,37051840.0,4,On Hold,D. Bello,3.4,1
+K0029,C013,Data & Analytics,Retainer,2024-09-26,2026-01-18,29350250.0,17,Completed,B. Adeyemi,4.0,1
+K0030,C001,Operations,Time & Materials,2025-03-13,2026-01-06,25144980.0,11,Active,E. Ibrahim,4.6,1
+K0031,C010,Digital Transformation,Fixed Fee,2024-08-23,2024-11-20,12889580.0,4,Active,F. Eze,4.2,1
+K0032,C029,Digital Transformation,Time & Materials,2024-04-24,2025-05-18,62219430.0,14,Active,D. Bello,3.8,1
+K0033,C063,Risk & Compliance,Fixed Fee,2025-03-01,2026-04-24,14090400.0,14,Completed,C. Nwosu,4.1,1
+K0034,C038,Digital Transformation,Time & Materials,2024-06-29,2025-03-25,15967980.0,10,Active,F. Eze,4.3,1
+K0035,C028,Digital Transformation,Time & Materials,2025-09-25,2026-04-22,16570140.0,8,Completed,A. Okafor,4.2,1
+K0036,C035,Data & Analytics,Retainer,2024-08-04,2024-12-31,66215000.0,5,Active,D. Bello,4.2,1
+K0037,C036,Digital Transformation,Retainer,2025-03-30,2025-12-24,78448620.0,10,Active,D. Bello,4.3,1
+K0038,C011,Risk & Compliance,Retainer,2024-05-12,2025-08-04,33858000.0,16,On Hold,C. Nwosu,4.6,1
+K0039,C004,Managed Services,Time & Materials,2024-01-15,2025-06-07,39001500.0,18,Completed,A. Okafor,4.2,1
+K0040,C011,Digital Transformation,Milestone,2025-10-10,2026-04-07,76289850.0,7,Completed,A. Okafor,4.0,1
+K0041,C004,Digital Transformation,Retainer,2024-01-25,2024-10-20,34588860.0,10,Completed,A. Okafor,4.3,1
+K0042,C047,Digital Transformation,Time & Materials,2024-01-08,2024-11-02,39081300.0,11,Completed,C. Nwosu,4.4,1
+K0043,C039,Strategy,Fixed Fee,2024-05-23,2025-04-17,12457260.0,12,Completed,E. Ibrahim,3.2,1
+K0044,C048,Digital Transformation,Time & Materials,2024-02-25,2024-11-20,58601700.0,10,On Hold,D. Bello,4.7,1
+K0045,C022,Data & Analytics,Retainer,2024-08-23,2025-08-17,8491560.0,13,Cancelled,B. Adeyemi,4.9,1
+K0046,C033,Digital Transformation,Time & Materials,2025-05-14,2026-06-07,86679260.0,14,Completed,D. Bello,4.1,1
+K0047,C019,Operations,Fixed Fee,2024-04-18,2024-07-16,10022140.0,4,On Hold,D. Bello,4.4,1
+K0048,C040,Managed Services,Retainer,2025-10-18,2026-01-15,10149000.0,4,Completed,D. Bello,3.7,1
+K0049,C011,Strategy,Time & Materials,2025-09-19,2026-11-12,26323500.0,15,Active,C. Nwosu,4.4,1
+K0050,C005,Operations,Fixed Fee,2024-09-19,2025-12-12,33301500.0,16,Completed,E. Ibrahim,3.7,1
+K0051,C049,Risk & Compliance,Retainer,2024-06-26,2025-12-17,78887340.0,19,Active,F. Eze,4.2,1
+K0052,C014,Operations,Time & Materials,2024-03-11,2025-02-03,15632700.0,12,Active,B. Adeyemi,4.4,1
+K0053,C061,Data & Analytics,Time & Materials,2024-10-30,2025-07-26,28096880.0,10,Completed,A. Okafor,3.7,1
+K0054,C019,Digital Transformation,Time & Materials,2025-01-07,2025-07-05,60673270.0,7,Completed,F. Eze,3.5,1
+K0055,C024,Data & Analytics,Time & Materials,2024-04-06,2025-07-29,32498970.0,16,Active,F. Eze,3.9,1
+K0056,C050,Strategy,Milestone,2025-09-29,2026-01-26,81460160.0,5,Completed,F. Eze,3.8,1
+K0057,C025,Strategy,Retainer,2024-07-22,2025-01-17,13208660.0,7,Completed,E. Ibrahim,3.9,1
+K0058,C014,Strategy,Fixed Fee,2025-02-02,2025-11-28,39617280.0,10,Active,D. Bello,3.5,1
+K0059,C019,Strategy,Time & Materials,2024-12-26,2025-11-20,7425000.0,12,Completed,F. Eze,4.6,1
+K0060,C050,Risk & Compliance,Fixed Fee,2025-03-30,2026-03-24,56740310.0,13,Active,D. Bello,4.0,1
+K0061,C012,Data & Analytics,Time & Materials,2024-10-04,2025-04-01,63611580.0,7,Completed,B. Adeyemi,4.3,1
+K0062,C030,Digital Transformation,Retainer,2025-07-19,2026-01-14,25483080.0,7,On Hold,C. Nwosu,3.3,1
+K0063,C021,Managed Services,Time & Materials,2024-03-03,2024-08-29,72913680.0,6,Cancelled,B. Adeyemi,3.8,1
+K0064,C026,Managed Services,Retainer,2025-03-03,2025-09-28,14943520.0,7,Active,A. Okafor,4.9,1
+K0065,C053,Data & Analytics,Time & Materials,2025-05-08,2026-06-01,5299200.0,14,Active,A. Okafor,3.7,1
+K0066,C041,Managed Services,Time & Materials,2025-05-28,2025-11-23,15950520.0,7,Active,A. Okafor,4.2,1
+K0067,C006,Managed Services,Fixed Fee,2025-09-30,2025-12-28,82784130.0,4,Completed,F. Eze,5.0,1
+K0068,C045,Operations,Fixed Fee,2025-08-27,2026-09-20,72489000.0,14,Active,F. Eze,4.1,1
+K0069,C053,Strategy,Time & Materials,2024-06-07,2025-11-28,8420480.0,18,Completed,B. Adeyemi,4.8,1
+K0070,C042,Strategy,Milestone,2024-09-05,2025-10-29,48042150.0,14,Completed,B. Adeyemi,3.6,1
+K0071,C004,Operations,Retainer,2024-05-28,2025-07-21,47726450.0,15,Active,B. Adeyemi,3.9,1
+K0072,C033,Operations,Fixed Fee,2024-03-12,2024-12-06,15554700.0,10,Active,B. Adeyemi,4.1,1
+K0073,C035,Operations,Fixed Fee,2025-05-12,2025-12-07,33152630.0,8,Active,D. Bello,3.8,1
+K0074,C002,Operations,Fixed Fee,2025-08-30,2026-09-23,32184360.0,14,Completed,D. Bello,4.3,1
+K0075,C050,Operations,Time & Materials,2024-10-28,2025-10-22,16917880.0,13,Active,F. Eze,3.2,1
+K0076,C010,Risk & Compliance,Milestone,2025-08-15,2026-11-07,13167180.0,16,Active,F. Eze,3.6,1
+K0077,C022,Managed Services,Time & Materials,2024-01-31,2024-04-29,32228160.0,4,Completed,D. Bello,4.7,1
+K0078,C021,Digital Transformation,Retainer,2025-05-15,2025-11-10,5929200.0,7,Active,B. Adeyemi,4.2,1
+K0079,C057,Risk & Compliance,Time & Materials,2024-02-05,2025-02-28,40140750.0,13,Completed,A. Okafor,4.3,1
+K0080,C061,Digital Transformation,Retainer,2025-02-23,2026-07-17,55832940.0,18,Active,B. Adeyemi,4.9,1
+K0081,C049,Operations,Time & Materials,2025-10-07,2027-01-29,62180560.0,16,Completed,B. Adeyemi,3.2,1
+K0082,C023,Data & Analytics,Retainer,2024-09-18,2025-11-11,13867710.0,15,Completed,B. Adeyemi,2.6,1
+K0083,C042,Data & Analytics,Fixed Fee,2025-04-22,2026-07-15,76860500.0,16,Active,D. Bello,5.0,1
+K0084,C042,Data & Analytics,Retainer,2025-05-29,2026-10-20,29565120.0,18,Completed,D. Bello,3.4,1
+K0085,C024,Digital Transformation,Fixed Fee,2024-12-07,2025-05-05,27093620.0,6,Active,C. Nwosu,4.1,1
+K0086,C017,Strategy,Time & Materials,2024-10-05,2025-12-28,15089400.0,15,Completed,D. Bello,3.3,1
+K0087,C009,Operations,Fixed Fee,2024-04-17,2024-09-13,63089580.0,6,On Hold,B. Adeyemi,2.8,1
+K0088,C030,Managed Services,Time & Materials,2025-04-09,2026-02-02,86417430.0,11,Active,B. Adeyemi,4.1,1
+K0089,C039,Strategy,Fixed Fee,2025-08-22,2026-09-15,13801320.0,14,Completed,C. Nwosu,4.3,1
+K0090,C047,Operations,Time & Materials,2024-09-07,2025-05-04,18443700.0,9,Completed,C. Nwosu,3.7,1
+K0091,C014,Data & Analytics,Time & Materials,2024-09-06,2025-04-03,43107920.0,8,Completed,C. Nwosu,2.8,1
+K0092,C042,Managed Services,Fixed Fee,2024-04-30,2024-10-26,4883790.0,7,Completed,F. Eze,4.2,1
+K0093,C057,Strategy,Retainer,2024-08-06,2025-12-28,14840320.0,17,Active,A. Okafor,5.0,1
+K0094,C050,Operations,Retainer,2025-02-17,2025-05-17,86089000.0,4,Completed,C. Nwosu,3.2,1
+K0095,C057,Digital Transformation,Milestone,2025-06-04,2026-05-29,38249190.0,12,Active,D. Bello,4.5,1
+K0096,C051,Strategy,Retainer,2025-09-07,2026-01-04,10885300.0,5,Completed,A. Okafor,4.2,1
+K0097,C032,Risk & Compliance,Milestone,2025-06-23,2026-06-17,25178370.0,13,Completed,F. Eze,3.2,1
+K0098,C064,Strategy,Milestone,2024-12-01,2026-01-24,16031690.0,14,Completed,C. Nwosu,4.6,1
+K0099,C045,Operations,Milestone,2024-01-17,2025-04-10,14941000.0,16,On Hold,B. Adeyemi,4.2,1
+K0100,C030,Strategy,Milestone,2024-05-09,2024-11-04,77078490.0,7,Cancelled,F. Eze,4.0,1
+K0101,C047,Operations,Milestone,2024-12-29,2026-05-22,60502650.0,18,Active,E. Ibrahim,4.7,1
+K0102,C061,Data & Analytics,Time & Materials,2025-02-18,2025-10-15,35015400.0,9,Completed,C. Nwosu,4.1,1
+K0103,C022,Risk & Compliance,Fixed Fee,2024-08-21,2025-06-16,16495440.0,11,Completed,C. Nwosu,4.7,1
+K0104,C001,Digital Transformation,Milestone,2025-01-20,2026-06-13,0.0,18,Completed,A. Okafor,5.0,0
+K0105,C010,Managed Services,Time & Materials,2025-09-30,2026-08-25,37580720.0,12,On Hold,B. Adeyemi,4.2,1
+K0106,C047,Risk & Compliance,Retainer,2025-05-04,2026-08-26,33620840.0,16,Completed,A. Okafor,4.3,1
+K0107,C028,Digital Transformation,Milestone,2024-07-28,2024-11-24,17385680.0,5,Completed,D. Bello,3.8,1
+K0108,C003,Risk & Compliance,Time & Materials,2025-10-07,2027-01-29,79006320.0,16,Active,B. Adeyemi,4.9,1
+K0109,C033,Operations,Fixed Fee,2024-07-19,2025-12-10,15788320.0,18,Completed,B. Adeyemi,3.5,1
+K0110,C058,Risk & Compliance,Retainer,2024-04-07,2024-09-03,16166040.0,6,On Hold,C. Nwosu,3.8,1
+K0111,C045,Strategy,Retainer,2025-03-10,2026-08-01,13646150.0,18,Completed,B. Adeyemi,4.1,1
+K0112,C061,Managed Services,Fixed Fee,2025-04-28,2026-03-23,17102840.0,12,Completed,F. Eze,4.0,1
+K0113,C044,Risk & Compliance,Retainer,2025-08-18,2025-11-15,12523070.0,4,Active,E. Ibrahim,3.7,1
+K0114,C005,Risk & Compliance,Retainer,2024-03-04,2025-04-27,49343400.0,14,Completed,E. Ibrahim,4.5,1
+K0115,C004,Risk & Compliance,Milestone,2025-02-27,2025-10-24,14840320.0,9,Completed,C. Nwosu,3.9,1
+K0116,C051,Digital Transformation,Time & Materials,2025-09-26,2026-03-24,74640000.0,7,Completed,E. Ibrahim,3.0,1
+K0117,C060,Digital Transformation,Milestone,2025-01-05,2026-05-29,42289640.0,17,Active,F. Eze,4.7,1
+K0118,C035,Data & Analytics,Fixed Fee,2025-07-22,2026-02-16,77349360.0,8,Active,C. Nwosu,5.0,1
+K0119,C014,Strategy,Retainer,2024-03-23,2025-03-17,32020800.0,13,Cancelled,B. Adeyemi,3.8,1
+K0120,C055,Operations,Milestone,2024-01-12,2024-08-08,71379840.0,8,Active,B. Adeyemi,4.8,1
+K0121,C015,Strategy,Time & Materials,2024-06-21,2025-02-15,17052880.0,9,Completed,B. Adeyemi,3.8,1
+K0122,C051,Strategy,Fixed Fee,2025-08-23,2026-07-18,52153070.0,12,Completed,A. Okafor,3.6,1
+K0123,C006,Digital Transformation,Milestone,2025-06-10,2026-02-04,42453500.0,9,On Hold,D. Bello,3.6,1
+K0124,C029,Digital Transformation,Time & Materials,2025-04-28,2026-03-23,8524070.0,12,Active,B. Adeyemi,4.9,1
+K0125,C032,Risk & Compliance,Fixed Fee,2024-04-03,2025-04-27,54277710.0,13,Completed,E. Ibrahim,4.8,1
+K0126,C037,Digital Transformation,Milestone,2025-09-09,2026-08-04,39770490.0,12,Cancelled,E. Ibrahim,4.4,1
+K0127,C060,Data & Analytics,Retainer,2025-09-10,2026-11-03,35337240.0,15,Completed,E. Ibrahim,3.6,1
+K0128,C041,Risk & Compliance,Milestone,2024-09-06,2025-12-29,14882720.0,16,Completed,B. Adeyemi,4.5,1
+K0129,C043,Strategy,Time & Materials,2025-09-15,2026-02-11,28527480.0,6,Cancelled,B. Adeyemi,3.6,1
+K0130,C053,Digital Transformation,Fixed Fee,2024-06-15,2024-10-12,9968170.0,5,Completed,D. Bello,4.4,1
+K0131,C032,Strategy,Time & Materials,2025-02-25,2025-12-21,7183840.0,11,Completed,B. Adeyemi,3.8,1
+K0132,C047,Managed Services,Time & Materials,2024-12-01,2026-01-24,32656500.0,14,Active,A. Okafor,3.8,1
+K0133,C055,Risk & Compliance,Time & Materials,2024-07-20,2025-11-11,28260000.0,17,Completed,B. Adeyemi,3.8,1
+K0134,C002,Data & Analytics,Fixed Fee,2024-05-16,2025-03-11,41203360.0,11,On Hold,C. Nwosu,3.1,1
+K0135,C061,Risk & Compliance,Fixed Fee,2025-08-31,2026-12-23,55016320.0,17,Completed,C. Nwosu,3.2,1
+K0136,C056,Operations,Fixed Fee,2025-07-11,2026-01-06,9242420.0,7,Completed,F. Eze,4.0,1
+K0137,C036,Managed Services,Fixed Fee,2025-06-09,2026-08-02,0.0,15,Cancelled,B. Adeyemi,3.6,0
+K0138,C042,Managed Services,Time & Materials,2024-08-22,2025-09-15,15185180.0,14,Active,F. Eze,4.5,1
+K0139,C051,Operations,Time & Materials,2025-04-30,2026-07-23,30184350.0,16,Completed,B. Adeyemi,4.7,1
+K0140,C040,Managed Services,Retainer,2025-09-19,2025-12-17,45912620.0,4,Cancelled,F. Eze,3.3,1

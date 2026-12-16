@@ -1,0 +1,4 @@
+PaymentMethod,Payments,Amount
+Check,125,1379287.5
+Wire,126,1277775.0
+ACH,124,1210500.0

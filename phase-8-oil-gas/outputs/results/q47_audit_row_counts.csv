@@ -1,0 +1,9 @@
+TableName,RowCount
+DimDate,731
+DimField,5
+DimWell,20
+DimEquipment,16
+FactProduction,14620
+FactDowntime,1400
+FactMaintenance,900
+FactEnergyConsumption,3655

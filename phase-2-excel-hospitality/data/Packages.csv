@@ -1,0 +1,13 @@
+PackageID,PackageName,IncludesTour,PriceBand
+1,Rainforest Discovery,Y,Mid
+2,Coastal Escape,Y,Premium
+3,Safari Weekend,Y,Premium
+4,Wellness Retreat,N,Premium
+5,Family Adventure,Y,Mid
+6,Solo Explorer,Y,Budget
+7,Honeymoon Hideaway,N,Premium
+8,Corporate Offsite,N,Mid
+9,Birdwatching Trail,Y,Budget
+10,Mountain Hike,Y,Mid
+11,Cultural Immersion,Y,Mid
+12,Budget Eco Stay,N,Budget

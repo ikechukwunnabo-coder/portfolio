@@ -1,0 +1,125 @@
+{
+  "kpis": {
+    "Enrollments": 2500,
+    "Students": 1047,
+    "Courses": 24,
+    "CompletionRate": 54.8,
+    "FinishedCompletionRate": 72.26,
+    "AttendancePct": 80.13,
+    "AvgScore": 67.44,
+    "PassRate": 86.66,
+    "FeesExpected": 257350000.0,
+    "FeesCollected": 191975000.0,
+    "CollectionRate": 74.6
+  },
+  "monthly": [
+    {
+      "Month": "Jan",
+      "Enrolments": 192
+    },
+    {
+      "Month": "Feb",
+      "Enrolments": 170
+    },
+    {
+      "Month": "Mar",
+      "Enrolments": 234
+    },
+    {
+      "Month": "Apr",
+      "Enrolments": 203
+    },
+    {
+      "Month": "May",
+      "Enrolments": 201
+    },
+    {
+      "Month": "Jun",
+      "Enrolments": 213
+    },
+    {
+      "Month": "Jul",
+      "Enrolments": 231
+    },
+    {
+      "Month": "Aug",
+      "Enrolments": 208
+    },
+    {
+      "Month": "Sep",
+      "Enrolments": 191
+    },
+    {
+      "Month": "Oct",
+      "Enrolments": 223
+    },
+    {
+      "Month": "Nov",
+      "Enrolments": 222
+    },
+    {
+      "Month": "Dec",
+      "Enrolments": 212
+    }
+  ],
+  "by_category": [
+    {
+      "Category": "Software Development",
+      "Enrolments": 527,
+      "Completed": 300,
+      "CompletionRate": 56.93
+    },
+    {
+      "Category": "Data & Analytics",
+      "Enrolments": 513,
+      "Completed": 277,
+      "CompletionRate": 54.0
+    },
+    {
+      "Category": "Business",
+      "Enrolments": 437,
+      "Completed": 237,
+      "CompletionRate": 54.23
+    },
+    {
+      "Category": "Digital Marketing",
+      "Enrolments": 424,
+      "Completed": 233,
+      "CompletionRate": 54.95
+    },
+    {
+      "Category": "Design",
+      "Enrolments": 316,
+      "Completed": 168,
+      "CompletionRate": 53.16
+    },
+    {
+      "Category": "Trades",
+      "Enrolments": 283,
+      "Completed": 155,
+      "CompletionRate": 54.77
+    }
+  ],
+  "campus": [
+    {
+      "Campus": "Abuja",
+      "Enrolments": 447
+    },
+    {
+      "Campus": "Ibadan",
+      "Enrolments": 529
+    },
+    {
+      "Campus": "Kano",
+      "Enrolments": 495
+    },
+    {
+      "Campus": "Lagos",
+      "Enrolments": 496
+    },
+    {
+      "Campus": "Port Harcourt",
+      "Enrolments": 533
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+EquipmentName,EquipmentType,FieldName,DowntimeHours,Events,CostImpactUsd
+RM Pump A,Pump,Red Mesa,1054.0,88,608090.4
+ER Separator A,Separator,Eagle Ridge,1034.0,88,582315.2
+RM Compressor A,Compressor,Red Mesa,1014.8,88,589525.2
+GC Separator A,Separator,Gulf Crest,998.0,86,578438.4
+NF Compressor A,Compressor,North Fork,995.8,89,584299.6
+GC Compressor A,Compressor,Gulf Crest,994.6,89,586187.2
+ER Pump A,Pump,Eagle Ridge,968.4,88,562641.2
+GC Generator A,Generator,Gulf Crest,960.8,86,560212.8
+ER Compressor A,Compressor,Eagle Ridge,955.2,88,546951.2
+NF Pump A,Pump,North Fork,954.4,88,513573.2

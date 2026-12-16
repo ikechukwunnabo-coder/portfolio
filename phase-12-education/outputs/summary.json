@@ -1,0 +1,304 @@
+{
+  "summary": {
+    "students": 900,
+    "enrollments": 16516,
+    "avg_score_pct": 68.12622807429804,
+    "pass_rate_pct": 91.47149593470462,
+    "attendance_rate_pct": 87.37916666666666,
+    "fee_due_usd": 1804300.0,
+    "fee_paid_usd": 1644705.0,
+    "fee_balance_usd": 159595.0,
+    "collection_rate_pct": 91.15474145097822,
+    "dq_issues": 0
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "enrolment_by_term",
+      "file": "outputs\\results\\q01_enrolment_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 2,
+      "name": "new_vs_returning_by_term",
+      "file": "outputs\\results\\q02_new_vs_returning_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 3,
+      "name": "enrolment_by_program_term",
+      "file": "outputs\\results\\q03_enrolment_by_program_term.csv",
+      "rows": 24
+    },
+    {
+      "step": 4,
+      "name": "enrolment_by_subject_term",
+      "file": "outputs\\results\\q04_enrolment_by_subject_term.csv",
+      "rows": 60
+    },
+    {
+      "step": 5,
+      "name": "avg_class_fill_rate",
+      "file": "outputs\\results\\q05_avg_class_fill_rate.csv",
+      "rows": 6
+    },
+    {
+      "step": 6,
+      "name": "student_status_mix",
+      "file": "outputs\\results\\q06_student_status_mix.csv",
+      "rows": 3
+    },
+    {
+      "step": 7,
+      "name": "avg_score_by_subject",
+      "file": "outputs\\results\\q07_avg_score_by_subject.csv",
+      "rows": 10
+    },
+    {
+      "step": 8,
+      "name": "avg_score_by_term",
+      "file": "outputs\\results\\q08_avg_score_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 9,
+      "name": "pass_rate_by_subject",
+      "file": "outputs\\results\\q09_pass_rate_by_subject.csv",
+      "rows": 10
+    },
+    {
+      "step": 10,
+      "name": "top_10_students",
+      "file": "outputs\\results\\q10_top_10_students.csv",
+      "rows": 10
+    },
+    {
+      "step": 11,
+      "name": "bottom_10_students",
+      "file": "outputs\\results\\q11_bottom_10_students.csv",
+      "rows": 10
+    },
+    {
+      "step": 12,
+      "name": "score_distribution_buckets",
+      "file": "outputs\\results\\q12_score_distribution_buckets.csv",
+      "rows": 4
+    },
+    {
+      "step": 13,
+      "name": "attendance_rate_by_term",
+      "file": "outputs\\results\\q13_attendance_rate_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 14,
+      "name": "attendance_rate_by_subject",
+      "file": "outputs\\results\\q14_attendance_rate_by_subject.csv",
+      "rows": 10
+    },
+    {
+      "step": 15,
+      "name": "attendance_rate_by_program",
+      "file": "outputs\\results\\q15_attendance_rate_by_program.csv",
+      "rows": 4
+    },
+    {
+      "step": 16,
+      "name": "low_attendance_students",
+      "file": "outputs\\results\\q16_low_attendance_students.csv",
+      "rows": 1
+    },
+    {
+      "step": 17,
+      "name": "fee_collection_by_term",
+      "file": "outputs\\results\\q17_fee_collection_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 18,
+      "name": "outstanding_balance_by_program",
+      "file": "outputs\\results\\q18_outstanding_balance_by_program.csv",
+      "rows": 4
+    },
+    {
+      "step": 19,
+      "name": "fee_payment_status_distribution",
+      "file": "outputs\\results\\q19_fee_payment_status_distribution.csv",
+      "rows": 3
+    },
+    {
+      "step": 20,
+      "name": "top_students_outstanding_balance",
+      "file": "outputs\\results\\q20_top_students_outstanding_balance.csv",
+      "rows": 20
+    },
+    {
+      "step": 21,
+      "name": "teacher_effectiveness",
+      "file": "outputs\\results\\q21_teacher_effectiveness.csv",
+      "rows": 32
+    },
+    {
+      "step": 22,
+      "name": "teacher_workload",
+      "file": "outputs\\results\\q22_teacher_workload.csv",
+      "rows": 32
+    },
+    {
+      "step": 23,
+      "name": "teacher_attendance_outcomes",
+      "file": "outputs\\results\\q23_teacher_attendance_outcomes.csv",
+      "rows": 32
+    },
+    {
+      "step": 24,
+      "name": "department_performance_summary",
+      "file": "outputs\\results\\q24_department_performance_summary.csv",
+      "rows": 3
+    },
+    {
+      "step": 25,
+      "name": "attendance_vs_score_by_student",
+      "file": "outputs\\results\\q25_attendance_vs_score_by_student.csv",
+      "rows": 898
+    },
+    {
+      "step": 26,
+      "name": "attendance_bucket_vs_score",
+      "file": "outputs\\results\\q26_attendance_bucket_vs_score.csv",
+      "rows": 3
+    },
+    {
+      "step": 27,
+      "name": "late_attendance_by_term",
+      "file": "outputs\\results\\q27_late_attendance_by_term.csv",
+      "rows": 6
+    },
+    {
+      "step": 28,
+      "name": "performance_by_assessment_type",
+      "file": "outputs\\results\\q28_performance_by_assessment_type.csv",
+      "rows": 4
+    },
+    {
+      "step": 29,
+      "name": "subject_difficulty_proxy",
+      "file": "outputs\\results\\q29_subject_difficulty_proxy.csv",
+      "rows": 10
+    },
+    {
+      "step": 30,
+      "name": "program_performance_comparison",
+      "file": "outputs\\results\\q30_program_performance_comparison.csv",
+      "rows": 4
+    },
+    {
+      "step": 31,
+      "name": "gender_performance_comparison",
+      "file": "outputs\\results\\q31_gender_performance_comparison.csv",
+      "rows": 2
+    },
+    {
+      "step": 32,
+      "name": "teacher_value_add_proxy",
+      "file": "outputs\\results\\q32_teacher_value_add_proxy.csv",
+      "rows": 32
+    },
+    {
+      "step": 33,
+      "name": "students_at_academic_risk",
+      "file": "outputs\\results\\q33_students_at_academic_risk.csv",
+      "rows": 1
+    },
+    {
+      "step": 34,
+      "name": "fee_collection_rate_trend",
+      "file": "outputs\\results\\q34_fee_collection_rate_trend.csv",
+      "rows": 6
+    },
+    {
+      "step": 35,
+      "name": "discount_impact",
+      "file": "outputs\\results\\q35_discount_impact.csv",
+      "rows": 6
+    },
+    {
+      "step": 36,
+      "name": "unpaid_balance_aging_proxy",
+      "file": "outputs\\results\\q36_unpaid_balance_aging_proxy.csv",
+      "rows": 6
+    },
+    {
+      "step": 37,
+      "name": "revenue_at_risk_students",
+      "file": "outputs\\results\\q37_revenue_at_risk_students.csv",
+      "rows": 25
+    },
+    {
+      "step": 38,
+      "name": "delivery_mode_performance",
+      "file": "outputs\\results\\q38_delivery_mode_performance.csv",
+      "rows": 3
+    },
+    {
+      "step": 39,
+      "name": "capacity_utilization_by_subject",
+      "file": "outputs\\results\\q39_capacity_utilization_by_subject.csv",
+      "rows": 10
+    },
+    {
+      "step": 40,
+      "name": "retention_proxy",
+      "file": "outputs\\results\\q40_retention_proxy.csv",
+      "rows": 5
+    },
+    {
+      "step": 41,
+      "name": "best_performing_classes",
+      "file": "outputs\\results\\q41_best_performing_classes.csv",
+      "rows": 10
+    },
+    {
+      "step": 42,
+      "name": "worst_performing_classes",
+      "file": "outputs\\results\\q42_worst_performing_classes.csv",
+      "rows": 10
+    },
+    {
+      "step": 43,
+      "name": "monthly_attendance_trend",
+      "file": "outputs\\results\\q43_monthly_attendance_trend.csv",
+      "rows": 24
+    },
+    {
+      "step": 44,
+      "name": "monthly_fee_collection_trend",
+      "file": "outputs\\results\\q44_monthly_fee_collection_trend.csv",
+      "rows": 12
+    },
+    {
+      "step": 45,
+      "name": "discount_share",
+      "file": "outputs\\results\\q45_discount_share.csv",
+      "rows": 2
+    },
+    {
+      "step": 46,
+      "name": "dq_null_invalid",
+      "file": "outputs\\results\\q46_dq_null_invalid.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "dq_orphan_keys",
+      "file": "outputs\\results\\q47_dq_orphan_keys.csv",
+      "rows": 1
+    },
+    {
+      "step": 48,
+      "name": "kpi_control_totals",
+      "file": "outputs\\results\\q48_kpi_control_totals.csv",
+      "rows": 1
+    }
+  ]
+}

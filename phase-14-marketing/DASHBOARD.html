@@ -1,0 +1,203 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#f6f5f0'>
+<title>Phase 14 Marketing Dashboard</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:1.6rem 0}
+.kpis .kpi{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:14px 16px}
+.kpis .label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6672}
+.kpis .value{display:block;font-family:Georgia,serif;font-size:1.5rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1rem 0}
+.card{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:16px}
+.card h2{margin:0 0 10px;font-size:1rem;border:0;padding:0}
+.card img{width:100%;height:auto;border-radius:4px}
+.card table{font-size:.8rem;margin:0}
+.note{color:#5b6672;font-size:.92rem}
+@media(max-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main class='wrap'><p style='color:#0d7a6f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px'>Phase 14 — SQL / Marketing</p>
+<h1>Marketing &amp; Customer Intelligence Dashboard</h1>
+<p class='note'>Synthetic/practice dataset. Revenue $1,081,762 on $344,902 spend · ROAS 3.14 · AOV $539 · <a href="REPORT.html">Open 48-step report</a></p>
+<div class='kpis'>
+<div class="kpi"><div class="label">Customers</div><div class="value">1,200</div></div>
+<div class="kpi"><div class="label">Campaigns</div><div class="value">14</div></div>
+<div class="kpi"><div class="label">Ad spend</div><div class="value">$344.9k</div></div>
+<div class="kpi"><div class="label">Revenue</div><div class="value">$1.08m</div></div>
+<div class="kpi"><div class="label">Blended ROAS</div><div class="value">3.14</div></div>
+<div class="kpi"><div class="label">Lead conversion</div><div class="value">19.87%</div></div>
+<div class="kpi"><div class="label">Monthly retention</div><div class="value">92.88%</div></div>
+<div class="kpi"><div class="label">DQ issues</div><div class="value">0</div></div>
+</div>
+<div class='grid'><div class='card'><h2>Monthly spend vs revenue</h2><img src='outputs/charts/monthly_spend_revenue.png' alt='spend vs revenue'></div>
+<div class='card'><h2>ROAS by channel</h2><img src='outputs/charts/roas_by_channel.png' alt='ROAS'></div></div>
+<div class='grid'><div class='card'><h2>CLV proxy by channel</h2><img src='outputs/charts/clv_by_channel.png' alt='CLV'></div>
+<div class='card'><h2>Revenue by segment</h2><img src='outputs/charts/revenue_by_segment.png' alt='segment revenue'></div></div>
+<div class='grid'><div class='card'><h2>Channel unit economics</h2>
+<table><thead><tr><th>Channel</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>CAC</th><th>CLV:CAC</th></tr></thead><tbody><tr><td>Email Marketing</td><td>$17,449</td><td>$157,039</td><td>9.00</td><td>$97</td><td>9.62</td></tr><tr><td>Google Search</td><td>$57,550</td><td>$345,301</td><td>6.00</td><td>$178</td><td>5.73</td></tr><tr><td>Meta Social</td><td>$63,432</td><td>$253,728</td><td>4.00</td><td>$209</td><td>4.00</td></tr><tr><td>Influencer Network</td><td>$30,836</td><td>$86,341</td><td>2.80</td><td>$299</td><td>2.26</td></tr><tr><td>Programmatic Display</td><td>$42,753</td><td>$94,056</td><td>2.20</td><td>$324</td><td>2.62</td></tr><tr><td>TV Advertising</td><td>$62,077</td><td>$74,492</td><td>1.20</td><td>$647</td><td>1.31</td></tr><tr><td>Radio Spots</td><td>$70,806</td><td>$70,806</td><td>1.00</td><td>$1,161</td><td>0.96</td></tr></tbody></table></div>
+<div class='card'><h2>Top campaigns by ROAS</h2>
+<table><thead><tr><th>Campaign</th><th>Channel</th><th>Spend</th><th>Orders</th><th>Revenue</th><th>ROAS</th></tr></thead><tbody><tr><td>Email Marketing 2</td><td>Email Marketing</td><td>$8,724</td><td>155</td><td>$81,308</td><td>9.32</td></tr><tr><td>Email Marketing 1</td><td>Email Marketing</td><td>$8,724</td><td>159</td><td>$75,730</td><td>8.68</td></tr><tr><td>Google Search 2</td><td>Google Search</td><td>$28,775</td><td>272</td><td>$187,348</td><td>6.51</td></tr><tr><td>Google Search 1</td><td>Google Search</td><td>$28,775</td><td>297</td><td>$157,953</td><td>5.49</td></tr><tr><td>Meta Social 2</td><td>Meta Social</td><td>$31,716</td><td>234</td><td>$131,254</td><td>4.14</td></tr><tr><td>Meta Social 1</td><td>Meta Social</td><td>$31,716</td><td>241</td><td>$122,474</td><td>3.86</td></tr><tr><td>Influencer Network 2</td><td>Influencer Network</td><td>$15,418</td><td>99</td><td>$45,232</td><td>2.93</td></tr><tr><td>Influencer Network 1</td><td>Influencer Network</td><td>$15,418</td><td>91</td><td>$41,108</td><td>2.67</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Retention trend</h2><img src='outputs/charts/retention_trend.png' alt='retention'></div>
+<div class='card'><h2>Segment performance</h2>
+<table><thead><tr><th>Segment</th><th>Customers</th><th>Orders</th><th>Revenue</th><th>AOV</th></tr></thead><tbody><tr><td>Enterprise</td><td>128</td><td>205</td><td>$589,708</td><td>$2,877</td></tr><tr><td>Mid-Market</td><td>209</td><td>350</td><td>$300,860</td><td>$860</td></tr><tr><td>SMB</td><td>295</td><td>505</td><td>$123,476</td><td>$245</td></tr><tr><td>Consumer</td><td>568</td><td>946</td><td>$67,718</td><td>$72</td></tr></tbody></table></div></div>
+<p class='note'>Deliverables: <a href="REPORT.html">48-step report</a> · <a href="REPORT.pdf">PDF</a> · <a href="DASHBOARD.xlsx">Excel workbook</a> · <a href="README.md">README</a></p>
+</main></body></html>

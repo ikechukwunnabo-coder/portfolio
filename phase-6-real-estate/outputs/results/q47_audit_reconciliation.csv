@@ -1,0 +1,9 @@
+TableName,RowCount
+DimDate,731
+DimLocation,12
+DimAgent,20
+DimProperty,250
+FactListing,600
+FactSale,360
+FactExpense,750
+FactTransactionCost,1440

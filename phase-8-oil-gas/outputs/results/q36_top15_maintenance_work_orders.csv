@@ -1,0 +1,16 @@
+WorkOrderNo,FullDate,EquipmentName,FieldName,MaintenanceType,Priority,TotalCostUsd,DowntimeHours
+WO-00833,2025-10-16,GC Pump A,Gulf Crest,Corrective,Low,10937.0,6.0
+WO-00482,2025-01-08,SB Pump A,Silver Basin,Corrective,Low,10937.0,6.0
+WO-00758,2025-08-12,GC Generator A,Gulf Crest,Corrective,Low,10937.0,6.0
+WO-00767,2025-08-17,SB Pump A,Silver Basin,Corrective,Low,10841.0,6.0
+WO-00871,2025-11-11,GC Separator A,Gulf Crest,Corrective,Low,10841.0,6.0
+WO-00301,2024-08-17,SB Pump A,Silver Basin,Preventive,High,10757.0,1.0
+WO-00412,2024-11-11,GC Separator A,Gulf Crest,Preventive,High,10757.0,1.0
+WO-00128,2024-04-06,GC Compressor A,Gulf Crest,Preventive,High,10661.0,1.0
+WO-00457,2024-12-22,GC Generator A,Gulf Crest,Preventive,High,10661.0,1.0
+WO-00211,2024-06-11,SB Compressor A,Silver Basin,Preventive,High,10661.0,1.0
+WO-00726,2025-07-21,RM Pump A,Red Mesa,Preventive,High,10627.0,1.0
+WO-00327,2024-09-12,RM Compressor A,Red Mesa,Preventive,High,10627.0,1.0
+WO-00012,2024-01-09,RM Pump A,Red Mesa,Preventive,High,10627.0,1.0
+WO-00381,2024-10-25,ER Pump A,Eagle Ridge,Preventive,High,10627.0,1.0
+WO-00266,2024-07-26,NF Compressor A,North Fork,Preventive,High,10627.0,1.0

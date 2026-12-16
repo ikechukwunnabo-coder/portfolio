@@ -1,0 +1,701 @@
+EmployeeID,EmployeeCode,DepartmentID,PositionID,HireDate,ExitDate,ExitReason,RegrettableFlag,Gender,AgeBand,EmploymentType,Location,MonthlySalaryUsd,PerformanceRating
+1,EMP0001,4,8,2025-06-11,,,0,Male,20-29,Full-time,Lagos,9000,5
+2,EMP0002,1,1,2022-08-27,2025-08-01,Compensation,1,Male,20-29,Full-time,Port Harcourt,6000,5
+3,EMP0003,2,4,2022-10-28,,,0,Male,40-49,Part-time,Remote,9300,4
+4,EMP0004,3,5,2023-02-01,,,0,Female,40-49,Contract,Port Harcourt,4200,5
+5,EMP0005,7,13,2024-07-01,,,0,Female,20-29,Full-time,Abuja,3250,5
+6,EMP0006,7,13,2022-10-29,2025-11-14,Management,1,Female,30-39,Part-time,Remote,3750,5
+7,EMP0007,2,3,2022-10-03,2024-04-24,Personal,0,Female,30-39,Full-time,Abuja,4350,5
+8,EMP0008,2,3,2022-09-05,,,0,Male,30-39,Full-time,Abuja,4450,3
+9,EMP0009,3,5,2023-02-19,2025-03-12,Compensation,1,Female,30-39,Full-time,Remote,4050,4
+10,EMP0010,2,4,2025-10-08,,,0,Female,20-29,Full-time,Port Harcourt,7950,4
+11,EMP0011,2,3,2024-09-03,,,0,Male,50+,Full-time,Port Harcourt,4800,4
+12,EMP0012,4,8,2023-12-15,,,0,Male,20-29,Part-time,Abuja,9600,2
+13,EMP0013,6,12,2023-04-09,,,0,Male,40-49,Full-time,Lagos,8550,5
+14,EMP0014,5,10,2024-05-11,,,0,Female,40-49,Full-time,Port Harcourt,10900,1
+15,EMP0015,5,9,2025-07-17,,,0,Male,30-39,Full-time,Remote,3000,4
+16,EMP0016,3,5,2025-09-28,,,0,Male,50+,Full-time,Port Harcourt,4350,1
+17,EMP0017,2,3,2025-04-05,2025-12-09,Work-Life Balance,0,Female,30-39,Full-time,Abuja,4300,4
+18,EMP0018,6,12,2023-02-11,2024-09-21,Personal,0,Male,30-39,Full-time,Lagos,9400,3
+19,EMP0019,3,6,2021-08-19,2025-05-31,Personal,1,Male,40-49,Full-time,Abuja,8250,4
+20,EMP0020,5,10,2021-05-23,,,0,Male,30-39,Full-time,Abuja,8000,4
+21,EMP0021,3,6,2023-05-31,,,0,Male,50+,Full-time,Lagos,11000,5
+22,EMP0022,7,14,2024-08-18,2025-06-05,Personal,1,Male,50+,Full-time,Lagos,5450,5
+23,EMP0023,1,2,2022-11-14,,,0,Male,40-49,Full-time,Lagos,8900,4
+24,EMP0024,7,14,2024-10-14,,,0,Male,30-39,Full-time,Abuja,5850,4
+25,EMP0025,3,5,2022-04-03,2024-05-08,Relocation,0,Female,30-39,Full-time,Abuja,3850,3
+26,EMP0026,6,11,2025-09-04,,,0,Male,20-29,Full-time,Remote,3550,4
+27,EMP0027,2,3,2025-06-18,2025-12-19,Personal,1,Male,50+,Contract,Abuja,4200,3
+28,EMP0028,4,8,2022-12-31,,,0,Female,20-29,Full-time,Port Harcourt,9000,4
+29,EMP0029,2,3,2025-11-13,,,0,Female,40-49,Full-time,Remote,3200,4
+30,EMP0030,7,14,2021-12-19,,,0,Female,30-39,Full-time,Abuja,5450,3
+31,EMP0031,1,2,2025-03-22,,,0,Male,20-29,Full-time,Abuja,8450,3
+32,EMP0032,3,5,2025-11-02,,,0,Male,50+,Full-time,Remote,3350,4
+33,EMP0033,6,11,2023-12-26,,,0,Male,30-39,Full-time,Abuja,3650,3
+34,EMP0034,7,13,2025-06-25,,,0,Male,40-49,Full-time,Abuja,4050,5
+35,EMP0035,5,9,2022-04-16,,,0,Female,40-49,Part-time,Remote,2850,3
+36,EMP0036,2,3,2022-04-21,,,0,Female,20-29,Contract,Abuja,3600,3
+37,EMP0037,3,6,2024-11-06,2025-06-30,Work-Life Balance,0,Male,20-29,Full-time,Abuja,7300,2
+38,EMP0038,2,4,2022-07-26,,,0,Female,40-49,Contract,Abuja,7250,1
+39,EMP0039,2,3,2024-12-10,,,0,Female,30-39,Full-time,Remote,3800,1
+40,EMP0040,6,12,2022-03-29,2025-04-05,Compensation,1,Male,20-29,Full-time,Port Harcourt,10400,4
+41,EMP0041,4,8,2024-12-21,,,0,Non-binary,30-39,Full-time,Remote,8250,3
+42,EMP0042,7,14,2025-05-02,,,0,Male,20-29,Full-time,Abuja,6450,4
+43,EMP0043,6,11,2024-04-03,,,0,Male,30-39,Full-time,Abuja,3900,4
+44,EMP0044,6,11,2025-05-29,,,0,Male,30-39,Contract,Port Harcourt,4650,4
+45,EMP0045,1,2,2025-02-19,,,0,Female,30-39,Part-time,Port Harcourt,8750,3
+46,EMP0046,6,12,2024-01-14,,,0,Male,30-39,Full-time,Remote,8350,4
+47,EMP0047,1,1,2024-10-29,2025-11-03,Management,0,Male,50+,Full-time,Remote,6550,3
+48,EMP0048,5,9,2025-04-25,2025-11-06,Management,0,Male,20-29,Full-time,Remote,3100,3
+49,EMP0049,3,5,2023-08-01,2024-06-03,Relocation,0,Male,30-39,Full-time,Lagos,4800,3
+50,EMP0050,2,3,2022-04-04,,,0,Male,40-49,Full-time,Port Harcourt,4700,3
+51,EMP0051,7,13,2021-07-01,2024-02-29,Career Growth,1,Male,40-49,Full-time,Remote,3250,5
+52,EMP0052,2,3,2024-11-02,,,0,Female,40-49,Full-time,Remote,3750,4
+53,EMP0053,5,10,2021-01-12,,,0,Male,50+,Full-time,Port Harcourt,9450,4
+54,EMP0054,1,2,2022-02-12,,,0,Female,50+,Full-time,Remote,10300,3
+55,EMP0055,1,2,2024-11-05,,,0,Male,20-29,Full-time,Lagos,8450,3
+56,EMP0056,6,12,2022-04-28,2024-07-03,Career Growth,0,Male,20-29,Contract,Port Harcourt,9000,1
+57,EMP0057,5,10,2023-01-03,,,0,Female,30-39,Full-time,Abuja,8150,5
+58,EMP0058,2,4,2022-08-05,,,0,Female,30-39,Full-time,Remote,8950,1
+59,EMP0059,7,13,2025-11-11,,,0,Male,30-39,Full-time,Lagos,3650,2
+60,EMP0060,5,10,2023-01-07,,,0,Male,30-39,Contract,Remote,8100,3
+61,EMP0061,7,13,2025-09-17,,,0,Male,40-49,Full-time,Lagos,3550,4
+62,EMP0062,2,4,2025-11-13,,,0,Male,30-39,Full-time,Port Harcourt,7600,4
+63,EMP0063,1,2,2023-10-26,,,0,Female,20-29,Full-time,Lagos,8400,3
+64,EMP0064,5,10,2024-12-29,2025-07-25,Compensation,1,Male,20-29,Full-time,Remote,7600,3
+65,EMP0065,2,3,2024-04-21,2025-06-15,Personal,0,Female,30-39,Full-time,Port Harcourt,4650,3
+66,EMP0066,3,5,2024-09-25,2025-04-26,Relocation,1,Female,20-29,Full-time,Port Harcourt,3700,4
+67,EMP0067,4,8,2022-04-21,,,0,Male,40-49,Contract,Port Harcourt,8700,2
+68,EMP0068,3,5,2025-01-10,,,0,Female,50+,Part-time,Abuja,4200,4
+69,EMP0069,3,5,2022-04-12,,,0,Female,40-49,Full-time,Remote,4550,3
+70,EMP0070,3,5,2025-04-12,,,0,Female,20-29,Full-time,Remote,4250,3
+71,EMP0071,1,2,2023-03-23,,,0,Female,20-29,Full-time,Abuja,8050,4
+72,EMP0072,3,5,2024-04-16,,,0,Female,30-39,Full-time,Remote,4250,4
+73,EMP0073,6,11,2022-04-28,,,0,Male,40-49,Full-time,Lagos,4350,2
+74,EMP0074,3,5,2025-10-16,,,0,Female,30-39,Contract,Port Harcourt,3350,1
+75,EMP0075,2,4,2023-08-23,,,0,Female,30-39,Full-time,Port Harcourt,7550,4
+76,EMP0076,5,10,2022-02-26,,,0,Male,40-49,Full-time,Remote,7350,4
+77,EMP0077,3,5,2023-10-23,,,0,Male,20-29,Part-time,Abuja,3450,4
+78,EMP0078,1,2,2025-04-30,,,0,Female,30-39,Full-time,Port Harcourt,7400,5
+79,EMP0079,5,9,2025-06-29,,,0,Female,30-39,Contract,Remote,2850,4
+80,EMP0080,7,13,2022-03-15,,,0,Male,40-49,Part-time,Port Harcourt,3250,4
+81,EMP0081,6,11,2021-09-18,,,0,Female,20-29,Contract,Lagos,3650,4
+82,EMP0082,1,1,2024-08-05,,,0,Female,40-49,Full-time,Remote,6350,3
+83,EMP0083,1,1,2025-03-07,,,0,Female,30-39,Full-time,Remote,5150,3
+84,EMP0084,5,10,2021-06-20,,,0,Female,20-29,Contract,Port Harcourt,10950,5
+85,EMP0085,2,4,2024-02-19,2025-01-11,Relocation,0,Male,30-39,Contract,Port Harcourt,9750,3
+86,EMP0086,7,14,2021-05-09,,,0,Male,20-29,Full-time,Port Harcourt,6650,5
+87,EMP0087,5,10,2025-09-13,,,0,Male,30-39,Full-time,Lagos,10600,5
+88,EMP0088,6,11,2021-05-16,,,0,Male,30-39,Full-time,Lagos,4600,5
+89,EMP0089,1,1,2025-06-18,,,0,Female,40-49,Full-time,Lagos,6000,2
+90,EMP0090,6,11,2025-11-06,,,0,Non-binary,40-49,Contract,Remote,3750,4
+91,EMP0091,6,11,2024-09-28,,,0,Female,20-29,Full-time,Remote,4200,2
+92,EMP0092,1,1,2023-12-30,,,0,Male,40-49,Full-time,Abuja,6650,5
+93,EMP0093,7,13,2025-07-01,,,0,Female,30-39,Full-time,Remote,3350,4
+94,EMP0094,2,3,2022-04-22,2025-03-13,Personal,0,Female,30-39,Full-time,Abuja,3650,4
+95,EMP0095,8,15,2024-12-11,,,0,Female,30-39,Full-time,Lagos,4250,2
+96,EMP0096,4,8,2025-10-22,,,0,Male,40-49,Full-time,Abuja,10950,3
+97,EMP0097,1,2,2024-10-19,,,0,Male,20-29,Full-time,Lagos,7950,4
+98,EMP0098,3,5,2022-11-15,2024-06-02,Personal,1,Male,30-39,Full-time,Lagos,3250,4
+99,EMP0099,2,4,2024-01-15,2025-11-30,Management,0,Female,20-29,Full-time,Remote,7850,4
+100,EMP0100,8,16,2023-01-31,,,0,Female,40-49,Full-time,Remote,6350,5
+101,EMP0101,5,9,2025-10-13,,,0,Male,30-39,Full-time,Remote,2750,4
+102,EMP0102,4,8,2021-02-19,2024-02-24,Personal,1,Male,50+,Full-time,Abuja,9850,4
+103,EMP0103,2,3,2022-11-03,2025-11-25,Career Growth,0,Female,30-39,Full-time,Abuja,4250,3
+104,EMP0104,2,3,2023-05-05,,,0,Male,40-49,Full-time,Remote,4600,4
+105,EMP0105,4,7,2025-11-02,,,0,Female,30-39,Full-time,Port Harcourt,6150,3
+106,EMP0106,3,6,2025-11-04,,,0,Female,40-49,Contract,Port Harcourt,9450,4
+107,EMP0107,1,1,2022-04-30,,,0,Male,30-39,Full-time,Abuja,7200,4
+108,EMP0108,2,3,2022-09-19,,,0,Female,20-29,Full-time,Abuja,4750,4
+109,EMP0109,7,14,2021-05-28,,,0,Female,20-29,Full-time,Port Harcourt,5850,4
+110,EMP0110,1,1,2022-08-11,2024-09-28,Career Growth,1,Female,30-39,Full-time,Lagos,5950,4
+111,EMP0111,3,6,2024-12-17,,,0,Male,20-29,Contract,Abuja,9450,5
+112,EMP0112,8,16,2024-06-14,,,0,Female,30-39,Full-time,Port Harcourt,5200,5
+113,EMP0113,2,3,2024-02-07,,,0,Male,30-39,Full-time,Lagos,4250,2
+114,EMP0114,5,9,2024-03-31,2025-06-01,Relocation,0,Male,20-29,Full-time,Port Harcourt,2500,3
+115,EMP0115,5,9,2021-04-19,,,0,Female,40-49,Part-time,Abuja,2900,3
+116,EMP0116,3,6,2023-01-09,2024-10-24,Management,0,Female,30-39,Full-time,Port Harcourt,9250,4
+117,EMP0117,3,6,2025-06-17,,,0,Female,40-49,Contract,Remote,9500,5
+118,EMP0118,1,2,2024-03-31,,,0,Female,40-49,Full-time,Port Harcourt,7250,4
+119,EMP0119,5,9,2021-03-20,,,0,Male,40-49,Full-time,Lagos,2950,4
+120,EMP0120,2,3,2021-06-14,2024-07-27,Career Growth,1,Male,20-29,Full-time,Abuja,4050,4
+121,EMP0121,8,16,2025-05-08,,,0,Female,30-39,Part-time,Lagos,6850,3
+122,EMP0122,7,13,2022-03-11,,,0,Male,30-39,Full-time,Remote,3500,4
+123,EMP0123,4,8,2024-11-23,,,0,Male,30-39,Full-time,Port Harcourt,10700,4
+124,EMP0124,6,12,2022-08-28,,,0,Female,30-39,Full-time,Port Harcourt,8850,5
+125,EMP0125,3,6,2025-02-16,,,0,Female,30-39,Full-time,Abuja,8650,4
+126,EMP0126,7,14,2024-05-12,2025-05-18,Management,0,Male,20-29,Part-time,Remote,5250,4
+127,EMP0127,2,4,2022-02-19,2025-09-11,Management,1,Female,20-29,Full-time,Port Harcourt,8150,4
+128,EMP0128,8,16,2025-08-06,,,0,Female,20-29,Full-time,Lagos,6950,4
+129,EMP0129,7,13,2023-12-01,,,0,Male,40-49,Full-time,Lagos,3450,3
+130,EMP0130,4,8,2021-03-09,,,0,Male,40-49,Part-time,Port Harcourt,10800,4
+131,EMP0131,7,14,2021-12-05,2024-10-13,Compensation,0,Female,30-39,Full-time,Port Harcourt,5050,3
+132,EMP0132,8,15,2022-03-24,,,0,Male,40-49,Contract,Abuja,4350,4
+133,EMP0133,1,2,2024-02-02,,,0,Female,20-29,Full-time,Remote,8700,5
+134,EMP0134,3,6,2025-05-13,,,0,Female,30-39,Contract,Lagos,7900,4
+135,EMP0135,3,5,2022-01-11,,,0,Female,40-49,Full-time,Port Harcourt,4650,2
+136,EMP0136,2,4,2025-02-06,2025-12-03,Performance,0,Female,50+,Full-time,Port Harcourt,10150,3
+137,EMP0137,1,2,2024-09-24,,,0,Female,40-49,Full-time,Remote,9150,4
+138,EMP0138,1,2,2021-06-29,,,0,Male,20-29,Full-time,Abuja,7200,5
+139,EMP0139,6,11,2023-07-31,,,0,Female,20-29,Part-time,Port Harcourt,3200,3
+140,EMP0140,3,5,2024-06-01,,,0,Male,40-49,Part-time,Remote,4550,4
+141,EMP0141,3,5,2024-05-01,2025-02-17,Career Growth,1,Male,40-49,Part-time,Abuja,3850,5
+142,EMP0142,2,4,2025-08-26,,,0,Female,30-39,Full-time,Abuja,8400,3
+143,EMP0143,2,4,2024-04-15,,,0,Male,40-49,Full-time,Remote,7600,4
+144,EMP0144,2,4,2025-11-07,,,0,Female,20-29,Full-time,Lagos,8350,4
+145,EMP0145,1,1,2022-05-08,,,0,Male,40-49,Full-time,Remote,4950,5
+146,EMP0146,2,3,2021-09-07,,,0,Male,30-39,Full-time,Lagos,3250,5
+147,EMP0147,4,8,2025-09-07,,,0,Female,30-39,Full-time,Port Harcourt,7500,3
+148,EMP0148,2,4,2025-05-26,,,0,Female,40-49,Full-time,Port Harcourt,10850,2
+149,EMP0149,5,9,2022-05-15,2025-11-06,Compensation,0,Male,40-49,Full-time,Port Harcourt,2650,3
+150,EMP0150,8,15,2025-07-31,,,0,Female,30-39,Full-time,Lagos,4050,4
+151,EMP0151,5,9,2023-11-10,2025-03-08,Work-Life Balance,1,Male,30-39,Full-time,Abuja,3150,3
+152,EMP0152,2,3,2024-07-31,,,0,Male,20-29,Contract,Remote,3900,4
+153,EMP0153,8,16,2022-11-21,,,0,Male,40-49,Contract,Lagos,5750,3
+154,EMP0154,3,5,2023-09-20,,,0,Female,20-29,Contract,Lagos,4800,3
+155,EMP0155,3,6,2021-04-01,,,0,Female,20-29,Full-time,Port Harcourt,8100,4
+156,EMP0156,1,2,2024-10-19,,,0,Male,30-39,Full-time,Port Harcourt,10750,4
+157,EMP0157,1,2,2025-01-12,,,0,Female,40-49,Full-time,Port Harcourt,10700,4
+158,EMP0158,2,3,2023-07-10,2025-12-04,Performance,1,Female,40-49,Full-time,Abuja,3500,5
+159,EMP0159,7,13,2025-09-05,,,0,Female,40-49,Full-time,Port Harcourt,3700,3
+160,EMP0160,2,4,2025-06-01,,,0,Female,50+,Full-time,Remote,8600,3
+161,EMP0161,5,10,2025-10-29,,,0,Female,50+,Full-time,Port Harcourt,8500,3
+162,EMP0162,3,5,2022-06-11,,,0,Female,40-49,Full-time,Abuja,3550,4
+163,EMP0163,1,2,2021-09-15,,,0,Female,30-39,Full-time,Lagos,7450,4
+164,EMP0164,1,2,2023-01-19,,,0,Male,30-39,Contract,Port Harcourt,9350,5
+165,EMP0165,7,13,2025-04-21,2025-10-19,Compensation,1,Non-binary,20-29,Contract,Lagos,4000,4
+166,EMP0166,2,4,2022-09-01,,,0,Male,40-49,Full-time,Lagos,9350,3
+167,EMP0167,1,1,2023-05-25,2024-11-28,Personal,0,Male,30-39,Full-time,Port Harcourt,5250,2
+168,EMP0168,7,13,2023-02-13,,,0,Male,30-39,Part-time,Abuja,4100,3
+169,EMP0169,2,4,2025-02-14,2025-09-02,Career Growth,1,Female,30-39,Full-time,Remote,9250,4
+170,EMP0170,1,1,2021-07-22,,,0,Female,30-39,Full-time,Port Harcourt,6000,4
+171,EMP0171,3,5,2021-09-01,,,0,Female,30-39,Full-time,Abuja,4600,5
+172,EMP0172,2,3,2022-02-19,,,0,Male,30-39,Full-time,Remote,4650,3
+173,EMP0173,3,6,2023-02-24,,,0,Male,30-39,Full-time,Abuja,7550,3
+174,EMP0174,2,3,2025-06-20,,,0,Female,40-49,Part-time,Port Harcourt,4500,3
+175,EMP0175,1,2,2022-12-18,,,0,Female,20-29,Contract,Lagos,10300,4
+176,EMP0176,4,7,2022-08-29,,,0,Male,20-29,Full-time,Port Harcourt,6900,3
+177,EMP0177,2,4,2025-01-30,2025-10-14,Performance,1,Male,30-39,Full-time,Port Harcourt,8500,4
+178,EMP0178,7,14,2022-01-15,,,0,Female,30-39,Full-time,Remote,6350,3
+179,EMP0179,3,6,2025-10-09,,,0,Male,30-39,Full-time,Remote,7500,4
+180,EMP0180,2,3,2025-01-02,2025-07-03,Compensation,0,Male,20-29,Full-time,Port Harcourt,4500,3
+181,EMP0181,2,4,2024-03-27,2024-10-08,Work-Life Balance,0,Female,30-39,Part-time,Remote,8000,3
+182,EMP0182,2,4,2021-11-12,,,0,Female,20-29,Full-time,Abuja,9900,3
+183,EMP0183,5,9,2022-06-27,,,0,Female,50+,Part-time,Abuja,2400,4
+184,EMP0184,7,14,2021-08-01,,,0,Male,40-49,Full-time,Lagos,6900,3
+185,EMP0185,5,9,2024-11-23,2025-06-24,Career Growth,0,Male,20-29,Full-time,Abuja,2650,1
+186,EMP0186,7,14,2023-01-03,2024-01-25,Work-Life Balance,0,Female,30-39,Full-time,Port Harcourt,6700,3
+187,EMP0187,2,3,2021-01-22,2025-10-31,Career Growth,0,Male,40-49,Full-time,Port Harcourt,3750,1
+188,EMP0188,8,15,2022-10-28,,,0,Female,30-39,Full-time,Port Harcourt,4000,5
+189,EMP0189,3,6,2025-02-27,,,0,Male,20-29,Full-time,Abuja,7350,3
+190,EMP0190,2,4,2022-04-08,,,0,Female,30-39,Part-time,Abuja,7400,4
+191,EMP0191,3,5,2025-05-11,,,0,Male,30-39,Full-time,Lagos,4700,3
+192,EMP0192,5,9,2022-12-18,2024-06-10,Management,1,Non-binary,40-49,Full-time,Remote,2600,4
+193,EMP0193,2,3,2024-11-08,,,0,Female,30-39,Full-time,Remote,3750,4
+194,EMP0194,5,10,2022-03-23,,,0,Male,30-39,Full-time,Lagos,9200,4
+195,EMP0195,2,4,2023-10-09,2025-05-26,Work-Life Balance,0,Male,30-39,Full-time,Lagos,7800,2
+196,EMP0196,1,2,2025-09-25,,,0,Female,30-39,Full-time,Abuja,9800,4
+197,EMP0197,2,4,2023-11-06,,,0,Male,20-29,Part-time,Lagos,10050,5
+198,EMP0198,4,8,2023-11-02,2025-11-20,Management,0,Male,30-39,Full-time,Abuja,8500,4
+199,EMP0199,3,5,2024-02-14,2025-05-20,Performance,0,Female,30-39,Full-time,Port Harcourt,3900,3
+200,EMP0200,7,13,2022-02-01,,,0,Female,40-49,Full-time,Port Harcourt,4300,5
+201,EMP0201,5,10,2022-10-28,,,0,Male,30-39,Contract,Abuja,7750,3
+202,EMP0202,2,4,2021-07-05,,,0,Female,40-49,Contract,Abuja,8450,4
+203,EMP0203,1,1,2021-08-24,2025-05-27,Career Growth,1,Male,30-39,Full-time,Abuja,5650,4
+204,EMP0204,3,5,2025-08-27,,,0,Male,20-29,Full-time,Abuja,4450,2
+205,EMP0205,7,13,2025-04-26,2025-11-27,Relocation,1,Male,30-39,Full-time,Lagos,4650,4
+206,EMP0206,2,3,2024-08-25,,,0,Male,30-39,Full-time,Abuja,3800,4
+207,EMP0207,2,4,2023-10-20,,,0,Female,40-49,Full-time,Abuja,9750,5
+208,EMP0208,5,10,2021-07-26,,,0,Male,30-39,Contract,Abuja,7950,4
+209,EMP0209,1,1,2023-09-03,2024-06-17,Career Growth,1,Male,30-39,Part-time,Abuja,6450,5
+210,EMP0210,6,12,2025-09-16,,,0,Female,30-39,Part-time,Lagos,9400,3
+211,EMP0211,1,2,2025-05-16,2025-12-08,Relocation,0,Male,30-39,Full-time,Port Harcourt,9700,5
+212,EMP0212,2,4,2024-05-28,2025-01-06,Management,1,Male,30-39,Full-time,Remote,10950,4
+213,EMP0213,8,15,2023-07-15,,,0,Female,40-49,Full-time,Lagos,4700,4
+214,EMP0214,5,10,2024-03-26,,,0,Male,40-49,Full-time,Lagos,9200,4
+215,EMP0215,1,1,2024-03-12,,,0,Female,20-29,Contract,Remote,5550,2
+216,EMP0216,3,6,2022-04-24,2024-10-18,Personal,1,Female,30-39,Part-time,Lagos,8850,4
+217,EMP0217,7,14,2024-09-01,2025-05-19,Career Growth,1,Male,50+,Contract,Abuja,5150,4
+218,EMP0218,1,2,2024-08-22,,,0,Female,50+,Full-time,Lagos,9450,2
+219,EMP0219,2,3,2022-07-22,,,0,Female,30-39,Full-time,Remote,4500,5
+220,EMP0220,7,13,2024-02-22,,,0,Male,20-29,Full-time,Lagos,4550,4
+221,EMP0221,5,10,2024-01-26,2024-11-06,Compensation,0,Male,50+,Full-time,Abuja,10100,4
+222,EMP0222,2,4,2023-06-19,,,0,Male,30-39,Part-time,Abuja,8350,3
+223,EMP0223,2,4,2023-04-12,,,0,Male,30-39,Full-time,Port Harcourt,7450,4
+224,EMP0224,6,12,2023-11-20,,,0,Male,30-39,Full-time,Remote,7600,4
+225,EMP0225,7,13,2021-06-30,,,0,Female,20-29,Full-time,Port Harcourt,3850,3
+226,EMP0226,2,3,2024-04-04,,,0,Male,20-29,Full-time,Remote,3550,4
+227,EMP0227,2,4,2025-06-26,,,0,Female,30-39,Contract,Port Harcourt,10150,5
+228,EMP0228,3,5,2024-10-29,,,0,Male,30-39,Full-time,Remote,3300,3
+229,EMP0229,2,4,2024-11-09,,,0,Male,30-39,Contract,Remote,9300,3
+230,EMP0230,6,12,2024-09-27,,,0,Female,40-49,Full-time,Port Harcourt,9100,2
+231,EMP0231,1,2,2024-07-01,,,0,Male,20-29,Full-time,Remote,9050,5
+232,EMP0232,7,13,2025-10-22,,,0,Female,20-29,Full-time,Remote,3800,3
+233,EMP0233,6,11,2024-03-01,,,0,Female,30-39,Full-time,Port Harcourt,4650,4
+234,EMP0234,7,14,2025-06-11,,,0,Female,30-39,Full-time,Abuja,6400,3
+235,EMP0235,2,4,2023-08-29,,,0,Female,30-39,Full-time,Port Harcourt,8800,4
+236,EMP0236,7,13,2025-04-27,,,0,Male,20-29,Full-time,Port Harcourt,4700,4
+237,EMP0237,1,2,2025-04-09,,,0,Male,20-29,Full-time,Port Harcourt,10850,4
+238,EMP0238,3,6,2023-07-03,,,0,Female,30-39,Part-time,Port Harcourt,7700,4
+239,EMP0239,4,8,2025-06-14,,,0,Female,40-49,Full-time,Abuja,7250,4
+240,EMP0240,2,4,2025-03-06,,,0,Female,20-29,Contract,Lagos,9700,4
+241,EMP0241,7,13,2023-10-08,,,0,Male,20-29,Full-time,Abuja,3900,3
+242,EMP0242,4,7,2023-04-10,,,0,Female,40-49,Full-time,Port Harcourt,4900,5
+243,EMP0243,3,5,2021-08-30,,,0,Male,30-39,Full-time,Remote,3600,4
+244,EMP0244,4,8,2025-10-18,,,0,Female,30-39,Contract,Port Harcourt,8250,4
+245,EMP0245,7,13,2024-11-05,2025-05-27,Management,1,Male,30-39,Contract,Abuja,4300,4
+246,EMP0246,5,10,2021-06-08,,,0,Female,20-29,Full-time,Remote,9350,4
+247,EMP0247,7,13,2021-10-20,,,0,Female,30-39,Full-time,Remote,3850,2
+248,EMP0248,1,1,2024-08-19,,,0,Non-binary,30-39,Contract,Port Harcourt,5750,5
+249,EMP0249,5,9,2023-06-30,2024-01-27,Work-Life Balance,1,Male,20-29,Full-time,Remote,2900,5
+250,EMP0250,3,6,2024-12-16,,,0,Female,50+,Full-time,Remote,10400,5
+251,EMP0251,7,14,2023-08-23,,,0,Male,30-39,Full-time,Remote,5200,4
+252,EMP0252,3,6,2022-08-10,,,0,Male,30-39,Part-time,Remote,8750,1
+253,EMP0253,7,13,2024-03-15,,,0,Female,20-29,Full-time,Port Harcourt,4350,5
+254,EMP0254,1,1,2025-07-29,,,0,Male,20-29,Part-time,Abuja,7050,5
+255,EMP0255,5,10,2022-01-09,2025-02-04,Compensation,1,Female,30-39,Full-time,Port Harcourt,8950,4
+256,EMP0256,5,9,2024-04-16,,,0,Male,30-39,Full-time,Port Harcourt,3100,4
+257,EMP0257,2,4,2023-01-02,2024-04-06,Compensation,0,Male,20-29,Full-time,Abuja,7950,3
+258,EMP0258,5,10,2025-10-04,,,0,Male,30-39,Full-time,Port Harcourt,7250,5
+259,EMP0259,6,11,2025-03-16,,,0,Male,30-39,Full-time,Port Harcourt,4750,4
+260,EMP0260,4,7,2022-04-27,,,0,Female,50+,Full-time,Remote,6450,4
+261,EMP0261,3,6,2023-06-18,,,0,Female,40-49,Full-time,Port Harcourt,8200,3
+262,EMP0262,3,6,2021-05-23,2025-09-01,Career Growth,0,Male,30-39,Full-time,Abuja,7950,3
+263,EMP0263,6,12,2022-01-12,,,0,Female,30-39,Full-time,Abuja,8250,1
+264,EMP0264,5,10,2022-12-18,2025-05-29,Career Growth,0,Female,30-39,Full-time,Port Harcourt,10350,5
+265,EMP0265,1,1,2023-12-19,,,0,Female,40-49,Contract,Remote,6950,1
+266,EMP0266,1,2,2024-07-15,,,0,Male,40-49,Part-time,Lagos,10050,3
+267,EMP0267,1,2,2023-10-22,,,0,Female,30-39,Full-time,Port Harcourt,8600,3
+268,EMP0268,1,2,2025-04-26,,,0,Female,30-39,Contract,Lagos,10600,3
+269,EMP0269,7,13,2022-06-27,,,0,Male,30-39,Full-time,Abuja,3650,4
+270,EMP0270,4,7,2021-03-03,,,0,Male,30-39,Full-time,Remote,5500,4
+271,EMP0271,5,10,2025-03-26,,,0,Male,50+,Full-time,Port Harcourt,8400,5
+272,EMP0272,1,2,2023-12-12,,,0,Female,20-29,Full-time,Abuja,9650,4
+273,EMP0273,5,9,2021-07-09,,,0,Female,40-49,Full-time,Port Harcourt,2800,4
+274,EMP0274,2,3,2025-09-19,,,0,Male,20-29,Full-time,Lagos,4000,4
+275,EMP0275,1,1,2025-05-14,,,0,Female,30-39,Full-time,Remote,6950,5
+276,EMP0276,2,4,2023-07-21,,,0,Male,20-29,Full-time,Port Harcourt,7450,4
+277,EMP0277,2,4,2025-03-10,2025-10-23,Work-Life Balance,1,Male,30-39,Full-time,Remote,7850,4
+278,EMP0278,5,10,2025-02-13,,,0,Female,50+,Contract,Abuja,8350,4
+279,EMP0279,6,12,2025-09-26,,,0,Male,40-49,Full-time,Remote,9150,5
+280,EMP0280,7,14,2022-05-31,2024-02-28,Management,1,Male,20-29,Contract,Lagos,5400,4
+281,EMP0281,1,1,2023-01-17,,,0,Female,30-39,Contract,Lagos,6750,3
+282,EMP0282,7,14,2024-11-13,,,0,Female,40-49,Contract,Lagos,6950,4
+283,EMP0283,6,11,2023-09-01,,,0,Female,40-49,Full-time,Abuja,4450,3
+284,EMP0284,1,1,2021-04-28,,,0,Male,30-39,Full-time,Port Harcourt,7100,4
+285,EMP0285,7,14,2023-02-23,,,0,Male,30-39,Full-time,Port Harcourt,6100,4
+286,EMP0286,1,1,2025-04-28,,,0,Male,30-39,Full-time,Lagos,7100,4
+287,EMP0287,7,14,2025-06-04,,,0,Female,20-29,Full-time,Remote,5500,5
+288,EMP0288,3,6,2023-02-02,,,0,Male,30-39,Full-time,Abuja,7550,5
+289,EMP0289,1,2,2021-10-31,2025-05-16,Personal,0,Female,20-29,Full-time,Port Harcourt,7650,4
+290,EMP0290,7,14,2022-01-07,,,0,Female,30-39,Part-time,Remote,5600,4
+291,EMP0291,2,3,2023-11-30,,,0,Male,20-29,Full-time,Port Harcourt,4700,1
+292,EMP0292,5,9,2025-05-25,2025-11-24,Management,1,Male,30-39,Full-time,Remote,2900,4
+293,EMP0293,4,8,2024-12-18,,,0,Non-binary,30-39,Contract,Abuja,10300,5
+294,EMP0294,1,1,2021-06-17,2025-04-28,Personal,0,Male,40-49,Full-time,Lagos,5100,5
+295,EMP0295,5,9,2023-09-06,,,0,Female,20-29,Full-time,Abuja,2950,4
+296,EMP0296,4,8,2021-06-09,2024-03-28,Work-Life Balance,1,Male,20-29,Contract,Lagos,9250,4
+297,EMP0297,1,1,2025-11-09,,,0,Female,20-29,Full-time,Remote,6700,5
+298,EMP0298,5,9,2023-03-16,,,0,Male,40-49,Contract,Abuja,2600,4
+299,EMP0299,6,11,2021-01-04,,,0,Female,40-49,Full-time,Remote,4350,4
+300,EMP0300,1,1,2022-09-21,,,0,Male,40-49,Full-time,Port Harcourt,6050,4
+301,EMP0301,2,4,2022-03-09,,,0,Male,30-39,Full-time,Abuja,10150,4
+302,EMP0302,5,10,2024-12-27,2025-07-02,Compensation,0,Male,30-39,Full-time,Remote,9100,4
+303,EMP0303,6,11,2021-04-16,,,0,Male,50+,Full-time,Remote,4050,4
+304,EMP0304,5,10,2024-08-31,2025-11-08,Work-Life Balance,0,Male,30-39,Part-time,Abuja,7400,3
+305,EMP0305,5,9,2022-11-28,2024-12-27,Work-Life Balance,1,Female,30-39,Full-time,Port Harcourt,2800,4
+306,EMP0306,2,4,2024-04-25,2025-07-16,Management,1,Female,20-29,Full-time,Lagos,9350,4
+307,EMP0307,4,7,2025-04-07,,,0,Female,30-39,Full-time,Abuja,5000,4
+308,EMP0308,5,10,2025-08-29,,,0,Female,30-39,Full-time,Remote,8500,4
+309,EMP0309,2,4,2023-10-16,,,0,Female,30-39,Contract,Remote,7900,3
+310,EMP0310,6,11,2024-01-29,,,0,Male,40-49,Full-time,Port Harcourt,4500,5
+311,EMP0311,2,3,2025-09-14,,,0,Male,40-49,Full-time,Port Harcourt,3700,3
+312,EMP0312,8,16,2025-09-22,,,0,Female,30-39,Full-time,Abuja,5650,4
+313,EMP0313,4,7,2024-02-27,,,0,Female,30-39,Full-time,Port Harcourt,4900,4
+314,EMP0314,6,11,2021-11-14,,,0,Female,30-39,Full-time,Abuja,3850,4
+315,EMP0315,2,3,2025-10-15,,,0,Male,40-49,Contract,Abuja,3600,4
+316,EMP0316,3,6,2024-09-01,,,0,Male,50+,Full-time,Abuja,10150,5
+317,EMP0317,2,3,2022-01-11,2024-10-17,Management,0,Female,20-29,Full-time,Lagos,3850,4
+318,EMP0318,4,7,2021-11-05,,,0,Male,20-29,Contract,Remote,5750,3
+319,EMP0319,3,5,2024-03-16,,,0,Male,30-39,Full-time,Lagos,4750,4
+320,EMP0320,4,8,2025-11-03,,,0,Male,40-49,Full-time,Remote,9850,4
+321,EMP0321,7,14,2021-12-10,2024-01-04,Career Growth,0,Female,30-39,Contract,Abuja,6650,3
+322,EMP0322,5,10,2023-11-13,2025-11-09,Work-Life Balance,1,Male,40-49,Full-time,Abuja,10350,4
+323,EMP0323,6,12,2025-09-13,,,0,Male,30-39,Part-time,Lagos,8250,3
+324,EMP0324,2,4,2022-03-21,,,0,Male,50+,Full-time,Remote,7600,5
+325,EMP0325,2,3,2024-01-19,2025-12-06,Performance,1,Female,20-29,Contract,Remote,4350,4
+326,EMP0326,1,2,2022-03-26,,,0,Female,30-39,Contract,Abuja,9100,4
+327,EMP0327,1,1,2025-06-29,,,0,Female,30-39,Full-time,Remote,5450,4
+328,EMP0328,4,8,2021-11-12,2024-07-14,Management,1,Male,30-39,Full-time,Remote,9350,5
+329,EMP0329,6,11,2024-12-25,,,0,Male,40-49,Full-time,Abuja,3550,4
+330,EMP0330,6,11,2025-09-08,,,0,Male,30-39,Full-time,Remote,3900,4
+331,EMP0331,3,6,2023-08-03,2024-05-12,Compensation,0,Female,30-39,Full-time,Remote,11000,3
+332,EMP0332,3,5,2023-01-19,,,0,Female,50+,Full-time,Lagos,3750,4
+333,EMP0333,8,16,2021-01-23,,,0,Female,40-49,Full-time,Port Harcourt,5200,3
+334,EMP0334,5,9,2024-12-18,2025-09-25,Compensation,1,Male,30-39,Part-time,Abuja,2650,4
+335,EMP0335,5,10,2024-11-27,,,0,Female,20-29,Full-time,Remote,8950,4
+336,EMP0336,2,3,2024-09-15,,,0,Male,30-39,Full-time,Remote,3700,1
+337,EMP0337,1,1,2021-11-07,,,0,Female,40-49,Full-time,Lagos,6450,4
+338,EMP0338,2,4,2025-03-15,,,0,Female,30-39,Contract,Lagos,8200,2
+339,EMP0339,3,5,2023-10-11,2024-05-18,Career Growth,0,Male,30-39,Full-time,Abuja,4700,3
+340,EMP0340,2,3,2022-05-03,,,0,Male,50+,Full-time,Port Harcourt,3850,4
+341,EMP0341,4,7,2024-10-24,2025-08-07,Relocation,0,Male,30-39,Part-time,Lagos,7050,3
+342,EMP0342,8,15,2024-09-07,2025-09-11,Compensation,0,Male,30-39,Full-time,Port Harcourt,3450,3
+343,EMP0343,3,5,2025-11-15,,,0,Male,30-39,Full-time,Abuja,3250,4
+344,EMP0344,2,3,2022-10-31,,,0,Female,40-49,Full-time,Port Harcourt,4500,4
+345,EMP0345,1,2,2021-06-14,2025-08-23,Management,1,Male,50+,Full-time,Abuja,9750,4
+346,EMP0346,4,7,2023-03-01,2024-08-22,Career Growth,1,Female,30-39,Full-time,Remote,6550,4
+347,EMP0347,5,9,2023-01-15,,,0,Male,30-39,Full-time,Port Harcourt,2600,4
+348,EMP0348,6,11,2022-12-07,,,0,Female,30-39,Full-time,Remote,3450,4
+349,EMP0349,2,3,2024-07-11,,,0,Male,20-29,Full-time,Abuja,4350,2
+350,EMP0350,7,14,2021-06-22,2024-04-17,Compensation,1,Male,40-49,Full-time,Port Harcourt,5500,4
+351,EMP0351,1,1,2023-02-03,,,0,Female,40-49,Contract,Lagos,6400,5
+352,EMP0352,1,1,2021-07-31,2025-05-25,Work-Life Balance,0,Female,40-49,Full-time,Lagos,5900,3
+353,EMP0353,1,2,2025-10-22,,,0,Female,30-39,Full-time,Remote,10500,4
+354,EMP0354,3,5,2023-09-05,2025-10-26,Work-Life Balance,0,Male,30-39,Full-time,Port Harcourt,3600,4
+355,EMP0355,7,13,2022-02-25,2024-03-11,Work-Life Balance,0,Female,20-29,Full-time,Lagos,4050,3
+356,EMP0356,4,8,2025-05-15,,,0,Male,20-29,Full-time,Lagos,10200,4
+357,EMP0357,1,1,2023-01-12,,,0,Female,30-39,Full-time,Remote,6850,5
+358,EMP0358,1,2,2021-12-04,2025-06-08,Compensation,0,Male,20-29,Contract,Lagos,10050,3
+359,EMP0359,6,11,2024-09-24,,,0,Female,50+,Full-time,Lagos,3300,5
+360,EMP0360,7,13,2024-06-07,,,0,Female,40-49,Full-time,Port Harcourt,4300,4
+361,EMP0361,4,7,2024-11-13,,,0,Female,50+,Part-time,Abuja,6250,3
+362,EMP0362,7,13,2024-05-22,,,0,Female,30-39,Full-time,Abuja,4250,4
+363,EMP0363,6,12,2023-02-07,,,0,Female,30-39,Full-time,Abuja,10200,4
+364,EMP0364,1,2,2024-09-03,,,0,Male,30-39,Contract,Port Harcourt,9650,3
+365,EMP0365,2,4,2023-01-29,2024-12-06,Personal,0,Female,30-39,Contract,Abuja,9050,5
+366,EMP0366,3,5,2024-12-17,,,0,Female,30-39,Full-time,Abuja,4050,4
+367,EMP0367,8,16,2025-03-03,,,0,Female,20-29,Full-time,Port Harcourt,5050,4
+368,EMP0368,2,4,2023-08-23,,,0,Female,30-39,Full-time,Remote,7800,4
+369,EMP0369,2,4,2025-10-15,,,0,Male,40-49,Full-time,Lagos,8250,3
+370,EMP0370,1,2,2022-02-12,,,0,Female,20-29,Contract,Lagos,10050,4
+371,EMP0371,8,15,2024-06-13,,,0,Male,50+,Full-time,Abuja,4050,4
+372,EMP0372,3,6,2023-02-13,,,0,Male,40-49,Full-time,Lagos,9850,4
+373,EMP0373,7,13,2021-03-07,2024-09-19,Compensation,1,Female,20-29,Full-time,Abuja,4050,4
+374,EMP0374,7,14,2021-08-20,,,0,Female,20-29,Full-time,Abuja,6100,5
+375,EMP0375,5,10,2024-10-02,,,0,Male,20-29,Part-time,Abuja,8650,4
+376,EMP0376,2,3,2022-10-18,2025-07-21,Management,0,Female,20-29,Full-time,Lagos,3300,3
+377,EMP0377,5,10,2022-07-13,,,0,Male,20-29,Full-time,Abuja,8050,2
+378,EMP0378,5,9,2025-07-30,,,0,Female,50+,Part-time,Lagos,2600,3
+379,EMP0379,7,14,2021-05-07,,,0,Male,20-29,Full-time,Lagos,5250,4
+380,EMP0380,3,5,2024-04-02,2024-12-11,Compensation,1,Male,50+,Contract,Port Harcourt,4100,4
+381,EMP0381,1,2,2025-07-15,,,0,Male,30-39,Full-time,Port Harcourt,7550,4
+382,EMP0382,2,3,2023-11-09,,,0,Female,20-29,Part-time,Lagos,3200,3
+383,EMP0383,1,2,2022-07-12,,,0,Male,20-29,Full-time,Abuja,7750,5
+384,EMP0384,4,7,2023-10-27,,,0,Female,30-39,Full-time,Abuja,5050,4
+385,EMP0385,2,3,2024-11-17,2025-06-20,Work-Life Balance,1,Female,30-39,Full-time,Abuja,3800,3
+386,EMP0386,5,10,2023-05-08,,,0,Male,30-39,Full-time,Port Harcourt,9200,4
+387,EMP0387,2,4,2023-03-13,2025-12-05,Compensation,0,Female,40-49,Full-time,Remote,9450,2
+388,EMP0388,2,3,2022-03-27,,,0,Male,20-29,Full-time,Abuja,4600,4
+389,EMP0389,1,2,2025-04-04,,,0,Male,20-29,Full-time,Remote,8250,4
+390,EMP0390,4,7,2024-06-29,,,0,Female,40-49,Full-time,Abuja,5500,3
+391,EMP0391,1,2,2022-06-20,2025-11-27,Career Growth,0,Female,20-29,Contract,Remote,7800,1
+392,EMP0392,4,8,2023-04-21,,,0,Male,50+,Full-time,Port Harcourt,8000,4
+393,EMP0393,5,9,2023-01-14,,,0,Female,20-29,Full-time,Abuja,2900,4
+394,EMP0394,7,13,2022-11-12,2024-01-22,Career Growth,1,Male,40-49,Full-time,Abuja,4250,4
+395,EMP0395,2,4,2022-01-09,2024-11-13,Personal,1,Female,20-29,Full-time,Lagos,9200,4
+396,EMP0396,5,10,2022-12-18,,,0,Female,30-39,Full-time,Port Harcourt,8350,4
+397,EMP0397,6,11,2023-11-02,2024-07-11,Management,1,Male,40-49,Full-time,Port Harcourt,4100,4
+398,EMP0398,7,14,2024-12-04,,,0,Male,30-39,Full-time,Abuja,5600,4
+399,EMP0399,1,2,2022-10-13,,,0,Female,30-39,Full-time,Lagos,7400,4
+400,EMP0400,3,5,2025-09-28,,,0,Male,30-39,Full-time,Port Harcourt,3350,4
+401,EMP0401,3,5,2023-04-24,,,0,Male,40-49,Full-time,Remote,3850,5
+402,EMP0402,2,4,2024-05-11,,,0,Non-binary,50+,Full-time,Port Harcourt,8450,4
+403,EMP0403,2,4,2023-01-27,,,0,Male,50+,Full-time,Abuja,8000,2
+404,EMP0404,1,2,2024-08-30,,,0,Female,40-49,Full-time,Remote,8700,5
+405,EMP0405,1,2,2025-09-05,,,0,Male,40-49,Full-time,Remote,9700,5
+406,EMP0406,1,1,2021-11-01,,,0,Female,50+,Full-time,Abuja,7050,4
+407,EMP0407,5,10,2023-11-05,,,0,Female,30-39,Full-time,Port Harcourt,8750,3
+408,EMP0408,5,10,2021-04-11,,,0,Male,20-29,Full-time,Lagos,10550,1
+409,EMP0409,1,2,2023-09-12,,,0,Male,40-49,Full-time,Lagos,8600,3
+410,EMP0410,2,4,2023-06-16,,,0,Female,50+,Full-time,Abuja,9950,4
+411,EMP0411,5,9,2023-12-20,,,0,Female,20-29,Full-time,Lagos,2650,5
+412,EMP0412,2,3,2024-08-31,,,0,Male,30-39,Full-time,Abuja,4500,4
+413,EMP0413,1,1,2023-09-30,,,0,Male,50+,Part-time,Lagos,6500,3
+414,EMP0414,6,12,2025-04-26,,,0,Female,20-29,Full-time,Abuja,9150,4
+415,EMP0415,3,6,2024-03-14,2025-06-11,Compensation,0,Female,20-29,Full-time,Abuja,7350,2
+416,EMP0416,7,13,2021-05-14,2025-07-30,Compensation,0,Male,20-29,Full-time,Port Harcourt,4350,3
+417,EMP0417,2,3,2025-09-17,,,0,Female,50+,Full-time,Port Harcourt,4000,4
+418,EMP0418,7,14,2023-09-29,,,0,Female,20-29,Full-time,Abuja,6950,1
+419,EMP0419,3,5,2024-03-29,2025-09-28,Personal,1,Female,30-39,Full-time,Abuja,3350,5
+420,EMP0420,7,14,2023-07-05,,,0,Female,20-29,Full-time,Lagos,6450,3
+421,EMP0421,1,1,2025-07-26,,,0,Male,30-39,Full-time,Remote,5300,4
+422,EMP0422,2,4,2024-08-13,,,0,Male,20-29,Contract,Remote,8700,4
+423,EMP0423,1,1,2023-03-19,,,0,Male,30-39,Contract,Lagos,5100,4
+424,EMP0424,2,3,2021-05-20,,,0,Male,40-49,Full-time,Abuja,3200,4
+425,EMP0425,4,7,2023-05-14,,,0,Male,40-49,Contract,Abuja,5700,3
+426,EMP0426,8,15,2023-07-13,2024-09-06,Work-Life Balance,0,Female,30-39,Full-time,Port Harcourt,3700,4
+427,EMP0427,2,4,2024-02-29,2025-08-22,Compensation,1,Male,30-39,Full-time,Remote,8600,3
+428,EMP0428,7,13,2021-08-26,,,0,Male,30-39,Full-time,Abuja,4200,4
+429,EMP0429,7,14,2024-10-18,2025-11-24,Compensation,1,Male,30-39,Full-time,Remote,6400,3
+430,EMP0430,1,2,2024-05-05,,,0,Male,30-39,Full-time,Port Harcourt,9300,4
+431,EMP0431,2,3,2025-05-24,,,0,Female,40-49,Full-time,Lagos,4000,3
+432,EMP0432,8,16,2024-01-30,,,0,Female,50+,Full-time,Lagos,6900,5
+433,EMP0433,7,14,2025-09-16,,,0,Male,40-49,Full-time,Remote,5550,3
+434,EMP0434,2,3,2022-02-03,,,0,Female,40-49,Full-time,Remote,4550,3
+435,EMP0435,4,8,2024-11-05,,,0,Male,30-39,Full-time,Port Harcourt,7900,4
+436,EMP0436,4,8,2024-10-06,,,0,Female,40-49,Full-time,Abuja,10850,4
+437,EMP0437,2,3,2023-06-06,,,0,Male,30-39,Full-time,Abuja,4550,5
+438,EMP0438,4,8,2021-09-16,,,0,Female,30-39,Full-time,Abuja,10450,4
+439,EMP0439,2,4,2022-01-18,2025-01-05,Compensation,0,Female,30-39,Full-time,Remote,7900,2
+440,EMP0440,1,1,2024-01-23,,,0,Male,20-29,Part-time,Port Harcourt,5700,4
+441,EMP0441,7,13,2023-04-29,2025-10-17,Compensation,0,Male,30-39,Part-time,Port Harcourt,3350,4
+442,EMP0442,7,14,2023-07-14,,,0,Male,50+,Full-time,Abuja,6200,4
+443,EMP0443,2,3,2025-03-12,,,0,Male,30-39,Contract,Lagos,4150,4
+444,EMP0444,3,6,2025-10-13,,,0,Female,40-49,Full-time,Lagos,7550,5
+445,EMP0445,7,13,2024-07-31,,,0,Female,40-49,Full-time,Remote,4550,4
+446,EMP0446,2,3,2021-04-04,,,0,Female,20-29,Full-time,Remote,3750,3
+447,EMP0447,3,6,2021-01-16,2024-01-09,Career Growth,0,Female,30-39,Contract,Abuja,8600,4
+448,EMP0448,1,2,2022-12-14,,,0,Female,20-29,Full-time,Remote,9700,4
+449,EMP0449,3,6,2024-06-02,2025-11-17,Performance,1,Male,40-49,Full-time,Remote,10500,4
+450,EMP0450,2,4,2025-07-26,,,0,Female,50+,Full-time,Remote,8100,4
+451,EMP0451,4,8,2024-03-31,2025-11-23,Personal,1,Male,20-29,Full-time,Port Harcourt,10850,5
+452,EMP0452,2,4,2023-03-10,2025-01-21,Relocation,0,Male,30-39,Full-time,Lagos,7900,3
+453,EMP0453,1,1,2024-04-25,,,0,Female,30-39,Full-time,Lagos,5400,5
+454,EMP0454,2,3,2024-03-14,,,0,Male,50+,Full-time,Port Harcourt,4700,4
+455,EMP0455,8,16,2024-03-25,,,0,Female,20-29,Full-time,Lagos,7000,5
+456,EMP0456,6,12,2025-04-19,,,0,Male,40-49,Full-time,Lagos,7750,5
+457,EMP0457,4,7,2023-09-26,,,0,Male,40-49,Full-time,Lagos,6050,4
+458,EMP0458,6,12,2024-01-10,,,0,Male,20-29,Part-time,Remote,8900,5
+459,EMP0459,7,14,2025-05-21,,,0,Female,30-39,Full-time,Remote,5200,3
+460,EMP0460,2,3,2025-11-07,,,0,Female,40-49,Full-time,Abuja,3700,3
+461,EMP0461,2,3,2022-10-01,,,0,Male,20-29,Full-time,Port Harcourt,3400,4
+462,EMP0462,3,5,2025-01-21,,,0,Male,50+,Full-time,Lagos,4350,3
+463,EMP0463,2,3,2024-08-22,,,0,Female,50+,Full-time,Remote,4050,3
+464,EMP0464,2,4,2025-05-22,2025-12-20,Compensation,1,Male,20-29,Part-time,Port Harcourt,10550,4
+465,EMP0465,2,3,2025-06-18,2025-12-20,Compensation,0,Male,30-39,Full-time,Remote,4500,4
+466,EMP0466,4,8,2023-10-31,,,0,Male,30-39,Full-time,Port Harcourt,7550,3
+467,EMP0467,2,4,2021-11-03,,,0,Male,30-39,Full-time,Remote,9200,2
+468,EMP0468,3,5,2025-11-16,,,0,Female,50+,Full-time,Lagos,4100,3
+469,EMP0469,5,9,2022-04-06,2025-01-19,Management,1,Male,20-29,Full-time,Remote,3150,4
+470,EMP0470,4,7,2024-10-01,2025-07-04,Compensation,1,Female,20-29,Full-time,Port Harcourt,5350,4
+471,EMP0471,1,1,2024-07-15,,,0,Female,30-39,Full-time,Port Harcourt,5500,4
+472,EMP0472,2,4,2024-11-08,,,0,Female,20-29,Full-time,Remote,10400,4
+473,EMP0473,1,1,2021-11-08,2024-11-07,Work-Life Balance,0,Male,30-39,Full-time,Remote,5400,3
+474,EMP0474,1,2,2022-07-22,,,0,Female,40-49,Full-time,Port Harcourt,8100,4
+475,EMP0475,2,3,2023-01-25,2024-09-03,Career Growth,1,Male,30-39,Full-time,Abuja,4550,5
+476,EMP0476,5,9,2024-08-24,2025-05-23,Career Growth,1,Male,50+,Full-time,Abuja,3050,4
+477,EMP0477,6,12,2022-11-20,,,0,Female,40-49,Full-time,Port Harcourt,7400,4
+478,EMP0478,6,11,2025-03-04,,,0,Female,40-49,Part-time,Remote,4300,3
+479,EMP0479,2,4,2023-12-05,2025-05-26,Management,1,Male,40-49,Full-time,Remote,9200,4
+480,EMP0480,6,11,2021-04-24,2024-02-22,Management,1,Female,30-39,Full-time,Remote,3550,4
+481,EMP0481,7,14,2025-06-13,,,0,Female,30-39,Full-time,Abuja,6850,3
+482,EMP0482,2,3,2022-01-28,,,0,Female,30-39,Full-time,Abuja,4500,5
+483,EMP0483,1,1,2022-01-27,,,0,Male,20-29,Full-time,Lagos,5100,3
+484,EMP0484,1,2,2022-08-26,,,0,Male,30-39,Full-time,Remote,9300,3
+485,EMP0485,1,2,2024-07-01,,,0,Female,20-29,Part-time,Remote,8650,3
+486,EMP0486,4,7,2024-07-21,,,0,Female,30-39,Full-time,Abuja,6500,4
+487,EMP0487,4,8,2025-07-23,,,0,Male,20-29,Full-time,Lagos,10150,3
+488,EMP0488,1,1,2023-06-13,,,0,Male,40-49,Contract,Lagos,6300,4
+489,EMP0489,7,14,2022-10-25,,,0,Male,30-39,Full-time,Abuja,5550,3
+490,EMP0490,2,3,2022-12-09,2024-04-20,Work-Life Balance,0,Female,40-49,Full-time,Abuja,3900,2
+491,EMP0491,5,9,2024-07-02,,,0,Male,20-29,Full-time,Remote,2800,1
+492,EMP0492,3,5,2025-05-08,,,0,Male,20-29,Full-time,Abuja,4800,4
+493,EMP0493,6,11,2024-05-30,2025-03-28,Career Growth,1,Male,30-39,Full-time,Port Harcourt,4050,5
+494,EMP0494,7,13,2025-09-04,,,0,Male,40-49,Full-time,Abuja,3650,3
+495,EMP0495,3,5,2025-06-02,2025-12-18,Compensation,1,Female,20-29,Full-time,Remote,3850,5
+496,EMP0496,8,15,2022-01-03,,,0,Male,20-29,Full-time,Lagos,4650,5
+497,EMP0497,2,4,2025-01-31,2025-08-01,Work-Life Balance,0,Male,40-49,Full-time,Remote,8550,2
+498,EMP0498,4,7,2021-09-06,,,0,Female,20-29,Full-time,Remote,6350,4
+499,EMP0499,5,9,2022-02-07,,,0,Female,30-39,Full-time,Lagos,2450,4
+500,EMP0500,5,9,2025-05-24,2025-11-27,Career Growth,0,Male,20-29,Contract,Abuja,2450,3
+501,EMP0501,1,1,2023-12-22,,,0,Male,30-39,Part-time,Lagos,5250,4
+502,EMP0502,7,13,2023-01-14,,,0,Male,30-39,Full-time,Lagos,4750,3
+503,EMP0503,5,9,2024-12-13,2025-10-01,Management,1,Female,30-39,Full-time,Port Harcourt,2700,4
+504,EMP0504,7,14,2022-07-04,,,0,Male,30-39,Contract,Remote,7150,4
+505,EMP0505,7,14,2023-06-18,,,0,Female,30-39,Full-time,Lagos,6450,3
+506,EMP0506,5,9,2023-01-06,,,0,Female,30-39,Full-time,Port Harcourt,2450,3
+507,EMP0507,2,3,2024-05-09,2025-04-06,Compensation,0,Male,30-39,Full-time,Port Harcourt,3300,3
+508,EMP0508,1,1,2024-09-07,,,0,Male,30-39,Contract,Remote,6450,3
+509,EMP0509,5,9,2024-03-14,,,0,Female,30-39,Part-time,Lagos,2550,3
+510,EMP0510,4,8,2022-05-14,,,0,Male,40-49,Part-time,Port Harcourt,10450,4
+511,EMP0511,7,13,2022-05-08,2025-02-12,Career Growth,1,Male,50+,Contract,Abuja,3250,4
+512,EMP0512,3,6,2023-03-10,,,0,Female,30-39,Full-time,Abuja,8000,4
+513,EMP0513,1,1,2024-05-18,,,0,Female,20-29,Full-time,Port Harcourt,5950,4
+514,EMP0514,2,4,2024-04-30,2025-08-31,Compensation,1,Male,20-29,Full-time,Remote,11000,4
+515,EMP0515,5,9,2023-09-30,2025-01-15,Career Growth,0,Male,30-39,Part-time,Remote,2650,5
+516,EMP0516,2,4,2023-02-24,2025-05-18,Career Growth,1,Male,30-39,Part-time,Abuja,9850,4
+517,EMP0517,3,6,2022-03-20,,,0,Male,40-49,Part-time,Abuja,9100,4
+518,EMP0518,7,13,2024-05-04,2025-01-13,Compensation,0,Male,20-29,Full-time,Remote,4350,3
+519,EMP0519,3,5,2022-08-29,,,0,Male,40-49,Part-time,Lagos,4100,3
+520,EMP0520,5,10,2025-03-07,,,0,Female,40-49,Part-time,Lagos,7900,4
+521,EMP0521,7,13,2023-08-04,2024-09-21,Career Growth,0,Male,40-49,Full-time,Abuja,3850,3
+522,EMP0522,3,5,2023-05-28,,,0,Male,30-39,Part-time,Abuja,4250,4
+523,EMP0523,1,2,2023-08-06,,,0,Female,20-29,Full-time,Port Harcourt,10100,5
+524,EMP0524,6,11,2022-01-07,,,0,Male,30-39,Full-time,Abuja,3400,4
+525,EMP0525,2,3,2024-05-11,,,0,Female,30-39,Full-time,Abuja,4150,2
+526,EMP0526,2,3,2024-01-06,,,0,Female,20-29,Part-time,Port Harcourt,4000,4
+527,EMP0527,3,5,2022-08-30,,,0,Male,20-29,Full-time,Lagos,4800,4
+528,EMP0528,1,2,2025-09-02,,,0,Female,20-29,Full-time,Port Harcourt,9150,3
+529,EMP0529,7,13,2025-06-02,2025-12-12,Career Growth,0,Female,30-39,Full-time,Lagos,3350,3
+530,EMP0530,5,9,2025-03-26,,,0,Female,40-49,Full-time,Lagos,2800,4
+531,EMP0531,8,16,2023-06-25,,,0,Male,40-49,Full-time,Lagos,6250,4
+532,EMP0532,3,5,2023-01-03,,,0,Female,30-39,Full-time,Lagos,3800,5
+533,EMP0533,5,9,2024-08-14,,,0,Female,20-29,Full-time,Remote,3150,5
+534,EMP0534,2,3,2024-07-04,,,0,Male,20-29,Full-time,Port Harcourt,4750,5
+535,EMP0535,4,8,2022-04-26,,,0,Female,20-29,Full-time,Remote,10150,5
+536,EMP0536,2,4,2023-11-04,,,0,Female,30-39,Full-time,Lagos,8650,4
+537,EMP0537,8,16,2025-07-24,,,0,Female,50+,Full-time,Abuja,6600,3
+538,EMP0538,1,1,2024-08-25,,,0,Male,30-39,Contract,Lagos,5500,3
+539,EMP0539,7,14,2024-12-07,2025-07-24,Management,1,Male,30-39,Contract,Remote,6550,5
+540,EMP0540,1,1,2024-02-08,2024-09-06,Personal,0,Female,30-39,Full-time,Abuja,6800,3
+541,EMP0541,2,4,2024-08-23,,,0,Male,20-29,Full-time,Port Harcourt,8850,3
+542,EMP0542,3,5,2023-07-19,,,0,Male,20-29,Full-time,Remote,4450,3
+543,EMP0543,3,6,2023-08-11,,,0,Male,40-49,Full-time,Port Harcourt,8850,5
+544,EMP0544,2,3,2023-09-04,2025-05-16,Career Growth,1,Female,20-29,Full-time,Abuja,3750,4
+545,EMP0545,5,9,2024-10-03,,,0,Male,50+,Full-time,Lagos,2900,3
+546,EMP0546,2,3,2024-10-21,2025-07-28,Management,1,Female,30-39,Full-time,Port Harcourt,3650,4
+547,EMP0547,2,4,2024-06-03,2025-06-12,Personal,1,Female,20-29,Full-time,Port Harcourt,8550,5
+548,EMP0548,2,4,2021-01-10,,,0,Female,20-29,Full-time,Lagos,8600,4
+549,EMP0549,2,3,2022-01-15,2025-01-07,Performance,0,Female,30-39,Contract,Port Harcourt,4300,4
+550,EMP0550,2,4,2025-01-19,,,0,Male,30-39,Full-time,Remote,9800,4
+551,EMP0551,1,2,2021-09-06,2025-06-25,Career Growth,0,Female,30-39,Contract,Port Harcourt,7350,4
+552,EMP0552,6,11,2024-07-10,,,0,Male,40-49,Full-time,Remote,4800,4
+553,EMP0553,3,5,2024-01-26,,,0,Female,30-39,Part-time,Lagos,3650,3
+554,EMP0554,1,1,2024-09-30,,,0,Male,30-39,Full-time,Remote,5550,3
+555,EMP0555,3,5,2021-11-25,2025-07-30,Personal,0,Male,20-29,Full-time,Lagos,3700,3
+556,EMP0556,2,3,2022-01-02,,,0,Male,40-49,Full-time,Remote,3350,4
+557,EMP0557,2,4,2022-11-13,,,0,Male,50+,Contract,Remote,10300,3
+558,EMP0558,5,10,2022-07-19,2025-04-25,Relocation,1,Female,20-29,Full-time,Remote,8700,4
+559,EMP0559,6,12,2023-12-10,,,0,Male,50+,Full-time,Lagos,7800,1
+560,EMP0560,6,12,2024-08-05,,,0,Male,30-39,Full-time,Abuja,10450,5
+561,EMP0561,3,6,2025-09-17,,,0,Male,20-29,Full-time,Abuja,10400,2
+562,EMP0562,1,1,2024-02-15,,,0,Male,20-29,Part-time,Abuja,6100,5
+563,EMP0563,2,3,2025-09-14,,,0,Female,30-39,Full-time,Remote,4300,3
+564,EMP0564,8,15,2023-07-03,2025-06-06,Management,0,Female,40-49,Full-time,Port Harcourt,4150,3
+565,EMP0565,2,3,2024-11-15,,,0,Female,20-29,Full-time,Abuja,3300,4
+566,EMP0566,2,4,2022-05-07,,,0,Male,30-39,Contract,Abuja,9550,5
+567,EMP0567,6,11,2025-09-04,,,0,Female,30-39,Full-time,Lagos,4250,3
+568,EMP0568,3,6,2023-03-12,2025-11-17,Career Growth,1,Male,20-29,Full-time,Abuja,9300,4
+569,EMP0569,8,15,2025-05-20,,,0,Male,50+,Contract,Abuja,4650,4
+570,EMP0570,4,8,2024-03-08,,,0,Male,40-49,Full-time,Abuja,10950,1
+571,EMP0571,7,13,2024-12-09,2025-08-24,Management,0,Female,40-49,Full-time,Port Harcourt,4500,1
+572,EMP0572,2,4,2021-02-05,,,0,Male,50+,Full-time,Port Harcourt,10350,4
+573,EMP0573,3,6,2023-04-09,,,0,Female,50+,Contract,Lagos,10650,1
+574,EMP0574,8,16,2022-06-27,,,0,Female,20-29,Contract,Abuja,6100,4
+575,EMP0575,5,9,2022-08-29,,,0,Male,20-29,Full-time,Remote,2650,5
+576,EMP0576,5,9,2023-12-15,,,0,Female,30-39,Full-time,Lagos,3000,5
+577,EMP0577,4,7,2022-09-23,2025-12-20,Management,1,Male,20-29,Full-time,Remote,6750,5
+578,EMP0578,4,8,2024-01-19,,,0,Male,20-29,Full-time,Remote,8850,2
+579,EMP0579,3,6,2024-12-13,,,0,Male,40-49,Full-time,Port Harcourt,8750,2
+580,EMP0580,7,14,2022-09-25,,,0,Male,40-49,Full-time,Port Harcourt,5750,4
+581,EMP0581,1,2,2025-03-13,,,0,Female,30-39,Full-time,Lagos,8800,3
+582,EMP0582,5,10,2024-06-09,2025-06-08,Career Growth,0,Female,20-29,Full-time,Remote,9250,2
+583,EMP0583,5,10,2021-07-26,,,0,Male,50+,Full-time,Lagos,8150,1
+584,EMP0584,4,8,2021-07-24,,,0,Male,30-39,Full-time,Lagos,7550,5
+585,EMP0585,1,1,2023-10-19,,,0,Female,40-49,Full-time,Port Harcourt,6650,4
+586,EMP0586,7,13,2023-10-29,2024-10-30,Career Growth,0,Female,40-49,Full-time,Lagos,3450,3
+587,EMP0587,4,7,2023-12-10,,,0,Female,30-39,Full-time,Lagos,6150,1
+588,EMP0588,7,14,2025-06-30,,,0,Male,30-39,Full-time,Abuja,7000,1
+589,EMP0589,1,1,2022-04-30,,,0,Male,30-39,Full-time,Port Harcourt,7200,4
+590,EMP0590,3,5,2024-04-06,,,0,Male,40-49,Part-time,Abuja,4200,5
+591,EMP0591,2,4,2025-11-10,,,0,Female,40-49,Full-time,Remote,8200,4
+592,EMP0592,1,2,2023-11-02,,,0,Non-binary,20-29,Full-time,Lagos,7400,3
+593,EMP0593,3,6,2025-06-02,2025-12-12,Personal,1,Female,30-39,Full-time,Port Harcourt,10200,3
+594,EMP0594,3,5,2021-10-30,2024-12-18,Career Growth,0,Male,50+,Full-time,Remote,4650,4
+595,EMP0595,7,13,2024-01-11,,,0,Male,50+,Full-time,Port Harcourt,3500,5
+596,EMP0596,8,16,2024-11-21,2025-07-28,Relocation,1,Male,30-39,Full-time,Lagos,6650,4
+597,EMP0597,8,16,2021-06-27,,,0,Male,40-49,Contract,Remote,5750,4
+598,EMP0598,6,11,2024-09-10,,,0,Female,40-49,Full-time,Lagos,4700,4
+599,EMP0599,5,9,2023-01-10,,,0,Male,30-39,Full-time,Lagos,2800,4
+600,EMP0600,2,4,2022-07-08,2024-07-21,Performance,1,Male,40-49,Part-time,Port Harcourt,8250,5
+601,EMP0601,3,6,2022-10-25,,,0,Female,50+,Full-time,Lagos,10250,2
+602,EMP0602,5,10,2021-11-03,,,0,Non-binary,20-29,Full-time,Lagos,10100,3
+603,EMP0603,7,14,2021-05-17,2025-04-23,Relocation,1,Female,20-29,Full-time,Abuja,6450,4
+604,EMP0604,1,2,2023-03-11,2025-09-20,Career Growth,0,Female,50+,Full-time,Remote,7650,4
+605,EMP0605,1,1,2021-11-22,,,0,Female,40-49,Full-time,Abuja,6950,4
+606,EMP0606,2,4,2024-03-05,,,0,Female,30-39,Full-time,Abuja,10700,4
+607,EMP0607,6,12,2021-08-11,,,0,Female,50+,Full-time,Lagos,7700,4
+608,EMP0608,4,7,2021-06-07,,,0,Female,20-29,Full-time,Lagos,6650,3
+609,EMP0609,2,4,2023-02-19,,,0,Male,20-29,Full-time,Abuja,7850,4
+610,EMP0610,6,12,2021-03-18,,,0,Female,30-39,Full-time,Lagos,9800,3
+611,EMP0611,4,7,2024-10-17,2025-06-12,Work-Life Balance,1,Female,40-49,Full-time,Port Harcourt,6800,3
+612,EMP0612,2,4,2024-02-17,,,0,Female,20-29,Full-time,Port Harcourt,10300,4
+613,EMP0613,7,14,2021-07-13,,,0,Female,30-39,Part-time,Remote,6150,4
+614,EMP0614,7,13,2022-07-07,,,0,Female,50+,Full-time,Abuja,3850,5
+615,EMP0615,2,3,2022-03-19,,,0,Female,30-39,Full-time,Lagos,3600,3
+616,EMP0616,3,5,2025-05-29,2025-12-05,Career Growth,0,Female,30-39,Full-time,Abuja,3200,2
+617,EMP0617,3,6,2025-06-08,,,0,Female,30-39,Full-time,Remote,7850,5
+618,EMP0618,4,7,2024-10-22,,,0,Male,30-39,Full-time,Abuja,5550,4
+619,EMP0619,1,2,2022-04-15,,,0,Female,40-49,Full-time,Remote,10100,4
+620,EMP0620,3,5,2021-01-12,,,0,Male,40-49,Full-time,Remote,3450,3
+621,EMP0621,2,4,2025-04-23,2025-10-21,Career Growth,0,Female,30-39,Full-time,Abuja,8100,3
+622,EMP0622,4,8,2025-09-21,,,0,Male,40-49,Full-time,Lagos,7450,3
+623,EMP0623,4,8,2024-06-09,,,0,Female,20-29,Full-time,Abuja,10900,3
+624,EMP0624,5,9,2025-06-24,,,0,Male,40-49,Full-time,Abuja,3100,4
+625,EMP0625,5,9,2024-10-03,,,0,Male,30-39,Full-time,Lagos,2800,5
+626,EMP0626,3,5,2025-01-28,,,0,Male,30-39,Full-time,Remote,4100,4
+627,EMP0627,2,4,2021-02-02,2025-04-04,Management,1,Female,30-39,Full-time,Port Harcourt,7900,5
+628,EMP0628,4,8,2024-01-09,,,0,Female,30-39,Full-time,Lagos,8500,2
+629,EMP0629,2,4,2024-05-07,,,0,Female,30-39,Full-time,Abuja,9200,3
+630,EMP0630,1,1,2022-04-02,,,0,Female,30-39,Contract,Port Harcourt,7000,2
+631,EMP0631,7,13,2023-04-28,2025-01-26,Compensation,0,Male,50+,Contract,Remote,3350,3
+632,EMP0632,7,14,2021-02-28,,,0,Male,50+,Full-time,Remote,5750,5
+633,EMP0633,1,1,2025-05-17,,,0,Male,20-29,Full-time,Lagos,5600,5
+634,EMP0634,4,8,2021-04-28,,,0,Female,30-39,Full-time,Remote,10450,4
+635,EMP0635,5,9,2023-07-06,2024-06-21,Performance,0,Female,20-29,Part-time,Port Harcourt,3050,3
+636,EMP0636,5,9,2021-09-08,,,0,Male,20-29,Contract,Remote,2650,4
+637,EMP0637,5,10,2022-10-07,2024-01-24,Compensation,1,Female,20-29,Full-time,Remote,9200,4
+638,EMP0638,3,6,2025-05-09,2025-11-29,Management,0,Male,20-29,Full-time,Port Harcourt,8050,3
+639,EMP0639,2,4,2025-10-10,,,0,Male,30-39,Full-time,Abuja,10850,2
+640,EMP0640,2,4,2021-10-03,,,0,Female,40-49,Full-time,Abuja,9700,2
+641,EMP0641,1,1,2025-04-12,,,0,Female,20-29,Full-time,Abuja,5900,5
+642,EMP0642,1,1,2025-10-08,,,0,Non-binary,20-29,Full-time,Abuja,6950,4
+643,EMP0643,5,10,2024-02-24,,,0,Female,40-49,Full-time,Port Harcourt,9400,3
+644,EMP0644,2,3,2023-04-13,,,0,Male,50+,Full-time,Remote,3900,5
+645,EMP0645,1,1,2023-07-12,,,0,Male,40-49,Full-time,Lagos,6100,4
+646,EMP0646,3,6,2025-03-26,,,0,Female,20-29,Full-time,Abuja,8050,2
+647,EMP0647,3,6,2025-05-11,,,0,Male,30-39,Full-time,Remote,10750,4
+648,EMP0648,5,10,2023-09-29,2025-06-06,Career Growth,1,Female,30-39,Part-time,Abuja,8100,5
+649,EMP0649,2,4,2021-05-11,,,0,Male,20-29,Full-time,Abuja,9250,3
+650,EMP0650,8,15,2025-10-31,,,0,Female,40-49,Full-time,Lagos,4150,5
+651,EMP0651,7,14,2023-02-05,2025-06-27,Management,0,Female,20-29,Full-time,Abuja,6600,3
+652,EMP0652,3,5,2025-10-31,,,0,Male,30-39,Part-time,Abuja,3300,2
+653,EMP0653,2,4,2022-01-29,2024-08-29,Management,0,Male,30-39,Part-time,Remote,7700,1
+654,EMP0654,8,16,2021-11-26,,,0,Female,30-39,Part-time,Port Harcourt,4800,3
+655,EMP0655,5,10,2025-01-21,,,0,Male,30-39,Part-time,Abuja,8200,5
+656,EMP0656,7,14,2022-03-17,,,0,Non-binary,40-49,Full-time,Port Harcourt,5850,3
+657,EMP0657,3,5,2023-01-18,,,0,Female,20-29,Contract,Lagos,4150,4
+658,EMP0658,2,4,2021-11-03,2024-12-09,Compensation,1,Female,20-29,Contract,Abuja,8400,4
+659,EMP0659,5,10,2023-02-07,,,0,Male,30-39,Part-time,Lagos,8800,4
+660,EMP0660,2,3,2022-06-25,,,0,Female,30-39,Full-time,Remote,3500,4
+661,EMP0661,3,5,2021-01-03,,,0,Female,50+,Full-time,Port Harcourt,4750,4
+662,EMP0662,5,9,2025-06-30,,,0,Female,40-49,Full-time,Port Harcourt,3000,4
+663,EMP0663,3,6,2024-02-21,2024-10-12,Relocation,1,Male,40-49,Full-time,Port Harcourt,7300,3
+664,EMP0664,2,3,2025-10-01,,,0,Female,50+,Full-time,Remote,3500,4
+665,EMP0665,3,5,2025-09-05,,,0,Male,30-39,Part-time,Abuja,3400,4
+666,EMP0666,1,1,2025-08-30,,,0,Non-binary,30-39,Full-time,Remote,5400,4
+667,EMP0667,6,12,2024-10-15,2025-04-22,Management,1,Female,30-39,Full-time,Port Harcourt,10350,4
+668,EMP0668,3,5,2024-12-30,,,0,Male,30-39,Full-time,Lagos,4600,3
+669,EMP0669,2,3,2024-08-14,2025-11-24,Relocation,0,Male,30-39,Full-time,Port Harcourt,4700,3
+670,EMP0670,3,5,2023-04-15,2025-05-30,Compensation,0,Male,20-29,Full-time,Port Harcourt,3850,3
+671,EMP0671,8,16,2023-02-15,,,0,Male,50+,Part-time,Lagos,6800,3
+672,EMP0672,3,5,2025-04-28,,,0,Male,30-39,Contract,Lagos,4350,3
+673,EMP0673,3,6,2023-03-11,,,0,Male,30-39,Full-time,Lagos,9050,4
+674,EMP0674,5,9,2024-01-26,,,0,Female,40-49,Full-time,Lagos,3050,2
+675,EMP0675,2,3,2024-08-07,2025-10-24,Career Growth,1,Female,20-29,Full-time,Remote,3900,4
+676,EMP0676,3,5,2022-02-05,,,0,Male,30-39,Full-time,Port Harcourt,3650,5
+677,EMP0677,4,8,2021-05-29,,,0,Male,50+,Full-time,Port Harcourt,7850,4
+678,EMP0678,7,13,2021-04-01,2025-07-16,Career Growth,1,Male,30-39,Contract,Lagos,4150,5
+679,EMP0679,4,8,2025-05-09,,,0,Male,30-39,Full-time,Remote,9300,3
+680,EMP0680,3,6,2025-11-14,,,0,Male,30-39,Full-time,Abuja,8650,3
+681,EMP0681,1,1,2022-02-04,,,0,Female,20-29,Full-time,Remote,5550,5
+682,EMP0682,8,15,2022-11-15,2024-08-27,Personal,1,Male,40-49,Full-time,Lagos,3250,4
+683,EMP0683,5,10,2022-07-11,,,0,Female,40-49,Full-time,Port Harcourt,8300,5
+684,EMP0684,5,9,2023-09-29,2024-06-09,Management,0,Male,40-49,Contract,Lagos,3050,3
+685,EMP0685,2,3,2024-07-25,,,0,Male,40-49,Full-time,Abuja,4550,4
+686,EMP0686,1,1,2022-09-14,,,0,Male,30-39,Full-time,Remote,5700,1
+687,EMP0687,2,3,2025-07-26,,,0,Female,20-29,Full-time,Port Harcourt,4800,4
+688,EMP0688,7,13,2025-02-14,2025-12-02,Management,1,Male,30-39,Full-time,Port Harcourt,3850,4
+689,EMP0689,4,7,2024-04-10,2024-12-27,Work-Life Balance,0,Female,20-29,Full-time,Lagos,5050,3
+690,EMP0690,6,11,2024-10-06,,,0,Male,50+,Contract,Lagos,4100,4
+691,EMP0691,2,3,2023-10-10,2025-12-13,Career Growth,1,Female,40-49,Full-time,Port Harcourt,3600,5
+692,EMP0692,7,13,2024-10-05,,,0,Female,30-39,Full-time,Remote,3700,4
+693,EMP0693,1,1,2025-10-08,,,0,Female,30-39,Full-time,Remote,5400,4
+694,EMP0694,3,5,2022-02-10,2024-03-06,Compensation,0,Male,20-29,Full-time,Port Harcourt,4600,4
+695,EMP0695,2,4,2025-08-18,,,0,Male,20-29,Full-time,Remote,10550,4
+696,EMP0696,5,9,2022-05-30,2025-08-05,Relocation,1,Female,40-49,Full-time,Abuja,2600,4
+697,EMP0697,1,1,2021-12-31,2024-09-08,Career Growth,1,Male,30-39,Part-time,Remote,7050,5
+698,EMP0698,5,9,2025-01-16,,,0,Female,50+,Contract,Lagos,2950,5
+699,EMP0699,1,1,2022-02-09,2025-03-19,Career Growth,1,Female,40-49,Full-time,Remote,5800,3
+700,EMP0700,3,5,2023-08-30,2025-07-04,Career Growth,0,Female,20-29,Full-time,Lagos,4350,2

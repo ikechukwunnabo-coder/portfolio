@@ -1,0 +1,41 @@
+RoomID,RoomType,RatePerNight,Capacity
+1,Standard,47373,2
+2,Deluxe,74913,2
+3,Suite,144400,4
+4,Family Cabin,116733,5
+5,Eco Lodge,98372,3
+6,Villa,261282,6
+7,Standard,59984,2
+8,Deluxe,81638,2
+9,Suite,138987,4
+10,Family Cabin,109182,5
+11,Eco Lodge,86676,3
+12,Villa,261211,6
+13,Standard,50536,2
+14,Deluxe,72415,2
+15,Suite,147826,4
+16,Family Cabin,122412,5
+17,Eco Lodge,99610,3
+18,Villa,269598,6
+19,Standard,56676,2
+20,Deluxe,87547,2
+21,Suite,148479,4
+22,Family Cabin,108846,5
+23,Eco Lodge,87849,3
+24,Villa,257727,6
+25,Standard,43086,2
+26,Deluxe,80628,2
+27,Suite,138326,4
+28,Family Cabin,109916,5
+29,Eco Lodge,103185,3
+30,Villa,256462,6
+31,Standard,48728,2
+32,Deluxe,85383,2
+33,Suite,152438,4
+34,Family Cabin,120633,5
+35,Eco Lodge,103885,3
+36,Villa,266906,6
+37,Standard,43901,2
+38,Deluxe,80706,2
+39,Suite,135936,4
+40,Family Cabin,105865,5

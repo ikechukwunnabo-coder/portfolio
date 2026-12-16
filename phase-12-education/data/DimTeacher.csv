@@ -1,0 +1,41 @@
+TeacherID,TeacherCode,TeacherName,Department,HireDate,BaseSalaryUsd
+1,TCH001,Chinedu Eze,STEM,2021-12-11,1470
+2,TCH002,Amaka Abdullahi,Humanities,2018-07-09,1800
+3,TCH003,Kemi Okafor,STEM,2021-03-04,2160
+4,TCH004,Femi Eze,STEM,2022-04-28,1920
+5,TCH005,Uche Balogun,STEM,2023-01-22,1480
+6,TCH006,Uche Ibrahim,STEM,2019-02-06,2100
+7,TCH007,Bisi Aliyu,Social Science,2020-06-04,1960
+8,TCH008,Uche Nwosu,Social Science,2020-09-18,1190
+9,TCH009,Chinedu Okeke,Humanities,2023-05-08,980
+10,TCH010,Ifeoma Abdullahi,Humanities,2019-09-01,1720
+11,TCH011,Ibrahim Eze,STEM,2022-03-22,1360
+12,TCH012,Chinedu Ogunleye,Humanities,2020-09-07,2060
+13,TCH013,Emeka Eze,STEM,2022-07-30,1150
+14,TCH014,Seyi Nwosu,STEM,2020-12-31,950
+15,TCH015,Uche Balogun,STEM,2022-06-24,1780
+16,TCH016,Kunle Eze,STEM,2020-03-17,2150
+17,TCH017,Amaka Ibrahim,Social Science,2023-06-16,1380
+18,TCH018,Chinedu Nwosu,Social Science,2022-10-17,1140
+19,TCH019,Bola Balogun,Humanities,2022-02-19,1510
+20,TCH020,Ngozi Adewale,Humanities,2021-05-26,1770
+21,TCH021,Kunle Nwosu,STEM,2018-12-20,1980
+22,TCH022,Zainab Eze,Humanities,2018-08-02,1300
+23,TCH023,Bisi Abdullahi,STEM,2020-08-15,1940
+24,TCH024,Yusuf Ibrahim,STEM,2023-05-30,1270
+25,TCH025,Kemi Aliyu,STEM,2021-11-01,1080
+26,TCH026,Yusuf Balogun,STEM,2022-11-06,900
+27,TCH027,Bisi Eze,Social Science,2022-09-13,1760
+28,TCH028,Bola Eze,Social Science,2019-09-02,1910
+29,TCH029,Hassan Nwosu,Humanities,2021-01-17,1630
+30,TCH030,Ada Balogun,Humanities,2019-06-25,1040
+31,TCH031,Amaka Aliyu,STEM,2021-12-10,1510
+32,TCH032,Ifeoma Okeke,Humanities,2018-06-24,1890
+33,TCH033,Hassan Aliyu,STEM,2021-05-28,1610
+34,TCH034,Chinedu Okeke,STEM,2022-10-15,1290
+35,TCH035,Zainab Okafor,STEM,2020-02-04,1460
+36,TCH036,Halima Adewale,STEM,2019-09-01,1430
+37,TCH037,Halima Abdullahi,Social Science,2018-03-18,1200
+38,TCH038,Yusuf Okafor,Social Science,2023-02-26,1260
+39,TCH039,Kunle Adewale,Humanities,2020-08-13,1760
+40,TCH040,Fatima Okeke,Humanities,2021-01-16,1910

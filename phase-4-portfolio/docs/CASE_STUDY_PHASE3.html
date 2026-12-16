@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Case Study - Skills Centre Education</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="case-study-northern-skills-training-centre-learner-analytics">Case Study — Northern Skills Training Centre Learner Analytics</h1>
+<p><strong>Industry:</strong> Education / EdTech · <strong>Stack:</strong> Power BI Desktop, DAX, Power Query, star schema
+<strong>Scope:</strong> 2,500 enrolments, 1,047 students, 24 courses, 5 campuses, 3 fact tables</p>
+<hr />
+<h2 id="the-problem">The problem</h2>
+<p>Northern Skills Training Centre runs six course categories across five campuses. Leadership could
+not see, in one place, how many learners enrol and finish, who attends, how they score, and how
+much fee income is actually collected — so retention, attendance and payment problems stayed
+invisible until they showed up in the accounts.</p>
+<h2 id="the-approach">The approach</h2>
+<ol>
+<li><strong>Model as a star schema:</strong> four dimensions (Students, Courses, Instructors, Date) around
+   <code>FactEnrollments</code>, with <code>FactAttendance</code> and <code>FactAssessments</code> hanging off enrolments.</li>
+<li><strong>Clean in Power Query:</strong> normalise campus labels (<code>lagos/LAGOS/Lagos Campus → Lagos</code>) and
+   gender, de-duplicate <strong>2,520 → 2,500</strong> enrolments, keep missing fees as blank (not zero), and
+   remove invalid assessment scores (-5, 120, 150) before recomputing outcomes.</li>
+<li><strong>Write a documented DAX library:</strong> 25+ measures across core rates, attendance, assessments,
+   finance, time intelligence and ranking — all DIVIDE-safe and organised in display folders.</li>
+<li><strong>Design a five-page report</strong> (Overview, Trends, Courses, Attendance &amp; Outcomes, Finance) with
+   KPI cards, slicers, drillthrough and a hover tooltip page.</li>
+<li><strong>QA against a Python reference</strong> so the model, measures and source data reconcile exactly.</li>
+</ol>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean enrolments</td>
+<td>2,500</td>
+</tr>
+<tr>
+<td>Active students</td>
+<td>1,047</td>
+</tr>
+<tr>
+<td>Completion rate</td>
+<td>54.8%</td>
+</tr>
+<tr>
+<td>Finished completion rate</td>
+<td>72.3%</td>
+</tr>
+<tr>
+<td>Attendance</td>
+<td>80.1%</td>
+</tr>
+<tr>
+<td>Average score</td>
+<td>67.4 / 100</td>
+</tr>
+<tr>
+<td>Pass rate</td>
+<td>86.7%</td>
+</tr>
+<tr>
+<td>Fees expected</td>
+<td>₦257.35m</td>
+</tr>
+<tr>
+<td>Fees collected</td>
+<td>₦191.98m</td>
+</tr>
+<tr>
+<td>Collection rate</td>
+<td>74.6% (₦65.4m outstanding)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings</strong></p>
+<ul>
+<li><strong>Software Development</strong> is the largest category (527 enrolments) and completes at <strong>56.9%</strong> —
+  the strongest of the six; <strong>Design</strong> trails at <strong>53.2%</strong>.</li>
+<li>Enrolment is stable year-round, peaking in <strong>March (234)</strong> and <strong>July (231)</strong> — two natural intakes.</li>
+<li><strong>80.1% attendance</strong> is below the 85% target; combined with <strong>74.6% fee collection</strong>, attendance
+  and payment follow-up are the two biggest levers.</li>
+<li>Assessment quality is healthy (<strong>86.7% pass</strong>), so dropout risk is operational, not academic.</li>
+</ul>
+<h2 id="impact">Impact</h2>
+<p>The report gives leadership one interactive view of the learner funnel — from enrolment through
+attendance and assessment to fee collection — and highlights the two operational levers
+(attendance and collections) most likely to improve completion and cash flow.</p>
+<h2 id="skills-demonstrated">Skills demonstrated</h2>
+<p>Dimensional modelling · Power Query cleaning · date-table design · DAX (time intelligence,
+ranking, safe rates) · report UX (KPI cards, slicers, drillthrough) · data-quality handling ·
+reproducible documentation.</p>
+<p>→ Build guide: <code>phase-3-powerbi-training/powerbi/BUILD_GUIDE.md</code> ·
+DAX: <code>phase-3-powerbi-training/powerbi/DAX_LIBRARY.md</code></p>
+</main>
+</body>
+</html>

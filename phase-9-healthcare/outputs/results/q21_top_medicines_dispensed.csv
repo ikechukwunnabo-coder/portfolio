@@ -1,0 +1,11 @@
+MedicineName,Category,DispensedQty,ClosingStockSnapshotSum
+Medicine 05,IV/Fluids,33034,78173
+Medicine 17,Antibiotic,31221,78215
+Medicine 25,Antibiotic,30965,77590
+Medicine 15,Respiratory,30029,86622
+Medicine 02,Analgesic,28927,68943
+Medicine 13,IV/Fluids,28809,77597
+Medicine 06,Diabetic,28778,83964
+Medicine 34,Analgesic,28446,68523
+Medicine 37,IV/Fluids,26784,67397
+Medicine 10,Analgesic,25771,63454

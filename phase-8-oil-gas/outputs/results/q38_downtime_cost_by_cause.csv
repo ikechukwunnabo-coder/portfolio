@@ -1,0 +1,6 @@
+CauseCategory,CostImpactUsd,ProductionLossBbl,AvgHoursPerEvent
+Electrical,2099097.6,128352.4,11.11
+Mechanical,1859669.6,125971.4,11.24
+Process,1807428.4,118228.6,10.7
+Weather,1642252.0,105238.8,11.02
+Planned,1403858.8,92564.2,10.79

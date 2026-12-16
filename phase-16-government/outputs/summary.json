@@ -1,0 +1,587 @@
+{
+  "phase": 16,
+  "title": "Government & Public Sector Analytics",
+  "steps": 48,
+  "results": [
+    {
+      "step": 1,
+      "key": "budget_by_department",
+      "title": "Budget allocation by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "OriginalBudgetUsd",
+        "RevisedBudgetUsd",
+        "ReleasedUsd"
+      ]
+    },
+    {
+      "step": 2,
+      "key": "budget_by_year",
+      "title": "Total budget by year",
+      "rows": 2,
+      "cols": [
+        "Year",
+        "OriginalBudgetUsd",
+        "RevisedBudgetUsd",
+        "ReleasedUsd"
+      ]
+    },
+    {
+      "step": 3,
+      "key": "revised_vs_original_budget",
+      "title": "Revised versus original budget",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "OriginalBudgetUsd",
+        "RevisedBudgetUsd",
+        "VarianceUsd",
+        "VariancePct"
+      ]
+    },
+    {
+      "step": 4,
+      "key": "budget_release_rate",
+      "title": "Budget release rate by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "RevisedBudgetUsd",
+        "ReleasedUsd",
+        "ReleaseRatePct"
+      ]
+    },
+    {
+      "step": 5,
+      "key": "budget_utilisation",
+      "title": "Budget utilisation by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "RevisedBudgetUsd",
+        "ReleasedUsd",
+        "ReleaseRatePct",
+        "ExpenditureUsd",
+        "UtilisationPct"
+      ]
+    },
+    {
+      "step": 6,
+      "key": "underspend_by_department",
+      "title": "Underspend versus budget release by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "ReleasedUsd",
+        "ExpenditureUsd",
+        "UnderspendUsd"
+      ]
+    },
+    {
+      "step": 7,
+      "key": "quarterly_budget_release",
+      "title": "Quarterly budget release trend",
+      "rows": 8,
+      "cols": [
+        "Year",
+        "Quarter",
+        "ReleasedUsd"
+      ]
+    },
+    {
+      "step": 8,
+      "key": "revenue_by_source",
+      "title": "Revenue collected by source",
+      "rows": 6,
+      "cols": [
+        "Source",
+        "AssessedUsd",
+        "CollectedUsd",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 9,
+      "key": "revenue_by_region",
+      "title": "Revenue collected by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "AssessedUsd",
+        "CollectedUsd"
+      ]
+    },
+    {
+      "step": 10,
+      "key": "monthly_revenue_trend",
+      "title": "Monthly revenue trend",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "AssessedUsd",
+        "CollectedUsd"
+      ]
+    },
+    {
+      "step": 11,
+      "key": "collection_efficiency_by_source",
+      "title": "Collection efficiency by source",
+      "rows": 6,
+      "cols": [
+        "Source",
+        "AssessedUsd",
+        "CollectedUsd",
+        "CollectionEfficiencyPct"
+      ]
+    },
+    {
+      "step": 12,
+      "key": "revenue_by_source_and_region",
+      "title": "Revenue by source and region (top 12)",
+      "rows": 12,
+      "cols": [
+        "Source",
+        "Region",
+        "CollectedUsd"
+      ]
+    },
+    {
+      "step": 13,
+      "key": "revenue_growth_yoy",
+      "title": "Revenue growth year over year",
+      "rows": 2,
+      "cols": [
+        "Year",
+        "CollectedUsd",
+        "GrowthPct"
+      ]
+    },
+    {
+      "step": 14,
+      "key": "tax_vs_nontax_share",
+      "title": "Tax versus non-tax revenue share",
+      "rows": 2,
+      "cols": [
+        "RevenueType",
+        "CollectedUsd",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 15,
+      "key": "revenue_per_capita",
+      "title": "Revenue per capita by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Population",
+        "CollectedUsd",
+        "RevenuePerCapitaUsd"
+      ]
+    },
+    {
+      "step": 16,
+      "key": "top_revenue_regions",
+      "title": "Top revenue regions",
+      "rows": 5,
+      "cols": [
+        "Region",
+        "AssessedUsd",
+        "CollectedUsd"
+      ]
+    },
+    {
+      "step": 17,
+      "key": "expenditure_by_department",
+      "title": "Public expenditure by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "ExpenditureUsd"
+      ]
+    },
+    {
+      "step": 18,
+      "key": "expenditure_by_category",
+      "title": "Expenditure by category",
+      "rows": 5,
+      "cols": [
+        "Category",
+        "ExpenditureUsd",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 19,
+      "key": "expenditure_by_region",
+      "title": "Expenditure by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "ExpenditureUsd"
+      ]
+    },
+    {
+      "step": 20,
+      "key": "monthly_expenditure_trend",
+      "title": "Monthly expenditure trend",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "ExpenditureUsd"
+      ]
+    },
+    {
+      "step": 21,
+      "key": "expenditure_vs_budget_variance",
+      "title": "Expenditure versus budget variance by department",
+      "rows": 10,
+      "cols": [
+        "Dept",
+        "ReleasedUsd",
+        "ExpenditureUsd",
+        "VarianceUsd",
+        "ExecutionPct"
+      ]
+    },
+    {
+      "step": 22,
+      "key": "capital_vs_recurrent",
+      "title": "Capital versus recurrent expenditure",
+      "rows": 2,
+      "cols": [
+        "ExpenditureType",
+        "ExpenditureUsd",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 23,
+      "key": "expenditure_per_capita",
+      "title": "Expenditure per capita by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Population",
+        "ExpenditureUsd",
+        "ExpenditurePerCapitaUsd"
+      ]
+    },
+    {
+      "step": 24,
+      "key": "fiscal_balance_monthly",
+      "title": "Fiscal balance by month",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "CollectedUsd",
+        "ExpenditureUsd",
+        "FiscalBalanceUsd"
+      ]
+    },
+    {
+      "step": 25,
+      "key": "fiscal_balance_by_region",
+      "title": "Fiscal balance by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "RevenueUsd",
+        "ExpenditureUsd",
+        "FiscalBalanceUsd"
+      ]
+    },
+    {
+      "step": 26,
+      "key": "budget_execution_rate",
+      "title": "Budget execution rate by month",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "ExpenditureUsd",
+        "ExecutionRatePct"
+      ]
+    },
+    {
+      "step": 27,
+      "key": "population_by_region",
+      "title": "Population by region (2025)",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Population"
+      ]
+    },
+    {
+      "step": 28,
+      "key": "population_by_age_band",
+      "title": "Population by age band (2025)",
+      "rows": 3,
+      "cols": [
+        "AgeBand",
+        "Population",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 29,
+      "key": "population_by_gender",
+      "title": "Population by gender (2025)",
+      "rows": 2,
+      "cols": [
+        "Gender",
+        "Population",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 30,
+      "key": "dependency_ratio",
+      "title": "Dependency ratio by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "DependencyRatioPct"
+      ]
+    },
+    {
+      "step": 31,
+      "key": "population_growth",
+      "title": "Population growth by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Population2024",
+        "Population2025",
+        "GrowthPct"
+      ]
+    },
+    {
+      "step": 32,
+      "key": "service_volume_by_service",
+      "title": "Service volume by service",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "Requests",
+        "Resolved",
+        "Backlog",
+        "AvgWaitDays",
+        "SatisfactionScore"
+      ]
+    },
+    {
+      "step": 33,
+      "key": "service_volume_by_region",
+      "title": "Service volume by region",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Requests",
+        "Resolved",
+        "Backlog",
+        "SatisfactionScore"
+      ]
+    },
+    {
+      "step": 34,
+      "key": "backlog_trend",
+      "title": "Service backlog trend",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "Backlog"
+      ]
+    },
+    {
+      "step": 35,
+      "key": "average_wait_by_service",
+      "title": "Average wait time by service",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "AvgWaitDays"
+      ]
+    },
+    {
+      "step": 36,
+      "key": "satisfaction_by_service",
+      "title": "Satisfaction score by service",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "AvgSatisfaction"
+      ]
+    },
+    {
+      "step": 37,
+      "key": "service_resolution_rate",
+      "title": "Service resolution rate by service",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "Requests",
+        "Resolved",
+        "ResolutionRatePct"
+      ]
+    },
+    {
+      "step": 38,
+      "key": "service_coverage",
+      "title": "Service coverage per 1,000 residents",
+      "rows": 8,
+      "cols": [
+        "Region",
+        "Resolved",
+        "Population",
+        "CoveragePer1000"
+      ]
+    },
+    {
+      "step": 39,
+      "key": "expenditure_per_service_output",
+      "title": "Expenditure per service output",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "DeptExpenditureUsd",
+        "Resolved",
+        "CostPerResolvedUsd"
+      ]
+    },
+    {
+      "step": 40,
+      "key": "revenue_collection_cost",
+      "title": "Revenue collection cost proxy",
+      "rows": 1,
+      "cols": [
+        "FinanceDepartmentCostUsd",
+        "RevenueCollectedUsd",
+        "CollectionCostPct"
+      ]
+    },
+    {
+      "step": 41,
+      "key": "health_education_spend_per_capita",
+      "title": "Health and education spend per capita",
+      "rows": 1,
+      "cols": [
+        "HealthEducationSpendUsd",
+        "Population",
+        "SpendPerCapitaUsd"
+      ]
+    },
+    {
+      "step": 42,
+      "key": "service_demand_per_capita",
+      "title": "Service demand per 1,000 residents",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "Requests",
+        "RequestsPer1000"
+      ]
+    },
+    {
+      "step": 43,
+      "key": "budget_vs_service_output",
+      "title": "Budget versus service output",
+      "rows": 8,
+      "cols": [
+        "Service",
+        "DeptExpenditureUsd",
+        "Resolved",
+        "ResolvedPerMillionBudget"
+      ]
+    },
+    {
+      "step": 44,
+      "key": "dq_null_invalid",
+      "title": "Data quality: null and invalid records",
+      "rows": 1,
+      "cols": [
+        "NegativeRevenue",
+        "CollectedAboveAssessed",
+        "NegativeExpenditure",
+        "ResolvedAboveRequests",
+        "BadSatisfaction",
+        "NegativeBudget"
+      ]
+    },
+    {
+      "step": 45,
+      "key": "dq_orphans",
+      "title": "Data quality: orphan foreign keys",
+      "rows": 1,
+      "cols": [
+        "OrphanRevenueRegion",
+        "OrphanRevenueSource",
+        "OrphanExpenditureDept",
+        "OrphanExpenditureRegion",
+        "OrphanServiceRegion",
+        "OrphanBudgetDept"
+      ]
+    },
+    {
+      "step": 46,
+      "key": "reconciliation_summary",
+      "title": "Revenue and expenditure reconciliation",
+      "rows": 1,
+      "cols": [
+        "OriginalBudgetUsd",
+        "RevisedBudgetUsd",
+        "ReleasedUsd",
+        "ExpenditureUsd",
+        "RevenueAssessedUsd",
+        "RevenueCollectedUsd",
+        "FiscalBalanceUsd"
+      ]
+    },
+    {
+      "step": 47,
+      "key": "kpi_control_totals",
+      "title": "KPI control totals",
+      "rows": 1,
+      "cols": [
+        "Regions",
+        "Departments",
+        "RevenueCollectedUsd",
+        "ExpenditureUsd",
+        "BudgetReleasedUsd",
+        "ServicesResolved",
+        "Population",
+        "AvgSatisfaction"
+      ]
+    },
+    {
+      "step": 48,
+      "key": "annual_fiscal_summary",
+      "title": "Annual fiscal summary",
+      "rows": 2,
+      "cols": [
+        "Year",
+        "BudgetUsd",
+        "ExpenditureUsd",
+        "RevenueUsd",
+        "FiscalBalanceUsd",
+        "PerformancePct"
+      ]
+    }
+  ],
+  "summary": {
+    "total_budget_usd": 10982400000.0,
+    "revenue_usd": 9133346064.56,
+    "expenditure_usd": 9659262007.66,
+    "fiscal_balance_usd": -525915943.1,
+    "budget_utilisation_pct": 95.91,
+    "collection_efficiency_pct": 82.66,
+    "population": 65702474,
+    "revenue_per_capita_usd": 139.01,
+    "services_resolved": 4226571,
+    "avg_satisfaction": 78.3,
+    "departments": 10,
+    "regions": 8,
+    "dq_issues": 0
+  }
+}

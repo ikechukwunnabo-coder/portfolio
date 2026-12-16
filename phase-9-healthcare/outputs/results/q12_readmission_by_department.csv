@@ -1,0 +1,9 @@
+DepartmentName,Admissions,Readmissions30d,ReadmissionRatePct
+Oncology,291,31,10.65
+Emergency,689,70,10.16
+Surgery,467,45,9.64
+Maternity,325,25,7.69
+Pediatrics,418,31,7.42
+General Medicine,523,36,6.88
+Orthopedics,431,28,6.5
+Cardiology,356,21,5.9

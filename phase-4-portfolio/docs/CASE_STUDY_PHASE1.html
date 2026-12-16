@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Case Study - RetailPro Retail Analytics</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="case-study-retailpro-sales-profitability-analysis">Case Study — RetailPro Sales &amp; Profitability Analysis</h1>
+<p><strong>Industry:</strong> Retail · <strong>Stack:</strong> T-SQL, Python/pandas, Plotly, Excel
+<strong>Scope:</strong> 33,951 raw order lines → 48 analyses across 50 products, 5 branches, 1,000 customers</p>
+<hr />
+<h2 id="the-problem">The problem</h2>
+<p>RetailPro had four years of order data spread across staging tables and no single source of
+truth. Leadership could not answer basic commercial questions — which products and categories
+drive profit, which branches underperform, who the high-value customers are, and where
+discounting and returns erode margin — because the raw data contained test records, duplicate
+lines, inconsistent labels and a mix of valid and invalid nulls.</p>
+<h2 id="the-approach">The approach</h2>
+<ol>
+<li><strong>Audit &amp; stage.</strong> Loaded six raw files into a staging schema, profiled row counts, key
+   uniqueness and null patterns, and reconciled against the source documentation.</li>
+<li><strong>Clean with explicit rules.</strong> Dropped test <code>OrderDetailID 999999</code>, kept genuine discount
+   nulls as null (never zero-filled), standardised gender (<code>F/female → Female</code>) and payment
+   labels (<code>bank transfer → Bank Transfer</code>), and preserved three genuinely blank cities
+   (relabelled "Unknown City" at report time).</li>
+<li><strong>Model.</strong> Built a reporting view (<code>rpt.vw_SalesLines</code>) joining orders, lines, products,
+   customers and branches, with <strong>Completed</strong> orders as the revenue basis and Pending/Cancelled/
+   Returned reported separately as exposure.</li>
+<li><strong>Analyse.</strong> Ran 48 business questions in four blocks: KPIs &amp; trends, product/category/branch,
+   customer RFM &amp; cohorts, and returns/discounts/Pareto — each with a SQL query and a chart.</li>
+<li><strong>Reconcile.</strong> Matched every headline figure to the benchmark totals before publishing.</li>
+</ol>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw order lines staged</td>
+<td>33,951</td>
+</tr>
+<tr>
+<td>Trusted sales lines</td>
+<td>19,310</td>
+</tr>
+<tr>
+<td>Completed orders</td>
+<td>8,415</td>
+</tr>
+<tr>
+<td>Gross revenue</td>
+<td>₦12,161,029,417.52</td>
+</tr>
+<tr>
+<td>Discounts</td>
+<td>₦414,262,166.24</td>
+</tr>
+<tr>
+<td><strong>Net revenue</strong></td>
+<td><strong>₦11,746,767,251.28</strong></td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td>₦2,784,574,550.09</td>
+</tr>
+<tr>
+<td>Average order value</td>
+<td>₦1,395,931.94</td>
+</tr>
+<tr>
+<td>Duplicate residual after load</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings</strong></p>
+<ul>
+<li><strong>27 of 50 products generate 80% of revenue</strong> — a classic Pareto concentration worth protecting.</li>
+<li><strong>Top products:</strong> GameSphere Console 01 (₦555.7m), Orbit Mini 04 (₦492.6m), SoundWave Speaker 02 (₦489.3m).</li>
+<li><strong>Top categories:</strong> Personal Care 14.40%, Computers &amp; Accessories 14.18%, Mobile Phones 13.95%.</li>
+<li><strong>Branches:</strong> Lagos (₦3.40bn) leads Abuja (₦2.13bn) and Port Harcourt (₦1.87bn).</li>
+<li><strong>Seasonality:</strong> May peak ₦1.06bn vs November trough ₦0.90bn.</li>
+<li><strong>Risk:</strong> Gaming &amp; Entertainment has the highest return rate (3.30%); Maiduguri the highest
+  cancellation rate (5.84%) — both point to fulfilment and credit-control actions.</li>
+</ul>
+<h2 id="impact">Impact</h2>
+<p>The analysis gives RetailPro a reconciled revenue baseline, a ranked product/category portfolio,
+a customer segmentation (RFM: 161 Champions, 250 Loyal, 189 At Risk) and a clear shortlist of
+margin and retention actions — replacing scattered spreadsheets with one auditable view.</p>
+<h2 id="skills-demonstrated">Skills demonstrated</h2>
+<p>Data quality auditing · advanced SQL (joins, CTEs, window functions, RFM) · pandas ETL ·
+Pareto/cohort analysis · reconciliation discipline · executive reporting and dashboarding.</p>
+<p>→ Full report: <code>phase-1-sql-retail/REPORT.html</code> · Dashboard: <code>phase-1-sql-retail/DASHBOARD.html</code></p>
+</main>
+</body>
+</html>

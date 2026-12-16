@@ -1,0 +1,17 @@
+EquipmentName,EquipmentType,FieldName,AvailableHoursProxy,AvailabilityPct
+RM Pump A,Pump,Red Mesa,7706.0,87.97
+ER Separator A,Separator,Eagle Ridge,7726.0,88.2
+RM Compressor A,Compressor,Red Mesa,7745.2,88.42
+GC Separator A,Separator,Gulf Crest,7762.0,88.61
+NF Compressor A,Compressor,North Fork,7764.2,88.63
+GC Compressor A,Compressor,Gulf Crest,7765.4,88.65
+ER Pump A,Pump,Eagle Ridge,7791.6,88.95
+GC Generator A,Generator,Gulf Crest,7799.2,89.03
+ER Compressor A,Compressor,Eagle Ridge,7804.8,89.1
+NF Pump A,Pump,North Fork,7805.6,89.11
+SB Generator A,Generator,Silver Basin,7824.4,89.32
+SB Compressor A,Compressor,Silver Basin,7841.2,89.51
+SB Pump A,Pump,Silver Basin,7853.6,89.65
+GC Pump A,Pump,Gulf Crest,7854.0,89.66
+NF Separator A,Separator,North Fork,7855.8,89.68
+RM Generator A,Generator,Red Mesa,7887.0,90.03

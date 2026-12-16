@@ -1,0 +1,9 @@
+TableName,RowCount
+DimDate,731
+DimDepartment,8
+DimDoctor,30
+DimPatient,600
+DimMedicine,40
+FactAdmissions,3500
+FactTreatment,9854
+FactPharmacyInventory,5760

@@ -1,0 +1,661 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f0"><title>Human Resources &amp; Workforce SQL Analysis Report</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+</style></head><body>
+<main class="wrap"><header><div style="color:#0d7a6f;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.72rem;">Data Analytics Portfolio — Phase 15 — SQL</div>
+<h1 style="font-size:2.4rem;margin:.4rem 0 .3rem;border-bottom:3px solid #0d7a6f;padding-bottom:.7rem;">Human Resources &amp; Workforce Analytics</h1>
+<p style="font-size:1.05rem;color:#5b6672;max-width:78ch;">A 48-step SQL audit covering recruitment, attrition, attendance, productivity and workforce cost.</p>
+<table class="meta-table" style="margin-top:1.4rem;font-size:.9rem;"><tr><td>Analyst</td><td>Nnabo Ikechukwu</td></tr><tr><td>Date</td><td>2026-12-12</td></tr><tr><td>Dataset</td><td>HRAnalytics (synthetic/practice local model)</td></tr><tr><td>Tools</td><td>SQL Server (T-SQL), Python (pandas, matplotlib), Excel</td></tr><tr><td>Scope</td><td>48 business questions across headcount, attrition, recruitment, attendance, productivity and payroll.</td></tr></table></header>
+<section><h2>Executive summary</h2>
+<p>Workforce analytics pack (synthetic/practice): <strong>700 employees</strong> (of whom <strong>514</strong> active at period end), <strong>338 hires</strong> and <strong>186 exits</strong> over 2024–2025. The two-year attrition rate is <strong>40.18%</strong>, average tenure <strong>2.14 years</strong>, attendance <strong>90.8%</strong>, payroll <strong>$80.75m</strong> against <strong>$266.32m</strong> output value (<strong>3.3x</strong>), and DQ issues <strong>0</strong>. Recruitment processed <strong>3,000 applications</strong> into <strong>338</strong> hires at <strong>$2,152</strong> average cost per hire and <strong>43.5</strong> days average time to hire.</p>
+<p><strong>Key findings.</strong> Attrition is concentrated in Customer Success (55.8%) and Sales (50.6%) over two years; 37.1% of exits happen inside 12 months and 50.5% are regrettable. Career growth (24.2%), compensation (20.4%) and management (18.8%) dominate exit reasons. Referrals hire at the best rate (12.9%) at ~$1,230 per hire, while agency hires cost ~$5,394. Sales converts each payroll dollar into $4.73 of output value.</p>
+<p><strong>Recommendations.</strong> (1) Fix first-year attrition with onboarding and stay interviews. (2) Address pay and career paths to protect high performers. (3) Shift sourcing toward referrals and reduce agency dependence; lift offer acceptance above 60.7%. (4) Manage overtime and attendance by department, and keep DQ/reconciliation gates in every refresh.</p>
+<div class="kpi-grid">
+<div class="kpi"><span class="label">Active headcount</span><span class="value">514</span></div>
+<div class="kpi"><span class="label">Hires</span><span class="value">338</span></div>
+<div class="kpi"><span class="label">Exits</span><span class="value">186</span></div>
+<div class="kpi"><span class="label">Attrition (2-yr)</span><span class="value">40.18%</span></div>
+<div class="kpi"><span class="label">Avg tenure</span><span class="value">2.14 yrs</span></div>
+<div class="kpi"><span class="label">Attendance</span><span class="value">90.8%</span></div>
+<div class="kpi"><span class="label">Payroll</span><span class="value">$80.75m</span></div>
+<div class="kpi"><span class="label">DQ issues</span><span class="value">0</span></div>
+</div></section>
+<section class="pagebreak"><h2>1. Problem statement</h2>
+<p>People leadership needs one reconciled view of recruitment, attrition, attendance, productivity and workforce cost to make hiring and retention decisions.</p>
+<ol><li><strong>Retention visibility gap.</strong> Exits, reasons and tenure are tracked separately from hiring.</li>
+<li><strong>Recruitment efficiency.</strong> Application volume does not show which sources and stages produce hires cost-effectively.</li>
+<li><strong>Cost and productivity.</strong> Payroll, attendance and output value are not read together.</li></ol>
+<h3>Objectives</h3><ul><li>Track headcount, hires, exits and attrition by month and department.</li><li>Measure recruitment funnel, time to hire, acceptance and cost per hire.</li><li>Quantify attendance, absence, output value and payroll efficiency.</li><li>Deliver a documented 48-step audit with reproducible outputs.</li></ul></section>
+<section><h2>2. Data &amp; methodology</h2>
+<p>Synthetic HR data was modelled as a local star schema across 2024–2025, with employee-month attendance, productivity and payroll facts. The pipeline computes KPIs, writes 48 CSV result files, generates six charts, and builds this Phase 1-style report.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Table</th><th>Grain</th><th>Rows</th><th>Key fields</th></tr></thead><tbody><tr><td>DimDate</td><td>Date</td><td>731</td><td>DateKey, FullDate, Year, Month</td></tr><tr><td>DimDepartment</td><td>Department</td><td>8</td><td>DepartmentID, DepartmentName, Division</td></tr><tr><td>DimPosition</td><td>Position</td><td>16</td><td>PositionID, Title, Grade, Salary band</td></tr><tr><td>DimEmployee</td><td>Employee</td><td>700</td><td>EmployeeID, Department, Hire/Exit, Salary</td></tr><tr><td>FactApplication</td><td>Application</td><td>3,000</td><td>AppliedDate, Source, StageCode, HiredFlag</td></tr><tr><td>FactAttendance</td><td>Employee-month</td><td>10,946</td><td>Working/Present/Absent/Leave days, Late</td></tr><tr><td>FactProductivity</td><td>Employee-month</td><td>10,946</td><td>OutputUnits, OutputValueUsd, BillableHours</td></tr><tr><td>FactPayroll</td><td>Employee-month</td><td>10,946</td><td>Base, Benefits, Overtime, Training, Total</td></tr><tr><td>FactExit</td><td>Exit event</td><td>186</td><td>ExitDate, Reason, RegrettableFlag, Tenure</td></tr></tbody></table></div>
+<p><strong>Method.</strong> Each step is documented as question → SQL → result table → chart (where relevant) → insight/action. Every figure in this report is reproducible from the committed scripts.</p></section>
+<section><h2>3. Data quality &amp; cleaning decisions</h2>
+<p>DQ checks are embedded in the 48-step audit (steps 46–48). The current refresh recorded <strong>0</strong> issues.</p>
+<ul><li>Checked non-positive salary, invalid attendance (present &gt; working), negative output and hire-after-exit dates.</li><li>Checked missing exit reasons and orphan employee, position, department and payroll references.</li><li>Attendance uses weekday working days per month; leave and absence are deducted from available days.</li><li>Output value is a synthetic productivity proxy scaled by department and attendance.</li><li>Attrition is measured over the full 2024–2025 window, not annualised.</li></ul></section>
+<section><h2>4. Reconciliation &amp; benchmark notes</h2>
+<ul><li><strong>Hiring reconciliation.</strong> Applications marked hired (338) equal employee hires recorded in 2024–2025 (338).</li><li><strong>Payroll reconciliation.</strong> FactPayroll totals $80,749,007.10; base pay dominates with benefits, overtime and training as components.</li><li><strong>Productivity reconciliation.</strong> Output value $266,315,243.80 yields 3.3x output per payroll dollar.</li><li><strong>Attendance.</strong> Present + absent + leave days reconcile to working days in every employee-month.</li><li><strong>Benchmarks.</strong> All rates and thresholds are practice benchmarks for this synthetic model, not industry claims.</li></ul></section>
+<section class="pagebreak"><h2>5. The 48-step analysis</h2><p>Steps 1–48 follow the established portfolio format. SQL for each step is shown alongside its result table.</p><nav class="toc"><h3>Contents</h3><ol><li><a href="#group-1">Workforce & attrition trend</a> <span style="color:#5b6672;">(steps 1–5)</span></li><li><a href="#group-6">Attrition drivers & tenure</a> <span style="color:#5b6672;">(steps 6–11)</span></li><li><a href="#group-12">Recruitment performance</a> <span style="color:#5b6672;">(steps 12–20)</span></li><li><a href="#group-21">Attendance & absence</a> <span style="color:#5b6672;">(steps 21–25)</span></li><li><a href="#group-26">Productivity</a> <span style="color:#5b6672;">(steps 26–29)</span></li><li><a href="#group-30">Payroll & cost efficiency</a> <span style="color:#5b6672;">(steps 30–36)</span></li><li><a href="#group-37">Workforce composition</a> <span style="color:#5b6672;">(steps 37–45)</span></li><li><a href="#group-46">Data quality & controls</a> <span style="color:#5b6672;">(steps 46–48)</span></li></ol></nav>
+<h3 class="group-head" id="group-1">Workforce & attrition trend</h3>
+<div class="step" id="q1"><div class="num">Step 01</div>
+<h4 class="q">How does active headcount move through the two-year period?</h4>
+<details class="sql" open><summary>SQL — Headcount by month</summary><pre><code>Headcount by month
+WITH m AS (SELECT MonthStart, COUNT(*) Active FROM FactAttendance GROUP BY MonthStart)
+SELECT MonthStart, Active FROM m ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>Active</th></tr></thead><tbody><tr><td>2024-01</td><td>370.00</td></tr><tr><td>2024-02</td><td>378.00</td></tr><tr><td>2024-03</td><td>391.00</td></tr><tr><td>2024-04</td><td>399.00</td></tr><tr><td>2024-05</td><td>409.00</td></tr><tr><td>2024-06</td><td>412.00</td></tr><tr><td>2024-07</td><td>420.00</td></tr><tr><td>2024-08</td><td>434.00</td></tr><tr><td>2024-09</td><td>440.00</td></tr><tr><td>2024-10</td><td>451.00</td></tr><tr><td>2024-11</td><td>463.00</td></tr><tr><td>2024-12</td><td>474.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p><figure class="chart"><img src="outputs/charts/headcount_trend.png" alt="Headcount by month"><figcaption>Headcount by month</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Active = 370.00. Action: Track headcount against plan monthly; flag unplanned dips to hiring teams.</div></div>
+<div class="step" id="q2"><div class="num">Step 02</div>
+<h4 class="q">Which departments carry the largest average headcount?</h4>
+<details class="sql" open><summary>SQL — Headcount by department</summary><pre><code>Headcount by department
+SELECT d.DepartmentName, AVG(x.Active) AvgHeadcount
+FROM (SELECT DepartmentID, MonthStart, COUNT(*) Active FROM FactAttendance GROUP BY DepartmentID, MonthStart) x
+JOIN DimDepartment d ON d.DepartmentID = x.DepartmentID
+GROUP BY d.DepartmentName ORDER BY AvgHeadcount DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>AvgHeadcount</th></tr></thead><tbody><tr><td>Sales</td><td>104.80</td></tr><tr><td>Engineering</td><td>81.80</td></tr><tr><td>Marketing</td><td>62.40</td></tr><tr><td>Operations</td><td>62.10</td></tr><tr><td>Customer Success</td><td>55.60</td></tr><tr><td>Finance</td><td>40.80</td></tr><tr><td>HR</td><td>35.20</td></tr><tr><td>IT</td><td>20.30</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AvgHeadcount = 104.80. Action: Size department budgets and support models against average headcount.</div></div>
+<div class="step" id="q3"><div class="num">Step 03</div>
+<h4 class="q">How many people were hired each month?</h4>
+<details class="sql" open><summary>SQL — Monthly hires trend</summary><pre><code>Monthly hires trend
+SELECT FORMAT(HireDate, &#x27;yyyy-MM&#x27;) AS Month, COUNT(*) AS Hires
+FROM DimEmployee WHERE HireDate &gt;= &#x27;2024-01-01&#x27;
+GROUP BY FORMAT(HireDate, &#x27;yyyy-MM&#x27;) ORDER BY Month;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>HireYm</th><th>Hires</th></tr></thead><tbody><tr><td>2024-01</td><td>14.00</td></tr><tr><td>2024-02</td><td>12.00</td></tr><tr><td>2024-03</td><td>16.00</td></tr><tr><td>2024-04</td><td>12.00</td></tr><tr><td>2024-05</td><td>13.00</td></tr><tr><td>2024-06</td><td>9.00</td></tr><tr><td>2024-07</td><td>13.00</td></tr><tr><td>2024-08</td><td>17.00</td></tr><tr><td>2024-09</td><td>14.00</td></tr><tr><td>2024-10</td><td>18.00</td></tr><tr><td>2024-11</td><td>16.00</td></tr><tr><td>2024-12</td><td>17.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 23 rows.</p>
+<div class="insight"><strong>Insight.</strong> Hires = 14.00. Action: Smooth hiring surges so onboarding capacity is not overwhelmed.</div></div>
+<div class="step" id="q4"><div class="num">Step 04</div>
+<h4 class="q">How many employees left each month?</h4>
+<details class="sql" open><summary>SQL — Monthly attrition (exits)</summary><pre><code>Monthly attrition (exits)
+SELECT FORMAT(ExitDate, &#x27;yyyy-MM&#x27;) AS Month, COUNT(*) AS Exits
+FROM FactExit GROUP BY FORMAT(ExitDate, &#x27;yyyy-MM&#x27;) ORDER BY Month;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>ExitYm</th><th>Exits</th></tr></thead><tbody><tr><td>2024-01</td><td>6.00</td></tr><tr><td>2024-02</td><td>4.00</td></tr><tr><td>2024-03</td><td>3.00</td></tr><tr><td>2024-04</td><td>4.00</td></tr><tr><td>2024-05</td><td>3.00</td></tr><tr><td>2024-06</td><td>6.00</td></tr><tr><td>2024-07</td><td>5.00</td></tr><tr><td>2024-08</td><td>3.00</td></tr><tr><td>2024-09</td><td>8.00</td></tr><tr><td>2024-10</td><td>7.00</td></tr><tr><td>2024-11</td><td>4.00</td></tr><tr><td>2024-12</td><td>6.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> Exits = 6.00. Action: Compare exit spikes with engagement and management changes.</div></div>
+<div class="step" id="q5"><div class="num">Step 05</div>
+<h4 class="q">What share of headcount leaves each month?</h4>
+<details class="sql" open><summary>SQL — Attrition rate by month</summary><pre><code>Attrition rate by month
+WITH hc AS (
+  SELECT MonthStart, COUNT(*) Active FROM FactAttendance GROUP BY MonthStart
+), ex AS (
+  SELECT FORMAT(ExitDate, &#x27;yyyy-MM&#x27;) Month, COUNT(*) Exits FROM FactExit GROUP BY FORMAT(ExitDate, &#x27;yyyy-MM&#x27;)
+)
+SELECT ex.Month, ex.Exits, hc.Active AS HeadcountStart,
+       100.0 * ex.Exits / NULLIF(hc.Active, 0) AS AttritionRatePct
+FROM ex JOIN hc ON hc.MonthStart = DATEFROMPARTS(LEFT(ex.Month,4), RIGHT(ex.Month,2), 1)
+ORDER BY ex.Month;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>ExitYm</th><th>Exits</th><th>HeadcountStart</th><th>AttritionRatePct</th></tr></thead><tbody><tr><td>2024-01</td><td>6.00</td><td>362.00</td><td>1.66%</td></tr><tr><td>2024-02</td><td>4.00</td><td>370.00</td><td>1.08%</td></tr><tr><td>2024-03</td><td>3.00</td><td>378.00</td><td>0.79%</td></tr><tr><td>2024-04</td><td>4.00</td><td>391.00</td><td>1.02%</td></tr><tr><td>2024-05</td><td>3.00</td><td>399.00</td><td>0.75%</td></tr><tr><td>2024-06</td><td>6.00</td><td>409.00</td><td>1.47%</td></tr><tr><td>2024-07</td><td>5.00</td><td>412.00</td><td>1.21%</td></tr><tr><td>2024-08</td><td>3.00</td><td>420.00</td><td>0.71%</td></tr><tr><td>2024-09</td><td>8.00</td><td>434.00</td><td>1.84%</td></tr><tr><td>2024-10</td><td>7.00</td><td>440.00</td><td>1.59%</td></tr><tr><td>2024-11</td><td>4.00</td><td>451.00</td><td>0.89%</td></tr><tr><td>2024-12</td><td>6.00</td><td>463.00</td><td>1.30%</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> Exits = 6.00, HeadcountStart = 362.00, AttritionRatePct = 1.66%. Action: Set a monthly attrition threshold and trigger retention reviews above it.</div></div>
+<h3 class="group-head" id="group-6">Attrition drivers & tenure</h3>
+<div class="step" id="q6"><div class="num">Step 06</div>
+<h4 class="q">Which departments lose people fastest?</h4>
+<details class="sql" open><summary>SQL — Attrition rate by department</summary><pre><code>Attrition rate by department
+WITH hc AS (
+  SELECT DepartmentID, AVG(x.Active) AvgHeadcount
+  FROM (SELECT DepartmentID, MonthStart, COUNT(*) Active FROM FactAttendance GROUP BY DepartmentID, MonthStart) x
+  GROUP BY DepartmentID
+), ex AS (
+  SELECT DepartmentID, COUNT(*) Exits FROM FactExit GROUP BY DepartmentID
+)
+SELECT d.DepartmentName, ex.Exits, hc.AvgHeadcount,
+       100.0 * ex.Exits / NULLIF(hc.AvgHeadcount, 0) AS AttritionRatePct
+FROM ex JOIN hc ON hc.DepartmentID = ex.DepartmentID
+JOIN DimDepartment d ON d.DepartmentID = ex.DepartmentID ORDER BY AttritionRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>Exits</th><th>AvgHeadcount</th><th>AttritionRatePct</th></tr></thead><tbody><tr><td>Customer Success</td><td>31.00</td><td>55.58</td><td>55.77%</td></tr><tr><td>Sales</td><td>53.00</td><td>104.79</td><td>50.58%</td></tr><tr><td>Marketing</td><td>31.00</td><td>62.38</td><td>49.70%</td></tr><tr><td>Operations</td><td>29.00</td><td>62.08</td><td>46.71%</td></tr><tr><td>Finance</td><td>11.00</td><td>40.75</td><td>26.99%</td></tr><tr><td>IT</td><td>5.00</td><td>20.29</td><td>24.64%</td></tr><tr><td>Engineering</td><td>19.00</td><td>81.75</td><td>23.24%</td></tr><tr><td>HR</td><td>7.00</td><td>35.25</td><td>19.86%</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/attrition_by_department.png" alt="Attrition rate by department"><figcaption>Attrition rate by department</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Exits = 31.00, AvgHeadcount = 55.58, AttritionRatePct = 55.77%. Action: Run stay interviews in the highest-turnover departments first.</div></div>
+<div class="step" id="q7"><div class="num">Step 07</div>
+<h4 class="q">When in the employee lifecycle does attrition happen?</h4>
+<details class="sql" open><summary>SQL — Attrition by tenure band</summary><pre><code>Attrition by tenure band
+SELECT CASE WHEN TenureMonths &lt; 12 THEN &#x27;&lt;12 months&#x27;
+            WHEN TenureMonths &lt; 24 THEN &#x27;12-24 months&#x27;
+            WHEN TenureMonths &lt; 36 THEN &#x27;24-36 months&#x27; ELSE &#x27;36+ months&#x27; END AS TenureBand,
+       COUNT(*) AS Exits, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM FactExit) AS SharePct
+FROM FactExit GROUP BY CASE WHEN TenureMonths &lt; 12 THEN &#x27;&lt;12 months&#x27;
+            WHEN TenureMonths &lt; 24 THEN &#x27;12-24 months&#x27;
+            WHEN TenureMonths &lt; 36 THEN &#x27;24-36 months&#x27; ELSE &#x27;36+ months&#x27; END;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>TenureBand</th><th>Exits</th><th>SharePct</th></tr></thead><tbody><tr><td>&lt;12 months</td><td>69.00</td><td>37.10%</td></tr><tr><td>12-24 months</td><td>47.00</td><td>25.27%</td></tr><tr><td>24-36 months</td><td>42.00</td><td>22.58%</td></tr><tr><td>36+ months</td><td>28.00</td><td>15.05%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Exits = 69.00, SharePct = 37.10%. Action: Fix onboarding and first-year experience; most exits are early-tenure.</div></div>
+<div class="step" id="q8"><div class="num">Step 08</div>
+<h4 class="q">Why are employees leaving?</h4>
+<details class="sql" open><summary>SQL — Attrition by exit reason</summary><pre><code>Attrition by exit reason
+SELECT ExitReason, COUNT(*) AS Exits, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM FactExit) AS SharePct
+FROM FactExit GROUP BY ExitReason ORDER BY Exits DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>ExitReason</th><th>Exits</th><th>SharePct</th></tr></thead><tbody><tr><td>Career Growth</td><td>45.00</td><td>24.19%</td></tr><tr><td>Compensation</td><td>38.00</td><td>20.43%</td></tr><tr><td>Management</td><td>35.00</td><td>18.82%</td></tr><tr><td>Personal</td><td>22.00</td><td>11.83%</td></tr><tr><td>Work-Life Balance</td><td>22.00</td><td>11.83%</td></tr><tr><td>Relocation</td><td>15.00</td><td>8.06%</td></tr><tr><td>Performance</td><td>9.00</td><td>4.84%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Exits = 45.00, SharePct = 24.19%. Action: Address career paths and pay first; those are the dominant exit reasons.</div></div>
+<div class="step" id="q9"><div class="num">Step 09</div>
+<h4 class="q">How much of attrition is regrettable (high performers)?</h4>
+<details class="sql" open><summary>SQL — Regrettable attrition share</summary><pre><code>Regrettable attrition share
+SELECT COUNT(*) AS Exits, SUM(RegrettableFlag) AS RegrettableExits,
+       100.0 * SUM(RegrettableFlag) / COUNT(*) AS RegrettableSharePct
+FROM FactExit;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Exits</th><th>RegrettableExits</th><th>RegrettableSharePct</th></tr></thead><tbody><tr><td>186.00</td><td>94.00</td><td>50.54%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Exits = 186.00, RegrettableExits = 94.00, RegrettableSharePct = 50.54%. Action: Protect high performers with targeted retention plans and succession cover.</div></div>
+<div class="step" id="q10"><div class="num">Step 10</div>
+<h4 class="q">What is the average tenure of the current workforce?</h4>
+<details class="sql" open><summary>SQL — Average tenure (active employees)</summary><pre><code>Average tenure (active employees)
+SELECT COUNT(*) AS ActiveEmployees, AVG(DATEDIFF(month, HireDate, &#x27;2025-12-31&#x27;) / 12.0) AS AvgTenureYears
+FROM DimEmployee WHERE ExitDate IS NULL OR ExitDate &gt; &#x27;2025-12-31&#x27;;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>ActiveEmployees</th><th>AvgTenureYears</th><th>MedianTenureYears</th></tr></thead><tbody><tr><td>514.00</td><td>2.14</td><td>1.96</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ActiveEmployees = 514.00, AvgTenureYears = 2.14, MedianTenureYears = 1.96. Action: Use tenure as a baseline for workforce planning and knowledge risk.</div></div>
+<div class="step" id="q11"><div class="num">Step 11</div>
+<h4 class="q">Which departments retain people longest?</h4>
+<details class="sql" open><summary>SQL — Average tenure by department</summary><pre><code>Average tenure by department
+SELECT d.DepartmentName, AVG(DATEDIFF(month, e.HireDate, &#x27;2025-12-31&#x27;) / 12.0) AS AvgTenureYears
+FROM DimEmployee e JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID
+WHERE e.ExitDate IS NULL OR e.ExitDate &gt; &#x27;2025-12-31&#x27;
+GROUP BY d.DepartmentName ORDER BY AvgTenureYears DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>AvgTenureYears</th></tr></thead><tbody><tr><td>Operations</td><td>2.41</td></tr><tr><td>Customer Success</td><td>2.37</td></tr><tr><td>Finance</td><td>2.15</td></tr><tr><td>IT</td><td>2.14</td></tr><tr><td>Sales</td><td>2.13</td></tr><tr><td>HR</td><td>2.11</td></tr><tr><td>Engineering</td><td>2.04</td></tr><tr><td>Marketing</td><td>1.87</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AvgTenureYears = 2.41. Action: Study long-tenure departments for practices that can be copied.</div></div>
+<h3 class="group-head" id="group-12">Recruitment performance</h3>
+<div class="step" id="q12"><div class="num">Step 12</div>
+<h4 class="q">Which sourcing channels bring in the most applications?</h4>
+<details class="sql" open><summary>SQL — Applications by source</summary><pre><code>Applications by source
+SELECT Source, COUNT(*) AS Applications, SUM(HiredFlag) AS Hires,
+       100.0 * SUM(HiredFlag) / COUNT(*) AS HireRatePct
+FROM FactApplication GROUP BY Source ORDER BY Applications DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>Applications</th><th>Hires</th><th>HireRatePct</th></tr></thead><tbody><tr><td>LinkedIn</td><td>862.00</td><td>99.00</td><td>11.48%</td></tr><tr><td>Job Board</td><td>620.00</td><td>72.00</td><td>11.61%</td></tr><tr><td>Referral</td><td>564.00</td><td>73.00</td><td>12.94%</td></tr><tr><td>Company Website</td><td>412.00</td><td>44.00</td><td>10.68%</td></tr><tr><td>Agency</td><td>307.00</td><td>31.00</td><td>10.10%</td></tr><tr><td>Campus</td><td>235.00</td><td>19.00</td><td>8.09%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Applications = 862.00, Hires = 99.00, HireRatePct = 11.48%. Action: Invest in the sources that produce hires, not just volume.</div></div>
+<div class="step" id="q13"><div class="num">Step 13</div>
+<h4 class="q">Where do candidates drop out of the recruitment funnel?</h4>
+<details class="sql" open><summary>SQL — Recruitment funnel</summary><pre><code>Recruitment funnel
+SELECT &#x27;Applied&#x27; AS Stage, COUNT(*) AS Count FROM FactApplication WHERE StageCode &gt;= 1
+UNION ALL SELECT &#x27;Screened&#x27;, COUNT(*) FROM FactApplication WHERE StageCode &gt;= 2
+UNION ALL SELECT &#x27;Interview&#x27;, COUNT(*) FROM FactApplication WHERE StageCode &gt;= 3
+UNION ALL SELECT &#x27;Offer&#x27;, COUNT(*) FROM FactApplication WHERE StageCode &gt;= 4
+UNION ALL SELECT &#x27;Hired&#x27;, COUNT(*) FROM FactApplication WHERE StageCode &gt;= 5;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Stage</th><th>Count</th><th>ConversionFromPreviousPct</th></tr></thead><tbody><tr><td>Applied</td><td>3,000.00</td><td>nan%</td></tr><tr><td>Screened</td><td>2,236.00</td><td>74.53%</td></tr><tr><td>Interview</td><td>1,293.00</td><td>57.83%</td></tr><tr><td>Offer</td><td>557.00</td><td>43.08%</td></tr><tr><td>Hired</td><td>338.00</td><td>60.68%</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/recruitment_funnel.png" alt="Recruitment funnel"><figcaption>Recruitment funnel</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Count = 3,000.00. Action: Fix the weakest funnel stage with better screening and scheduling.</div></div>
+<div class="step" id="q14"><div class="num">Step 14</div>
+<h4 class="q">How long does it take to hire overall?</h4>
+<details class="sql" open><summary>SQL — Time to hire (overall)</summary><pre><code>Time to hire (overall)
+SELECT COUNT(*) AS Hires, AVG(1.0 * TimeToHireDays) AS AvgDays,
+       MIN(TimeToHireDays) AS MinDays, MAX(TimeToHireDays) AS MaxDays
+FROM FactApplication WHERE HiredFlag = 1;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Hires</th><th>AvgDays</th><th>MedianDays</th><th>MinDays</th><th>MaxDays</th></tr></thead><tbody><tr><td>338.00</td><td>43.50</td><td>45.00</td><td>18.00</td><td>70.00</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Hires = 338.00, AvgDays = 43.50, MedianDays = 45.00. Action: Set time-to-hire targets and remove interview scheduling bottlenecks.</div></div>
+<div class="step" id="q15"><div class="num">Step 15</div>
+<h4 class="q">Which departments hire slowest?</h4>
+<details class="sql" open><summary>SQL — Time to hire by department</summary><pre><code>Time to hire by department
+SELECT d.DepartmentName, AVG(1.0 * a.TimeToHireDays) AS AvgTimeToHireDays
+FROM FactApplication a JOIN DimDepartment d ON d.DepartmentID = a.DepartmentID
+WHERE a.HiredFlag = 1 GROUP BY d.DepartmentName ORDER BY AvgTimeToHireDays;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>AvgTimeToHireDays</th></tr></thead><tbody><tr><td>IT</td><td>41.20</td></tr><tr><td>Sales</td><td>41.40</td></tr><tr><td>Engineering</td><td>41.80</td></tr><tr><td>Finance</td><td>43.50</td></tr><tr><td>Operations</td><td>44.70</td></tr><tr><td>Marketing</td><td>45.10</td></tr><tr><td>Customer Success</td><td>45.30</td></tr><tr><td>HR</td><td>47.20</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AvgTimeToHireDays = 41.20. Action: Prioritise process fixes in the slowest hiring departments.</div></div>
+<div class="step" id="q16"><div class="num">Step 16</div>
+<h4 class="q">What share of offers are accepted?</h4>
+<details class="sql" open><summary>SQL — Offer acceptance rate</summary><pre><code>Offer acceptance rate
+SELECT COUNT(CASE WHEN StageCode &gt;= 4 THEN 1 END) AS Offers, SUM(HiredFlag) AS Hires,
+       100.0 * SUM(HiredFlag) / COUNT(CASE WHEN StageCode &gt;= 4 THEN 1 END) AS OfferAcceptancePct
+FROM FactApplication;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Offers</th><th>Hires</th><th>OfferAcceptancePct</th></tr></thead><tbody><tr><td>557.00</td><td>338.00</td><td>60.68%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Offers = 557.00, Hires = 338.00, OfferAcceptancePct = 60.68%. Action: Improve offer competitiveness; declined offers are lost hiring cost.</div></div>
+<div class="step" id="q17"><div class="num">Step 17</div>
+<h4 class="q">What does a hire cost by department?</h4>
+<details class="sql" open><summary>SQL — Cost per hire by department</summary><pre><code>Cost per hire by department
+SELECT d.DepartmentName, COUNT(*) AS Hires, AVG(a.RecruitmentCostUsd) AS CostPerHire
+FROM FactApplication a JOIN DimDepartment d ON d.DepartmentID = a.DepartmentID
+WHERE a.HiredFlag = 1 GROUP BY d.DepartmentName ORDER BY CostPerHire DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>Hires</th><th>CostPerHire</th></tr></thead><tbody><tr><td>Operations</td><td>41.00</td><td>$2,360.51</td></tr><tr><td>Finance</td><td>31.00</td><td>$2,314.47</td></tr><tr><td>Engineering</td><td>53.00</td><td>$2,226.89</td></tr><tr><td>Customer Success</td><td>38.00</td><td>$2,225.75</td></tr><tr><td>HR</td><td>27.00</td><td>$2,076.77</td></tr><tr><td>Marketing</td><td>53.00</td><td>$2,062.34</td></tr><tr><td>Sales</td><td>80.00</td><td>$2,014.74</td></tr><tr><td>IT</td><td>15.00</td><td>$1,985.66</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Hires = 41.00, CostPerHire = $2,360.51. Action: Benchmark recruitment spend and renegotiate high-cost channels.</div></div>
+<div class="step" id="q18"><div class="num">Step 18</div>
+<h4 class="q">Which sourcing channels are most efficient?</h4>
+<details class="sql" open><summary>SQL — Recruitment performance by source</summary><pre><code>Recruitment performance by source
+SELECT Source, COUNT(*) AS Applications, SUM(HiredFlag) AS Hires,
+       100.0 * SUM(HiredFlag) / COUNT(*) AS HireRatePct,
+       AVG(CASE WHEN HiredFlag = 1 THEN 1.0 * TimeToHireDays END) AS AvgTimeToHire,
+       AVG(CASE WHEN HiredFlag = 1 THEN RecruitmentCostUsd END) AS AvgCostPerHire
+FROM FactApplication GROUP BY Source ORDER BY HireRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>Applications</th><th>Offers</th><th>Hires</th><th>AvgTimeToHire</th><th>AvgCostPerHire</th><th>HireRatePct</th></tr></thead><tbody><tr><td>Referral</td><td>564.00</td><td>108.00</td><td>73.00</td><td>45.40</td><td>$1,229.50</td><td>12.94%</td></tr><tr><td>Job Board</td><td>620.00</td><td>114.00</td><td>72.00</td><td>42.40</td><td>$1,908.00</td><td>11.61%</td></tr><tr><td>LinkedIn</td><td>862.00</td><td>173.00</td><td>99.00</td><td>43.90</td><td>$2,671.00</td><td>11.48%</td></tr><tr><td>Company Website</td><td>412.00</td><td>74.00</td><td>44.00</td><td>41.70</td><td>$927.00</td><td>10.68%</td></tr><tr><td>Agency</td><td>307.00</td><td>57.00</td><td>31.00</td><td>45.40</td><td>$5,393.50</td><td>10.10%</td></tr><tr><td>Campus</td><td>235.00</td><td>31.00</td><td>19.00</td><td>40.10</td><td>$1,470.00</td><td>8.09%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Applications = 564.00, Offers = 108.00, Hires = 73.00. Action: Shift sourcing spend toward referrals and away from agency dependency.</div></div>
+<div class="step" id="q19"><div class="num">Step 19</div>
+<h4 class="q">How does application volume trend month to month?</h4>
+<details class="sql" open><summary>SQL — Monthly applications trend</summary><pre><code>Monthly applications trend
+SELECT FORMAT(AppliedDate, &#x27;yyyy-MM&#x27;) AS Month, COUNT(*) AS Applications
+FROM FactApplication GROUP BY FORMAT(AppliedDate, &#x27;yyyy-MM&#x27;) ORDER BY Month;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>APYm</th><th>Applications</th></tr></thead><tbody><tr><td>2023-11</td><td>4.00</td></tr><tr><td>2023-12</td><td>12.00</td></tr><tr><td>2024-01</td><td>120.00</td></tr><tr><td>2024-02</td><td>136.00</td></tr><tr><td>2024-03</td><td>113.00</td></tr><tr><td>2024-04</td><td>121.00</td></tr><tr><td>2024-05</td><td>155.00</td></tr><tr><td>2024-06</td><td>139.00</td></tr><tr><td>2024-07</td><td>146.00</td></tr><tr><td>2024-08</td><td>128.00</td></tr><tr><td>2024-09</td><td>134.00</td></tr><tr><td>2024-10</td><td>131.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 25 rows.</p>
+<div class="insight"><strong>Insight.</strong> APYm = 2023-11, Applications = 4.00. Action: Staff recruiting capacity to match application seasonality.</div></div>
+<div class="step" id="q20"><div class="num">Step 20</div>
+<h4 class="q">Where are hires landing by department and month?</h4>
+<details class="sql" open><summary>SQL — Monthly hires by department</summary><pre><code>Monthly hires by department
+SELECT FORMAT(e.HireDate, &#x27;yyyy-MM&#x27;) AS Month, d.DepartmentName, COUNT(*) AS Hires
+FROM DimEmployee e JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID
+WHERE e.HireDate &gt;= &#x27;2024-01-01&#x27;
+GROUP BY FORMAT(e.HireDate, &#x27;yyyy-MM&#x27;), d.DepartmentName ORDER BY Month, Hires DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>HireYm</th><th>Dept</th><th>Hires</th></tr></thead><tbody><tr><td>2024-01</td><td>Customer Success</td><td>1.00</td></tr><tr><td>2024-01</td><td>Engineering</td><td>1.00</td></tr><tr><td>2024-01</td><td>Finance</td><td>2.00</td></tr><tr><td>2024-01</td><td>HR</td><td>3.00</td></tr><tr><td>2024-01</td><td>IT</td><td>1.00</td></tr><tr><td>2024-01</td><td>Marketing</td><td>1.00</td></tr><tr><td>2024-01</td><td>Operations</td><td>2.00</td></tr><tr><td>2024-01</td><td>Sales</td><td>3.00</td></tr><tr><td>2024-02</td><td>Customer Success</td><td>1.00</td></tr><tr><td>2024-02</td><td>Engineering</td><td>3.00</td></tr><tr><td>2024-02</td><td>Finance</td><td>1.00</td></tr><tr><td>2024-02</td><td>Marketing</td><td>2.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 146 rows.</p>
+<div class="insight"><strong>Insight.</strong> Hires = 1.00. Action: Align hiring plans with where headcount is actually growing.</div></div>
+<h3 class="group-head" id="group-21">Attendance & absence</h3>
+<div class="step" id="q21"><div class="num">Step 21</div>
+<h4 class="q">Is attendance improving or deteriorating?</h4>
+<details class="sql" open><summary>SQL — Attendance rate by month</summary><pre><code>Attendance rate by month
+SELECT MonthStart, 100.0 * SUM(PresentDays) / SUM(WorkingDays) AS AttendanceRatePct,
+       100.0 * SUM(AbsentDays) / SUM(WorkingDays) AS AbsenceRatePct
+FROM FactAttendance GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>AttendanceRatePct</th><th>AbsenceRatePct</th></tr></thead><tbody><tr><td>2024-01-01</td><td>91.60%</td><td>2.22%</td></tr><tr><td>2024-02-01</td><td>90.54%</td><td>2.68%</td></tr><tr><td>2024-03-01</td><td>90.36%</td><td>2.35%</td></tr><tr><td>2024-04-01</td><td>90.91%</td><td>2.46%</td></tr><tr><td>2024-05-01</td><td>90.87%</td><td>2.40%</td></tr><tr><td>2024-06-01</td><td>89.99%</td><td>2.92%</td></tr><tr><td>2024-07-01</td><td>91.34%</td><td>2.14%</td></tr><tr><td>2024-08-01</td><td>91.05%</td><td>2.32%</td></tr><tr><td>2024-09-01</td><td>90.52%</td><td>2.58%</td></tr><tr><td>2024-10-01</td><td>91.21%</td><td>2.20%</td></tr><tr><td>2024-11-01</td><td>90.47%</td><td>2.51%</td></tr><tr><td>2024-12-01</td><td>90.48%</td><td>2.34%</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p><figure class="chart"><img src="outputs/charts/attendance_trend.png" alt="Attendance rate by month"><figcaption>Attendance rate by month</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> AttendanceRatePct = 91.60%, AbsenceRatePct = 2.22%. Action: Investigate attendance dips before they become productivity losses.</div></div>
+<div class="step" id="q22"><div class="num">Step 22</div>
+<h4 class="q">Which departments have the best attendance?</h4>
+<details class="sql" open><summary>SQL — Attendance rate by department</summary><pre><code>Attendance rate by department
+SELECT d.DepartmentName, 100.0 * SUM(a.PresentDays) / SUM(a.WorkingDays) AS AttendanceRatePct
+FROM FactAttendance a JOIN DimDepartment d ON d.DepartmentID = a.DepartmentID
+GROUP BY d.DepartmentName ORDER BY AttendanceRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>WorkingDays</th><th>PresentDays</th><th>AbsentDays</th><th>LateArrivals</th><th>AttendanceRatePct</th></tr></thead><tbody><tr><td>Marketing</td><td>32,048.00</td><td>29,163.00</td><td>754.00</td><td>1,480.00</td><td>91.00%</td></tr><tr><td>Operations</td><td>31,882.00</td><td>28,989.00</td><td>743.00</td><td>1,457.00</td><td>90.93%</td></tr><tr><td>Customer Success</td><td>28,763.00</td><td>26,127.00</td><td>698.00</td><td>1,365.00</td><td>90.84%</td></tr><tr><td>HR</td><td>18,177.00</td><td>16,507.00</td><td>426.00</td><td>776.00</td><td>90.81%</td></tr><tr><td>Sales</td><td>54,031.00</td><td>49,050.00</td><td>1,269.00</td><td>2,489.00</td><td>90.78%</td></tr><tr><td>Finance</td><td>20,979.00</td><td>19,037.00</td><td>514.00</td><td>976.00</td><td>90.74%</td></tr><tr><td>Engineering</td><td>42,170.00</td><td>38,237.00</td><td>1,007.00</td><td>1,887.00</td><td>90.67%</td></tr><tr><td>IT</td><td>10,434.00</td><td>9,428.00</td><td>268.00</td><td>489.00</td><td>90.36%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> WorkingDays = 32,048.00, PresentDays = 29,163.00, AbsentDays = 754.00. Action: Share attendance practices from top departments with the rest.</div></div>
+<div class="step" id="q23"><div class="num">Step 23</div>
+<h4 class="q">How much unplanned absence and lateness is there?</h4>
+<details class="sql" open><summary>SQL — Absence rate by month</summary><pre><code>Absence rate by month
+SELECT MonthStart, 100.0 * SUM(AbsentDays) / SUM(WorkingDays) AS AbsenceRatePct,
+       100.0 * SUM(LateArrivals) / SUM(PresentDays) AS LateRatePct
+FROM FactAttendance GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>AbsenceRatePct</th><th>LateRatePct</th></tr></thead><tbody><tr><td>2024-01-01</td><td>2.22%</td><td>4.69%</td></tr><tr><td>2024-02-01</td><td>2.68%</td><td>5.09%</td></tr><tr><td>2024-03-01</td><td>2.35%</td><td>5.30%</td></tr><tr><td>2024-04-01</td><td>2.46%</td><td>4.97%</td></tr><tr><td>2024-05-01</td><td>2.40%</td><td>4.76%</td></tr><tr><td>2024-06-01</td><td>2.92%</td><td>5.95%</td></tr><tr><td>2024-07-01</td><td>2.14%</td><td>5.20%</td></tr><tr><td>2024-08-01</td><td>2.32%</td><td>4.82%</td></tr><tr><td>2024-09-01</td><td>2.58%</td><td>5.32%</td></tr><tr><td>2024-10-01</td><td>2.20%</td><td>4.41%</td></tr><tr><td>2024-11-01</td><td>2.51%</td><td>5.14%</td></tr><tr><td>2024-12-01</td><td>2.34%</td><td>5.03%</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> AbsenceRatePct = 2.22%, LateRatePct = 4.69%. Action: Manage absence and lateness with clear, consistent policies.</div></div>
+<div class="step" id="q24"><div class="num">Step 24</div>
+<h4 class="q">Which departments have the highest lateness?</h4>
+<details class="sql" open><summary>SQL — Late arrival rate by department</summary><pre><code>Late arrival rate by department
+SELECT d.DepartmentName, 100.0 * SUM(a.LateArrivals) / SUM(a.PresentDays) AS LateRatePct
+FROM FactAttendance a JOIN DimDepartment d ON d.DepartmentID = a.DepartmentID
+GROUP BY d.DepartmentName ORDER BY LateRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>LateArrivals</th><th>PresentDays</th><th>LateRatePct</th></tr></thead><tbody><tr><td>Customer Success</td><td>1,365.00</td><td>26,127.00</td><td>5.22%</td></tr><tr><td>IT</td><td>489.00</td><td>9,428.00</td><td>5.19%</td></tr><tr><td>Finance</td><td>976.00</td><td>19,037.00</td><td>5.13%</td></tr><tr><td>Marketing</td><td>1,480.00</td><td>29,163.00</td><td>5.07%</td></tr><tr><td>Sales</td><td>2,489.00</td><td>49,050.00</td><td>5.07%</td></tr><tr><td>Operations</td><td>1,457.00</td><td>28,989.00</td><td>5.03%</td></tr><tr><td>Engineering</td><td>1,887.00</td><td>38,237.00</td><td>4.94%</td></tr><tr><td>HR</td><td>776.00</td><td>16,507.00</td><td>4.70%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> LateArrivals = 1,365.00, PresentDays = 26,127.00, LateRatePct = 5.22%. Action: Coach supervisors in high-lateness teams on schedule adherence.</div></div>
+<div class="step" id="q25"><div class="num">Step 25</div>
+<h4 class="q">How much leave is being used?</h4>
+<details class="sql" open><summary>SQL — Leave utilization by month</summary><pre><code>Leave utilization by month
+SELECT MonthStart, SUM(LeaveDays) AS LeaveDays, SUM(WorkingDays) AS WorkingDays,
+       100.0 * SUM(LeaveDays) / SUM(WorkingDays) AS LeaveUtilizationPct
+FROM FactAttendance GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>LeaveDays</th><th>WorkingDays</th><th>LeaveUtilizationPct</th></tr></thead><tbody><tr><td>2024-01-01</td><td>514.00</td><td>8,326.00</td><td>6.17%</td></tr><tr><td>2024-02-01</td><td>528.00</td><td>7,791.00</td><td>6.78%</td></tr><tr><td>2024-03-01</td><td>586.00</td><td>8,043.00</td><td>7.29%</td></tr><tr><td>2024-04-01</td><td>573.00</td><td>8,646.00</td><td>6.63%</td></tr><tr><td>2024-05-01</td><td>626.00</td><td>9,315.00</td><td>6.72%</td></tr><tr><td>2024-06-01</td><td>583.00</td><td>8,220.00</td><td>7.09%</td></tr><tr><td>2024-07-01</td><td>624.00</td><td>9,568.00</td><td>6.52%</td></tr><tr><td>2024-08-01</td><td>617.00</td><td>9,306.00</td><td>6.63%</td></tr><tr><td>2024-09-01</td><td>629.00</td><td>9,114.00</td><td>6.90%</td></tr><tr><td>2024-10-01</td><td>670.00</td><td>10,166.00</td><td>6.59%</td></tr><tr><td>2024-11-01</td><td>676.00</td><td>9,618.00</td><td>7.03%</td></tr><tr><td>2024-12-01</td><td>733.00</td><td>10,208.00</td><td>7.18%</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> LeaveDays = 514.00, WorkingDays = 8,326.00, LeaveUtilizationPct = 6.17%. Action: Monitor leave utilisation to avoid burnout and year-end liability spikes.</div></div>
+<h3 class="group-head" id="group-26">Productivity</h3>
+<div class="step" id="q26"><div class="num">Step 26</div>
+<h4 class="q">How does output value trend month to month?</h4>
+<details class="sql" open><summary>SQL — Output value by month</summary><pre><code>Output value by month
+SELECT MonthStart, SUM(OutputUnits) AS OutputUnits, SUM(OutputValueUsd) AS OutputValueUsd,
+       SUM(BillableHours) AS BillableHours
+FROM FactProductivity GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>OutputUnits</th><th>OutputValueUsd</th><th>BillableHours</th></tr></thead><tbody><tr><td>2024-01-01</td><td>35,338.00</td><td>$8,776,565.41</td><td>47,094.70</td></tr><tr><td>2024-02-01</td><td>35,692.00</td><td>$8,847,622.93</td><td>43,509.00</td></tr><tr><td>2024-03-01</td><td>38,155.00</td><td>$9,371,671.78</td><td>44,943.80</td></tr><tr><td>2024-04-01</td><td>40,901.00</td><td>$9,475,664.45</td><td>48,549.70</td></tr><tr><td>2024-05-01</td><td>41,190.00</td><td>$9,889,037.95</td><td>51,955.90</td></tr><tr><td>2024-06-01</td><td>41,529.00</td><td>$10,064,805.79</td><td>45,687.70</td></tr><tr><td>2024-07-01</td><td>40,177.00</td><td>$10,182,438.89</td><td>53,823.10</td></tr><tr><td>2024-08-01</td><td>44,207.00</td><td>$10,479,773.46</td><td>52,174.30</td></tr><tr><td>2024-09-01</td><td>42,427.00</td><td>$10,595,313.74</td><td>50,856.90</td></tr><tr><td>2024-10-01</td><td>42,767.00</td><td>$10,724,462.40</td><td>57,293.30</td></tr><tr><td>2024-11-01</td><td>43,913.00</td><td>$11,049,243.26</td><td>53,635.10</td></tr><tr><td>2024-12-01</td><td>46,120.00</td><td>$11,216,610.39</td><td>57,081.10</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> OutputUnits = 35,338.00, OutputValueUsd = $8,776,565.41, BillableHours = 47,094.70. Action: Link output movement to staffing, demand and productivity initiatives.</div></div>
+<div class="step" id="q27"><div class="num">Step 27</div>
+<h4 class="q">Which departments generate the most output value?</h4>
+<details class="sql" open><summary>SQL — Output value by department</summary><pre><code>Output value by department
+SELECT d.DepartmentName, SUM(p.OutputUnits) AS OutputUnits, SUM(p.OutputValueUsd) AS OutputValueUsd,
+       COUNT(*) AS EmployeeMonths, SUM(p.OutputValueUsd) / COUNT(*) AS OutputValuePerEmployeeMonth
+FROM FactProductivity p JOIN DimDepartment d ON d.DepartmentID = p.DepartmentID
+GROUP BY d.DepartmentName ORDER BY OutputValueUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OutputUnits</th><th>OutputValueUsd</th><th>EmployeeMonths</th><th>OutputValuePerEmployeeMonth</th></tr></thead><tbody><tr><td>Sales</td><td>246,285.00</td><td>$88,580,425.42</td><td>2,481.00</td><td>$35,703.52</td></tr><tr><td>Engineering</td><td>193,837.00</td><td>$52,252,340.92</td><td>1,935.00</td><td>$27,003.79</td></tr><tr><td>Marketing</td><td>145,362.00</td><td>$40,564,360.04</td><td>1,471.00</td><td>$27,576.04</td></tr><tr><td>Customer Success</td><td>130,411.00</td><td>$27,016,301.94</td><td>1,320.00</td><td>$20,466.90</td></tr><tr><td>Operations</td><td>145,865.00</td><td>$23,221,162.11</td><td>1,463.00</td><td>$15,872.29</td></tr><tr><td>Finance</td><td>96,997.00</td><td>$17,186,416.68</td><td>963.00</td><td>$17,846.75</td></tr><tr><td>HR</td><td>82,754.00</td><td>$10,101,636.48</td><td>834.00</td><td>$12,112.27</td></tr><tr><td>IT</td><td>47,429.00</td><td>$7,392,600.21</td><td>479.00</td><td>$15,433.40</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OutputUnits = 246,285.00, OutputValueUsd = $88,580,425.42, EmployeeMonths = 2,481.00. Action: Protect the departments generating the most value per employee-month.</div></div>
+<div class="step" id="q28"><div class="num">Step 28</div>
+<h4 class="q">How much output does each payroll dollar buy?</h4>
+<details class="sql" open><summary>SQL — Output value per payroll dollar by department</summary><pre><code>Output value per payroll dollar by department
+SELECT d.DepartmentName, SUM(p.OutputValueUsd) AS OutputValueUsd, SUM(y.TotalCostUsd) AS PayrollCostUsd,
+       SUM(p.OutputValueUsd) / NULLIF(SUM(y.TotalCostUsd), 0) AS RevenuePerPayrollDollar
+FROM FactProductivity p JOIN DimDepartment d ON d.DepartmentID = p.DepartmentID
+JOIN FactPayroll y ON y.EmployeeID = p.EmployeeID AND y.MonthStart = p.MonthStart
+GROUP BY d.DepartmentName ORDER BY RevenuePerPayrollDollar DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OutputValueUsd</th><th>PayrollCostUsd</th><th>RevenuePerPayrollDollar</th></tr></thead><tbody><tr><td>Sales</td><td>$88,580,425.42</td><td>$18,745,964.85</td><td>$4.73</td></tr><tr><td>Marketing</td><td>$40,564,360.04</td><td>$10,282,125.77</td><td>$3.95</td></tr><tr><td>Customer Success</td><td>$27,016,301.94</td><td>$7,637,271.05</td><td>$3.54</td></tr><tr><td>Engineering</td><td>$52,252,340.92</td><td>$16,668,616.74</td><td>$3.13</td></tr><tr><td>IT</td><td>$7,392,600.21</td><td>$2,954,575.75</td><td>$2.50</td></tr><tr><td>Operations</td><td>$23,221,162.11</td><td>$9,866,454.67</td><td>$2.35</td></tr><tr><td>Finance</td><td>$17,186,416.68</td><td>$8,745,406.59</td><td>$1.97</td></tr><tr><td>HR</td><td>$10,101,636.48</td><td>$5,848,591.68</td><td>$1.73</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OutputValueUsd = $88,580,425.42, PayrollCostUsd = $18,745,964.85, RevenuePerPayrollDollar = $4.73. Action: Use output per payroll dollar to guide cost and headcount decisions.</div></div>
+<div class="step" id="q29"><div class="num">Step 29</div>
+<h4 class="q">What is output value per working day?</h4>
+<details class="sql" open><summary>SQL — Output value per working day by department</summary><pre><code>Output value per working day by department
+SELECT d.DepartmentName, SUM(p.OutputValueUsd) AS OutputValueUsd, SUM(a.PresentDays) AS PresentDays,
+       SUM(p.OutputValueUsd) / NULLIF(SUM(a.PresentDays), 0) AS OutputValuePerWorkingDay
+FROM FactProductivity p JOIN DimDepartment d ON d.DepartmentID = p.DepartmentID
+JOIN FactAttendance a ON a.EmployeeID = p.EmployeeID AND a.MonthStart = p.MonthStart
+GROUP BY d.DepartmentName ORDER BY OutputValuePerWorkingDay DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OutputValueUsd</th><th>PresentDays</th><th>OutputValuePerWorkingDay</th></tr></thead><tbody><tr><td>Sales</td><td>$88,580,425.42</td><td>49,050.00</td><td>$1,805.92</td></tr><tr><td>Marketing</td><td>$40,564,360.04</td><td>29,163.00</td><td>$1,390.95</td></tr><tr><td>Engineering</td><td>$52,252,340.92</td><td>38,237.00</td><td>$1,366.54</td></tr><tr><td>Customer Success</td><td>$27,016,301.94</td><td>26,127.00</td><td>$1,034.04</td></tr><tr><td>Finance</td><td>$17,186,416.68</td><td>19,037.00</td><td>$902.79</td></tr><tr><td>Operations</td><td>$23,221,162.11</td><td>28,989.00</td><td>$801.03</td></tr><tr><td>IT</td><td>$7,392,600.21</td><td>9,428.00</td><td>$784.11</td></tr><tr><td>HR</td><td>$10,101,636.48</td><td>16,507.00</td><td>$611.96</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OutputValueUsd = $88,580,425.42, PresentDays = 49,050.00, OutputValuePerWorkingDay = $1,805.92. Action: Pair output per working day with attendance to spot productivity drag.</div></div>
+<h3 class="group-head" id="group-30">Payroll & cost efficiency</h3>
+<div class="step" id="q30"><div class="num">Step 30</div>
+<h4 class="q">How does payroll cost evolve by month?</h4>
+<details class="sql" open><summary>SQL — Payroll cost by month</summary><pre><code>Payroll cost by month
+SELECT MonthStart, SUM(BasePayUsd) AS BasePayUsd, SUM(BenefitsUsd) AS BenefitsUsd,
+       SUM(OvertimePayUsd) AS OvertimePayUsd, SUM(TrainingCostUsd) AS TrainingCostUsd,
+       SUM(TotalCostUsd) AS TotalCostUsd
+FROM FactPayroll GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>BasePayUsd</th><th>BenefitsUsd</th><th>OvertimePayUsd</th><th>TrainingCostUsd</th><th>TotalCostUsd</th></tr></thead><tbody><tr><td>2024-01-01</td><td>$2,286,600.00</td><td>$274,392.00</td><td>$68,922.08</td><td>$16,960.81</td><td>$2,646,874.89</td></tr><tr><td>2024-02-01</td><td>$2,341,400.00</td><td>$280,968.00</td><td>$67,610.12</td><td>$15,836.17</td><td>$2,705,814.29</td></tr><tr><td>2024-03-01</td><td>$2,429,100.00</td><td>$291,492.00</td><td>$69,801.65</td><td>$13,144.96</td><td>$2,803,538.61</td></tr><tr><td>2024-04-01</td><td>$2,488,700.00</td><td>$298,644.00</td><td>$74,073.97</td><td>$17,996.64</td><td>$2,879,414.61</td></tr><tr><td>2024-05-01</td><td>$2,565,650.00</td><td>$307,878.00</td><td>$77,122.62</td><td>$18,341.98</td><td>$2,968,992.60</td></tr><tr><td>2024-06-01</td><td>$2,624,950.00</td><td>$314,994.00</td><td>$77,695.74</td><td>$16,002.87</td><td>$3,033,642.61</td></tr><tr><td>2024-07-01</td><td>$2,648,900.00</td><td>$317,868.00</td><td>$77,394.07</td><td>$21,191.19</td><td>$3,065,353.26</td></tr><tr><td>2024-08-01</td><td>$2,688,150.00</td><td>$322,578.00</td><td>$80,280.61</td><td>$16,329.52</td><td>$3,107,338.13</td></tr><tr><td>2024-09-01</td><td>$2,757,350.00</td><td>$330,882.00</td><td>$82,455.22</td><td>$17,479.12</td><td>$3,188,166.34</td></tr><tr><td>2024-10-01</td><td>$2,801,150.00</td><td>$336,138.00</td><td>$81,974.57</td><td>$15,271.43</td><td>$3,234,534.00</td></tr><tr><td>2024-11-01</td><td>$2,900,850.00</td><td>$348,102.00</td><td>$87,336.74</td><td>$18,877.47</td><td>$3,355,166.21</td></tr><tr><td>2024-12-01</td><td>$2,935,700.00</td><td>$352,284.00</td><td>$86,369.44</td><td>$21,364.75</td><td>$3,395,718.19</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> BasePayUsd = $2,286,600.00, BenefitsUsd = $274,392.00, OvertimePayUsd = $68,922.08. Action: Keep payroll growth aligned with output growth and budget.</div></div>
+<div class="step" id="q31"><div class="num">Step 31</div>
+<h4 class="q">Which departments consume the most payroll?</h4>
+<details class="sql" open><summary>SQL — Payroll cost by department</summary><pre><code>Payroll cost by department
+SELECT d.DepartmentName, SUM(y.BasePayUsd) AS BasePayUsd, SUM(y.BenefitsUsd) AS BenefitsUsd,
+       SUM(y.OvertimePayUsd) AS OvertimePayUsd, SUM(y.TrainingCostUsd) AS TrainingCostUsd,
+       SUM(y.TotalCostUsd) AS TotalCostUsd, COUNT(*) AS EmployeeMonths
+FROM FactPayroll y JOIN DimDepartment d ON d.DepartmentID = y.DepartmentID
+GROUP BY d.DepartmentName ORDER BY TotalCostUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>BasePayUsd</th><th>BenefitsUsd</th><th>OvertimePayUsd</th><th>TrainingCostUsd</th><th>TotalCostUsd</th><th>EmployeeMonths</th></tr></thead><tbody><tr><td>Sales</td><td>$16,206,750.00</td><td>$1,944,810.00</td><td>$493,602.71</td><td>$100,802.14</td><td>$18,745,964.85</td><td>2,481.00</td></tr><tr><td>Engineering</td><td>$14,427,700.00</td><td>$1,731,324.00</td><td>$434,035.61</td><td>$75,557.13</td><td>$16,668,616.74</td><td>1,935.00</td></tr><tr><td>Marketing</td><td>$8,887,300.00</td><td>$1,066,476.00</td><td>$263,204.73</td><td>$65,145.04</td><td>$10,282,125.77</td><td>1,471.00</td></tr><tr><td>Operations</td><td>$8,531,700.00</td><td>$1,023,804.00</td><td>$250,726.98</td><td>$60,223.69</td><td>$9,866,454.67</td><td>1,463.00</td></tr><tr><td>Finance</td><td>$7,563,650.00</td><td>$907,638.00</td><td>$226,705.10</td><td>$47,413.49</td><td>$8,745,406.59</td><td>963.00</td></tr><tr><td>Customer Success</td><td>$6,595,900.00</td><td>$791,508.00</td><td>$193,908.61</td><td>$55,954.44</td><td>$7,637,271.05</td><td>1,320.00</td></tr><tr><td>HR</td><td>$5,062,000.00</td><td>$607,440.00</td><td>$148,506.36</td><td>$30,645.32</td><td>$5,848,591.68</td><td>834.00</td></tr><tr><td>IT</td><td>$2,551,450.00</td><td>$306,174.00</td><td>$77,531.56</td><td>$19,420.19</td><td>$2,954,575.75</td><td>479.00</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/payroll_by_department.png" alt="Payroll cost by department"><figcaption>Payroll cost by department</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> BasePayUsd = $16,206,750.00, BenefitsUsd = $1,944,810.00, OvertimePayUsd = $493,602.71. Action: Review large payroll departments for efficiency and role mix.</div></div>
+<div class="step" id="q32"><div class="num">Step 32</div>
+<h4 class="q">What does an employee-month cost by department?</h4>
+<details class="sql" open><summary>SQL — Average monthly cost per employee by department</summary><pre><code>Average monthly cost per employee by department
+SELECT d.DepartmentName, COUNT(*) AS EmployeeMonths, AVG(y.TotalCostUsd) AS AvgMonthlyCostPerEmployee
+FROM FactPayroll y JOIN DimDepartment d ON d.DepartmentID = y.DepartmentID
+GROUP BY d.DepartmentName ORDER BY AvgMonthlyCostPerEmployee DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>EmployeeMonths</th><th>AvgMonthlyCostPerEmployee</th></tr></thead><tbody><tr><td>Finance</td><td>963.00</td><td>$9,081.42</td></tr><tr><td>Engineering</td><td>1,935.00</td><td>$8,614.27</td></tr><tr><td>Sales</td><td>2,481.00</td><td>$7,555.81</td></tr><tr><td>HR</td><td>834.00</td><td>$7,012.70</td></tr><tr><td>Marketing</td><td>1,471.00</td><td>$6,989.89</td></tr><tr><td>Operations</td><td>1,463.00</td><td>$6,743.99</td></tr><tr><td>IT</td><td>479.00</td><td>$6,168.22</td></tr><tr><td>Customer Success</td><td>1,320.00</td><td>$5,785.81</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> EmployeeMonths = 963.00, AvgMonthlyCostPerEmployee = $9,081.42. Action: Compare cost per employee-month against market benchmarks.</div></div>
+<div class="step" id="q33"><div class="num">Step 33</div>
+<h4 class="q">How much of payroll is overtime?</h4>
+<details class="sql" open><summary>SQL — Overtime share of payroll by department</summary><pre><code>Overtime share of payroll by department
+SELECT d.DepartmentName, SUM(y.OvertimePayUsd) AS OvertimePayUsd, SUM(y.TotalCostUsd) AS TotalCostUsd,
+       100.0 * SUM(y.OvertimePayUsd) / SUM(y.TotalCostUsd) AS OvertimeSharePct
+FROM FactPayroll y JOIN DimDepartment d ON d.DepartmentID = y.DepartmentID
+GROUP BY d.DepartmentName ORDER BY OvertimeSharePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OvertimePayUsd</th><th>TotalCostUsd</th><th>OvertimeSharePct</th></tr></thead><tbody><tr><td>Sales</td><td>$493,602.71</td><td>$18,745,964.85</td><td>2.63%</td></tr><tr><td>IT</td><td>$77,531.56</td><td>$2,954,575.75</td><td>2.62%</td></tr><tr><td>Engineering</td><td>$434,035.61</td><td>$16,668,616.74</td><td>2.60%</td></tr><tr><td>Finance</td><td>$226,705.10</td><td>$8,745,406.59</td><td>2.59%</td></tr><tr><td>Marketing</td><td>$263,204.73</td><td>$10,282,125.77</td><td>2.56%</td></tr><tr><td>Customer Success</td><td>$193,908.61</td><td>$7,637,271.05</td><td>2.54%</td></tr><tr><td>HR</td><td>$148,506.36</td><td>$5,848,591.68</td><td>2.54%</td></tr><tr><td>Operations</td><td>$250,726.98</td><td>$9,866,454.67</td><td>2.54%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OvertimePayUsd = $493,602.71, TotalCostUsd = $18,745,964.85, OvertimeSharePct = 2.63%. Action: Control overtime where it is structural rather than seasonal.</div></div>
+<div class="step" id="q34"><div class="num">Step 34</div>
+<h4 class="q">How much of payroll is benefits?</h4>
+<details class="sql" open><summary>SQL — Benefits share of payroll by department</summary><pre><code>Benefits share of payroll by department
+SELECT d.DepartmentName, SUM(y.BenefitsUsd) AS BenefitsUsd, SUM(y.TotalCostUsd) AS TotalCostUsd,
+       100.0 * SUM(y.BenefitsUsd) / SUM(y.TotalCostUsd) AS BenefitsSharePct
+FROM FactPayroll y JOIN DimDepartment d ON d.DepartmentID = y.DepartmentID
+GROUP BY d.DepartmentName ORDER BY BenefitsSharePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>BenefitsUsd</th><th>TotalCostUsd</th><th>BenefitsSharePct</th></tr></thead><tbody><tr><td>Engineering</td><td>$1,731,324.00</td><td>$16,668,616.74</td><td>10.39%</td></tr><tr><td>HR</td><td>$607,440.00</td><td>$5,848,591.68</td><td>10.39%</td></tr><tr><td>Finance</td><td>$907,638.00</td><td>$8,745,406.59</td><td>10.38%</td></tr><tr><td>Operations</td><td>$1,023,804.00</td><td>$9,866,454.67</td><td>10.38%</td></tr><tr><td>Sales</td><td>$1,944,810.00</td><td>$18,745,964.85</td><td>10.37%</td></tr><tr><td>Marketing</td><td>$1,066,476.00</td><td>$10,282,125.77</td><td>10.37%</td></tr><tr><td>Customer Success</td><td>$791,508.00</td><td>$7,637,271.05</td><td>10.36%</td></tr><tr><td>IT</td><td>$306,174.00</td><td>$2,954,575.75</td><td>10.36%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> BenefitsUsd = $1,731,324.00, TotalCostUsd = $16,668,616.74, BenefitsSharePct = 10.39%. Action: Check benefits competitiveness against the cost share.</div></div>
+<div class="step" id="q35"><div class="num">Step 35</div>
+<h4 class="q">Where is training investment concentrated?</h4>
+<details class="sql" open><summary>SQL — Training investment by department</summary><pre><code>Training investment by department
+SELECT d.DepartmentName, SUM(y.TrainingCostUsd) AS TrainingCostUsd
+FROM FactPayroll y JOIN DimDepartment d ON d.DepartmentID = y.DepartmentID
+GROUP BY d.DepartmentName ORDER BY TrainingCostUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>TrainingCostUsd</th></tr></thead><tbody><tr><td>Sales</td><td>$100,802.14</td></tr><tr><td>Engineering</td><td>$75,557.13</td></tr><tr><td>Marketing</td><td>$65,145.04</td></tr><tr><td>Operations</td><td>$60,223.69</td></tr><tr><td>Customer Success</td><td>$55,954.44</td></tr><tr><td>Finance</td><td>$47,413.49</td></tr><tr><td>HR</td><td>$30,645.32</td></tr><tr><td>IT</td><td>$19,420.19</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> TrainingCostUsd = $100,802.14. Action: Direct training budget toward retention-critical and high-gap teams.</div></div>
+<div class="step" id="q36"><div class="num">Step 36</div>
+<h4 class="q">Is output keeping pace with payroll cost?</h4>
+<details class="sql" open><summary>SQL — Output value versus payroll cost by month</summary><pre><code>Output value versus payroll cost by month
+SELECT p.MonthStart, SUM(p.OutputValueUsd) AS OutputValueUsd, SUM(y.TotalCostUsd) AS TotalCostUsd,
+       SUM(p.OutputValueUsd) / NULLIF(SUM(y.TotalCostUsd), 0) AS OutputPerPayrollDollar
+FROM FactProductivity p JOIN FactPayroll y ON y.EmployeeID = p.EmployeeID AND y.MonthStart = p.MonthStart
+GROUP BY p.MonthStart ORDER BY p.MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>MonthStart</th><th>OutputValueUsd</th><th>TotalCostUsd</th><th>OutputPerPayrollDollar</th></tr></thead><tbody><tr><td>2024-01-01</td><td>$8,776,565.41</td><td>$2,646,874.89</td><td>$3.32</td></tr><tr><td>2024-02-01</td><td>$8,847,622.93</td><td>$2,705,814.29</td><td>$3.27</td></tr><tr><td>2024-03-01</td><td>$9,371,671.78</td><td>$2,803,538.61</td><td>$3.34</td></tr><tr><td>2024-04-01</td><td>$9,475,664.45</td><td>$2,879,414.61</td><td>$3.29</td></tr><tr><td>2024-05-01</td><td>$9,889,037.95</td><td>$2,968,992.60</td><td>$3.33</td></tr><tr><td>2024-06-01</td><td>$10,064,805.79</td><td>$3,033,642.61</td><td>$3.32</td></tr><tr><td>2024-07-01</td><td>$10,182,438.89</td><td>$3,065,353.26</td><td>$3.32</td></tr><tr><td>2024-08-01</td><td>$10,479,773.46</td><td>$3,107,338.13</td><td>$3.37</td></tr><tr><td>2024-09-01</td><td>$10,595,313.74</td><td>$3,188,166.34</td><td>$3.32</td></tr><tr><td>2024-10-01</td><td>$10,724,462.40</td><td>$3,234,534.00</td><td>$3.32</td></tr><tr><td>2024-11-01</td><td>$11,049,243.26</td><td>$3,355,166.21</td><td>$3.29</td></tr><tr><td>2024-12-01</td><td>$11,216,610.39</td><td>$3,395,718.19</td><td>$3.30</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> OutputValueUsd = $8,776,565.41, TotalCostUsd = $2,646,874.89, OutputPerPayrollDollar = $3.32. Action: If output per payroll dollar falls, freeze hiring before cutting capability.</div></div>
+<h3 class="group-head" id="group-37">Workforce composition</h3>
+<div class="step" id="q37"><div class="num">Step 37</div>
+<h4 class="q">How is salary distributed across bands?</h4>
+<details class="sql" open><summary>SQL — Salary band distribution</summary><pre><code>Salary band distribution
+SELECT CASE WHEN MonthlySalaryUsd &lt; 3000 THEN &#x27;&lt; $3k&#x27;
+            WHEN MonthlySalaryUsd &lt; 5000 THEN &#x27;$3-5k&#x27;
+            WHEN MonthlySalaryUsd &lt; 8000 THEN &#x27;$5-8k&#x27;
+            WHEN MonthlySalaryUsd &lt; 12000 THEN &#x27;$8-12k&#x27; ELSE &#x27;$12k+&#x27; END AS SalaryBand,
+       COUNT(*) AS Employees,
+       100.0 * COUNT(*) / (SELECT COUNT(*) FROM DimEmployee) AS SharePct
+FROM DimEmployee GROUP BY CASE WHEN MonthlySalaryUsd &lt; 3000 THEN &#x27;&lt; $3k&#x27;
+            WHEN MonthlySalaryUsd &lt; 5000 THEN &#x27;$3-5k&#x27;
+            WHEN MonthlySalaryUsd &lt; 8000 THEN &#x27;$5-8k&#x27;
+            WHEN MonthlySalaryUsd &lt; 12000 THEN &#x27;$8-12k&#x27; ELSE &#x27;$12k+&#x27; END;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>SalaryBand</th><th>Employees</th><th>SharePct</th></tr></thead><tbody><tr><td>$3-5k</td><td>243.00</td><td>34.71%</td></tr><tr><td>$8k+</td><td>211.00</td><td>30.14%</td></tr><tr><td>$5-8k</td><td>207.00</td><td>29.57%</td></tr><tr><td>&lt; $3k</td><td>39.00</td><td>5.57%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 243.00, SharePct = 34.71%. Action: Review salary bands for compression and equity issues.</div></div>
+<div class="step" id="q38"><div class="num">Step 38</div>
+<h4 class="q">What is the overall gender mix?</h4>
+<details class="sql" open><summary>SQL — Gender diversity (overall)</summary><pre><code>Gender diversity (overall)
+SELECT Gender, COUNT(*) AS Employees, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM DimEmployee) AS SharePct
+FROM DimEmployee GROUP BY Gender ORDER BY Employees DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Gender</th><th>Employees</th><th>SharePct</th></tr></thead><tbody><tr><td>Male</td><td>354.00</td><td>50.57%</td></tr><tr><td>Female</td><td>334.00</td><td>47.71%</td></tr><tr><td>Non-binary</td><td>12.00</td><td>1.71%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 354.00, SharePct = 50.57%. Action: Track gender mix as a baseline for inclusion goals.</div></div>
+<div class="step" id="q39"><div class="num">Step 39</div>
+<h4 class="q">How does female representation vary by department?</h4>
+<details class="sql" open><summary>SQL — Female representation by department</summary><pre><code>Female representation by department
+SELECT d.DepartmentName,
+       100.0 * SUM(CASE WHEN e.Gender = &#x27;Female&#x27; THEN 1 ELSE 0 END) / COUNT(*) AS FemaleSharePct
+FROM DimEmployee e JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID
+GROUP BY d.DepartmentName ORDER BY FemaleSharePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>FemaleSharePct</th></tr></thead><tbody><tr><td>IT</td><td>63.33%</td></tr><tr><td>Sales</td><td>52.20%</td></tr><tr><td>Engineering</td><td>51.75%</td></tr><tr><td>Operations</td><td>44.57%</td></tr><tr><td>HR</td><td>44.23%</td></tr><tr><td>Finance</td><td>43.33%</td></tr><tr><td>Marketing</td><td>43.27%</td></tr><tr><td>Customer Success</td><td>42.70%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> FemaleSharePct = 63.33%. Action: Set representation targets for departments below the company average.</div></div>
+<div class="step" id="q40"><div class="num">Step 40</div>
+<h4 class="q">What is the age profile of the workforce?</h4>
+<details class="sql" open><summary>SQL — Age band distribution</summary><pre><code>Age band distribution
+SELECT AgeBand, COUNT(*) AS Employees, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM DimEmployee) AS SharePct
+FROM DimEmployee GROUP BY AgeBand ORDER BY AgeBand;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>AgeBand</th><th>Employees</th><th>SharePct</th></tr></thead><tbody><tr><td>20-29</td><td>181.00</td><td>25.86%</td></tr><tr><td>30-39</td><td>290.00</td><td>41.43%</td></tr><tr><td>40-49</td><td>157.00</td><td>22.43%</td></tr><tr><td>50+</td><td>72.00</td><td>10.29%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 181.00, SharePct = 25.86%. Action: Plan career paths and benefits for the dominant age bands.</div></div>
+<div class="step" id="q41"><div class="num">Step 41</div>
+<h4 class="q">What is the employment-type mix?</h4>
+<details class="sql" open><summary>SQL — Employment type mix</summary><pre><code>Employment type mix
+SELECT EmploymentType, COUNT(*) AS Employees, 100.0 * COUNT(*) / (SELECT COUNT(*) FROM DimEmployee) AS SharePct
+FROM DimEmployee GROUP BY EmploymentType ORDER BY Employees DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>EmploymentType</th><th>Employees</th><th>SharePct</th></tr></thead><tbody><tr><td>Full-time</td><td>541.00</td><td>77.29%</td></tr><tr><td>Contract</td><td>89.00</td><td>12.71%</td></tr><tr><td>Part-time</td><td>70.00</td><td>10.00%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 541.00, SharePct = 77.29%. Action: Balance contract and part-time mix against flexibility needs.</div></div>
+<div class="step" id="q42"><div class="num">Step 42</div>
+<h4 class="q">How are performance ratings distributed?</h4>
+<details class="sql" open><summary>SQL — Performance rating distribution</summary><pre><code>Performance rating distribution
+SELECT PerformanceRating, COUNT(*) AS Employees,
+       100.0 * COUNT(*) / (SELECT COUNT(*) FROM DimEmployee) AS SharePct
+FROM DimEmployee GROUP BY PerformanceRating ORDER BY PerformanceRating;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>PerformanceRating</th><th>Employees</th><th>SharePct</th></tr></thead><tbody><tr><td>1.00</td><td>27.00</td><td>3.86%</td></tr><tr><td>2.00</td><td>43.00</td><td>6.14%</td></tr><tr><td>3.00</td><td>185.00</td><td>26.43%</td></tr><tr><td>4.00</td><td>324.00</td><td>46.29%</td></tr><tr><td>5.00</td><td>121.00</td><td>17.29%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 27.00, SharePct = 3.86%. Action: Calibrate performance distribution and manager rating consistency.</div></div>
+<div class="step" id="q43"><div class="num">Step 43</div>
+<h4 class="q">Are high performers more or less likely to leave?</h4>
+<details class="sql" open><summary>SQL — Attrition by performance rating</summary><pre><code>Attrition by performance rating
+SELECT e.PerformanceRating, COUNT(f.ExitID) AS Exits, COUNT(e.EmployeeID) AS Headcount,
+       100.0 * COUNT(f.ExitID) / COUNT(e.EmployeeID) AS ExitRatePct
+FROM DimEmployee e LEFT JOIN FactExit f ON f.EmployeeID = e.EmployeeID
+GROUP BY e.PerformanceRating ORDER BY e.PerformanceRating;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>PerformanceRating</th><th>Exits</th><th>Headcount</th><th>ExitRatePct</th></tr></thead><tbody><tr><td>1.00</td><td>6.00</td><td>27.00</td><td>22.22%</td></tr><tr><td>2.00</td><td>11.00</td><td>43.00</td><td>25.58%</td></tr><tr><td>3.00</td><td>59.00</td><td>185.00</td><td>31.89%</td></tr><tr><td>4.00</td><td>81.00</td><td>324.00</td><td>25.00%</td></tr><tr><td>5.00</td><td>29.00</td><td>121.00</td><td>23.97%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Exits = 6.00, Headcount = 27.00, ExitRatePct = 22.22%. Action: Ensure high performers receive differentiated pay and progression.</div></div>
+<div class="step" id="q44"><div class="num">Step 44</div>
+<h4 class="q">Which departments get the most output per employee?</h4>
+<details class="sql" open><summary>SQL — Output value per employee by department</summary><pre><code>Output value per employee by department
+SELECT d.DepartmentName, COUNT(*) AS EmployeeMonths,
+       SUM(p.OutputValueUsd) / COUNT(*) AS OutputValuePerEmployee
+FROM FactProductivity p JOIN DimDepartment d ON d.DepartmentID = p.DepartmentID
+GROUP BY d.DepartmentName ORDER BY OutputValuePerEmployee DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>EmployeeMonths</th><th>OutputValuePerEmployee</th></tr></thead><tbody><tr><td>Sales</td><td>2,481.00</td><td>$35,703.52</td></tr><tr><td>Marketing</td><td>1,471.00</td><td>$27,576.04</td></tr><tr><td>Engineering</td><td>1,935.00</td><td>$27,003.79</td></tr><tr><td>Customer Success</td><td>1,320.00</td><td>$20,466.90</td></tr><tr><td>Finance</td><td>963.00</td><td>$17,846.75</td></tr><tr><td>Operations</td><td>1,463.00</td><td>$15,872.29</td></tr><tr><td>IT</td><td>479.00</td><td>$15,433.40</td></tr><tr><td>HR</td><td>834.00</td><td>$12,112.27</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/productivity_by_department.png" alt="Output value per employee by department"><figcaption>Output value per employee by department</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> EmployeeMonths = 2,481.00, OutputValuePerEmployee = $35,703.52. Action: Investigate what drives output per employee in top departments.</div></div>
+<div class="step" id="q45"><div class="num">Step 45</div>
+<h4 class="q">How do departments compare on salary and rating?</h4>
+<details class="sql" open><summary>SQL — Workforce cost profile by department</summary><pre><code>Workforce cost profile by department
+SELECT d.DepartmentName, COUNT(*) AS Employees, AVG(e.MonthlySalaryUsd) AS AvgSalary,
+       AVG(1.0 * e.PerformanceRating) AS AvgRating
+FROM DimEmployee e JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID
+GROUP BY d.DepartmentName ORDER BY AvgSalary DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>Employees</th><th>AvgSalary</th><th>AvgRating</th></tr></thead><tbody><tr><td>Finance</td><td>60.00</td><td>$7,971.67</td><td>3.60</td></tr><tr><td>Engineering</td><td>114.00</td><td>$7,454.39</td><td>3.82</td></tr><tr><td>Sales</td><td>159.00</td><td>$6,547.17</td><td>3.55</td></tr><tr><td>HR</td><td>52.00</td><td>$6,102.88</td><td>3.73</td></tr><tr><td>Marketing</td><td>104.00</td><td>$6,034.62</td><td>3.58</td></tr><tr><td>Operations</td><td>92.00</td><td>$5,630.43</td><td>3.73</td></tr><tr><td>IT</td><td>30.00</td><td>$5,241.67</td><td>3.90</td></tr><tr><td>Customer Success</td><td>89.00</td><td>$4,919.66</td><td>3.67</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 60.00, AvgSalary = $7,971.67, AvgRating = 3.60. Action: Use the salary/rating map for pay-for-performance reviews.</div></div>
+<h3 class="group-head" id="group-46">Data quality & controls</h3>
+<div class="step" id="q46"><div class="num">Step 46</div>
+<h4 class="q">Are there null, negative or logically invalid records?</h4>
+<details class="sql" open><summary>SQL — Data quality: null and invalid records</summary><pre><code>Data quality: null and invalid records
+SELECT
+  (SELECT COUNT(*) FROM DimEmployee WHERE MonthlySalaryUsd &lt;= 0) AS NegativeSalary,
+  (SELECT COUNT(*) FROM FactAttendance WHERE PresentDays &gt; WorkingDays OR PresentDays &lt; 0) AS BadAttendance,
+  (SELECT COUNT(*) FROM FactProductivity WHERE OutputValueUsd &lt; 0) AS NegativeOutput,
+  (SELECT COUNT(*) FROM DimEmployee WHERE ExitDate IS NOT NULL AND ExitReason IS NULL) AS MissingExitReason,
+  (SELECT COUNT(*) FROM DimEmployee WHERE ExitDate IS NOT NULL AND HireDate &gt; ExitDate) AS HireAfterExit;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>NegativeSalary</th><th>BadAttendance</th><th>NegativeOutput</th><th>MissingExitReason</th><th>HireAfterExit</th></tr></thead><tbody><tr><td>$0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> NegativeSalary = $0.00, BadAttendance = 0.00, NegativeOutput = 0.00. Action: Keep DQ checks in every refresh before publishing people data.</div></div>
+<div class="step" id="q47"><div class="num">Step 47</div>
+<h4 class="q">Are there orphan foreign keys across the HR tables?</h4>
+<details class="sql" open><summary>SQL — Data quality: orphan foreign keys</summary><pre><code>Data quality: orphan foreign keys
+SELECT
+  (SELECT COUNT(*) FROM DimEmployee e LEFT JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID WHERE d.DepartmentID IS NULL) AS OrphanEmployeeDept,
+  (SELECT COUNT(*) FROM DimEmployee e LEFT JOIN DimPosition p ON p.PositionID = e.PositionID WHERE p.PositionID IS NULL) AS OrphanEmployeePosition,
+  (SELECT COUNT(*) FROM FactAttendance a LEFT JOIN DimEmployee e ON e.EmployeeID = a.EmployeeID WHERE e.EmployeeID IS NULL) AS OrphanAttendanceEmployee,
+  (SELECT COUNT(*) FROM FactPayroll y LEFT JOIN DimEmployee e ON e.EmployeeID = y.EmployeeID WHERE e.EmployeeID IS NULL) AS OrphanPayrollEmployee,
+  (SELECT COUNT(*) FROM FactApplication a LEFT JOIN DimDepartment d ON d.DepartmentID = a.DepartmentID WHERE d.DepartmentID IS NULL) AS OrphanApplicationDept;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>OrphanEmployeeDept</th><th>OrphanEmployeePosition</th><th>OrphanAttendanceEmployee</th><th>OrphanPayrollEmployee</th><th>OrphanApplicationDept</th></tr></thead><tbody><tr><td>0.00</td><td>0.00</td><td>0.00</td><td>$0.00</td><td>0.00</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OrphanEmployeeDept = 0.00, OrphanEmployeePosition = 0.00, OrphanAttendanceEmployee = 0.00. Action: Enforce referential integrity in the HR data load.</div></div>
+<div class="step" id="q48"><div class="num">Step 48</div>
+<h4 class="q">Do KPI control totals reconcile to the summary?</h4>
+<details class="sql" open><summary>SQL — KPI control totals</summary><pre><code>KPI control totals
+SELECT
+  (SELECT COUNT(*) FROM DimEmployee) AS Employees,
+  (SELECT COUNT(*) FROM DimEmployee WHERE ExitDate IS NULL OR ExitDate &gt; &#x27;2025-12-31&#x27;) AS ActiveEmployees,
+  (SELECT COUNT(*) FROM DimEmployee WHERE HireDate &gt;= &#x27;2024-01-01&#x27;) AS Hires,
+  (SELECT COUNT(*) FROM FactExit) AS Exits,
+  (SELECT COUNT(*) FROM FactApplication) AS Applications,
+  (SELECT SUM(HiredFlag) FROM FactApplication) AS RecruitmentHires,
+  (SELECT SUM(TotalCostUsd) FROM FactPayroll) AS PayrollCostUsd,
+  (SELECT SUM(OutputValueUsd) FROM FactProductivity) AS OutputValueUsd,
+  (SELECT AVG(1.0 * TimeToHireDays) FROM FactApplication WHERE HiredFlag = 1) AS AvgTimeToHireDays;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Employees</th><th>ActiveEmployees</th><th>Hires</th><th>Exits</th><th>Applications</th><th>RecruitmentHires</th><th>PayrollCostUsd</th><th>OutputValueUsd</th><th>AvgTimeToHireDays</th></tr></thead><tbody><tr><td>700.00</td><td>514.00</td><td>338.00</td><td>186.00</td><td>3,000.00</td><td>338.00</td><td>$80,749,007.10</td><td>$266,315,243.80</td><td>43.50</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Employees = 700.00, ActiveEmployees = 514.00, Hires = 338.00. Action: Reconcile control totals automatically before releasing the report.</div></div></section>
+<section class="pagebreak"><h2>6. Dashboards</h2>
+<p>The companion dashboard (<a href="DASHBOARD.html">DASHBOARD.html</a>) presents headline KPIs, attrition, recruitment, attendance and payroll views on one screen. The Excel workbook (<a href="DASHBOARD.xlsx">DASHBOARD.xlsx</a>) contains the underlying tables.</p>
+<figure class="chart"><img src="outputs/charts/headcount_trend.png" alt="Headcount trend"><figcaption>Active headcount by month.</figcaption></figure>
+<figure class="chart"><img src="outputs/charts/recruitment_funnel.png" alt="Recruitment funnel"><figcaption>Recruitment funnel: applications reaching each stage.</figcaption></figure></section>
+<section><h2>7. Conclusions &amp; recommendations</h2>
+<ol><li><strong>Stem first-year attrition.</strong> 37.1% of exits occur within 12 months and 50.5% are regrettable — invest in onboarding, mentoring and stay interviews.</li>
+<li><strong>Compete on pay and progression.</strong> Career growth and compensation together explain 44.6% of exits; review bands and publish career paths.</li>
+<li><strong>Make recruitment efficient.</strong> Referrals hire at 12.9% at ~$1,230 per hire versus agencies at ~$5,394; improve offer acceptance above 60.7% and trim the 43.5-day time to hire.</li>
+<li><strong>Manage cost and productivity together.</strong> Payroll of $80.75m returns $266.32m in output value (3.30x); protect attendance (90.8%) and control structural overtime.</li>
+<li><strong>Keep the controls.</strong> Maintain zero-issue DQ checks and control-total reconciliation in every refresh.</li></ol>
+<p>All figures are synthetic/practice data and reconcile to the committed scripts.</p></section>
+<section><h2>Appendix A — Reproducibility</h2>
+<pre><code>python analysis/generate_data.py
+python analysis/hr_pipeline.py
+python analysis/build_report.py
+python analysis/build_dashboard.py</code></pre>
+<p>Outputs: <code>outputs/results/q01…q48_*.csv</code>, <code>outputs/charts/*.png</code>, <code>outputs/summary.json</code>. SQL: <code>sql/01_kpi_and_trends.sql</code>, <code>sql/02_advanced_analytics.sql</code>.</p></section>
+<footer style="margin-top:3rem;padding-top:1rem;border-top:1px solid #e3ded3;color:#5b6672;font-size:.85rem;">Phase 15 — Human Resources &amp; Workforce Analytics · 48-step SQL audit · synthetic/practice dataset.</footer>
+</main></body></html>

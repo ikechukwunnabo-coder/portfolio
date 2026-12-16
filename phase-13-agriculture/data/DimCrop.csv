@@ -1,0 +1,9 @@
+CropID,CropCode,CropName,Category
+1,MAI1,Maize,Grain
+2,RIC2,Rice,Grain
+3,CAS3,Cassava,Tuber
+4,SOY4,Soybean,Legume
+5,TOM5,Tomato,Vegetable
+6,COC6,Cocoa,Cash Crop
+7,SOR7,Sorghum,Grain
+8,YAM8,Yam,Tuber

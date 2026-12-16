@@ -1,0 +1,367 @@
+{
+  "TotalOilBbl": 3864591.8,
+  "TotalGasMcf": 9845716.0,
+  "TotalBOE": 5505544.47,
+  "TotalOpexUsd": 25791514.0,
+  "TotalDowntimeHours": 15374.0,
+  "TotalDowntimeCostUsd": 8812306.4,
+  "TotalMaintenanceCostUsd": 5173266.0,
+  "TotalEnergyCostUsd": 9688132.0,
+  "dq_issues": 0,
+  "tables": {
+    "DimDate": 731,
+    "DimField": 5,
+    "DimWell": 20,
+    "DimEquipment": 16,
+    "FactProduction": 14620,
+    "FactDowntime": 1400,
+    "FactMaintenance": 900,
+    "FactEnergyConsumption": 3655
+  },
+  "results_index": {
+    "1": "monthly_oil_gas_boe",
+    "2": "monthly_gas_water_watercut",
+    "3": "monthly_opex",
+    "4": "monthly_energy_cost",
+    "5": "monthly_downtime_impact",
+    "6": "monthly_maintenance_cost",
+    "7": "production_by_field",
+    "8": "top10_wells_boe",
+    "9": "production_by_well_type",
+    "10": "production_by_lift_method",
+    "11": "avg_daily_boe_by_field",
+    "12": "water_cut_by_field",
+    "13": "downtime_by_cause",
+    "14": "downtime_by_equipment_type",
+    "15": "downtime_by_field",
+    "16": "top10_equipment_downtime",
+    "17": "monthly_downtime_trend",
+    "18": "top_downtime_causes",
+    "19": "equipment_availability",
+    "20": "field_operating_availability",
+    "21": "maintenance_by_type",
+    "22": "maintenance_by_priority",
+    "23": "maintenance_cost_by_field",
+    "24": "maintenance_cost_by_equipment_type",
+    "25": "monthly_opex_per_boe",
+    "26": "monthly_energy_cost_per_boe",
+    "27": "total_cost_per_boe_by_field",
+    "28": "opex_per_boe_by_field",
+    "29": "energy_by_field",
+    "30": "energy_intensity_by_field",
+    "31": "top10_wells_opex_per_boe",
+    "32": "bottom10_wells_boe",
+    "33": "monthly_maintenance_trend",
+    "34": "maintenance_type_share",
+    "35": "avg_maint_cost_by_equipment_type",
+    "36": "top15_maintenance_work_orders",
+    "37": "repeat_failure_equipment",
+    "38": "downtime_cost_by_cause",
+    "39": "planned_vs_unplanned_downtime",
+    "40": "field_scorecard",
+    "41": "worst_downtime_months",
+    "42": "quarterly_production_cost",
+    "43": "energy_totals",
+    "44": "maintenance_backlog",
+    "45": "dq_invalid_values",
+    "46": "dq_orphans",
+    "47": "audit_row_counts",
+    "48": "kpi_reconciliation_totals"
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_oil_gas_boe",
+      "file": "outputs\\results\\q01_monthly_oil_gas_boe.csv",
+      "rows": 24
+    },
+    {
+      "step": 2,
+      "name": "monthly_gas_water_watercut",
+      "file": "outputs\\results\\q02_monthly_gas_water_watercut.csv",
+      "rows": 24
+    },
+    {
+      "step": 3,
+      "name": "monthly_opex",
+      "file": "outputs\\results\\q03_monthly_opex.csv",
+      "rows": 24
+    },
+    {
+      "step": 4,
+      "name": "monthly_energy_cost",
+      "file": "outputs\\results\\q04_monthly_energy_cost.csv",
+      "rows": 24
+    },
+    {
+      "step": 5,
+      "name": "monthly_downtime_impact",
+      "file": "outputs\\results\\q05_monthly_downtime_impact.csv",
+      "rows": 24
+    },
+    {
+      "step": 6,
+      "name": "monthly_maintenance_cost",
+      "file": "outputs\\results\\q06_monthly_maintenance_cost.csv",
+      "rows": 24
+    },
+    {
+      "step": 7,
+      "name": "production_by_field",
+      "file": "outputs\\results\\q07_production_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 8,
+      "name": "top10_wells_boe",
+      "file": "outputs\\results\\q08_top10_wells_boe.csv",
+      "rows": 10
+    },
+    {
+      "step": 9,
+      "name": "production_by_well_type",
+      "file": "outputs\\results\\q09_production_by_well_type.csv",
+      "rows": 2
+    },
+    {
+      "step": 10,
+      "name": "production_by_lift_method",
+      "file": "outputs\\results\\q10_production_by_lift_method.csv",
+      "rows": 4
+    },
+    {
+      "step": 11,
+      "name": "avg_daily_boe_by_field",
+      "file": "outputs\\results\\q11_avg_daily_boe_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 12,
+      "name": "water_cut_by_field",
+      "file": "outputs\\results\\q12_water_cut_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 13,
+      "name": "downtime_by_cause",
+      "file": "outputs\\results\\q13_downtime_by_cause.csv",
+      "rows": 5
+    },
+    {
+      "step": 14,
+      "name": "downtime_by_equipment_type",
+      "file": "outputs\\results\\q14_downtime_by_equipment_type.csv",
+      "rows": 4
+    },
+    {
+      "step": 15,
+      "name": "downtime_by_field",
+      "file": "outputs\\results\\q15_downtime_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 16,
+      "name": "top10_equipment_downtime",
+      "file": "outputs\\results\\q16_top10_equipment_downtime.csv",
+      "rows": 10
+    },
+    {
+      "step": 17,
+      "name": "monthly_downtime_trend",
+      "file": "outputs\\results\\q17_monthly_downtime_trend.csv",
+      "rows": 24
+    },
+    {
+      "step": 18,
+      "name": "top_downtime_causes",
+      "file": "outputs\\results\\q18_top_downtime_causes.csv",
+      "rows": 5
+    },
+    {
+      "step": 19,
+      "name": "equipment_availability",
+      "file": "outputs\\results\\q19_equipment_availability.csv",
+      "rows": 16
+    },
+    {
+      "step": 20,
+      "name": "field_operating_availability",
+      "file": "outputs\\results\\q20_field_operating_availability.csv",
+      "rows": 5
+    },
+    {
+      "step": 21,
+      "name": "maintenance_by_type",
+      "file": "outputs\\results\\q21_maintenance_by_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 22,
+      "name": "maintenance_by_priority",
+      "file": "outputs\\results\\q22_maintenance_by_priority.csv",
+      "rows": 3
+    },
+    {
+      "step": 23,
+      "name": "maintenance_cost_by_field",
+      "file": "outputs\\results\\q23_maintenance_cost_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 24,
+      "name": "maintenance_cost_by_equipment_type",
+      "file": "outputs\\results\\q24_maintenance_cost_by_equipment_type.csv",
+      "rows": 4
+    },
+    {
+      "step": 25,
+      "name": "monthly_opex_per_boe",
+      "file": "outputs\\results\\q25_monthly_opex_per_boe.csv",
+      "rows": 24
+    },
+    {
+      "step": 26,
+      "name": "monthly_energy_cost_per_boe",
+      "file": "outputs\\results\\q26_monthly_energy_cost_per_boe.csv",
+      "rows": 24
+    },
+    {
+      "step": 27,
+      "name": "total_cost_per_boe_by_field",
+      "file": "outputs\\results\\q27_total_cost_per_boe_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 28,
+      "name": "opex_per_boe_by_field",
+      "file": "outputs\\results\\q28_opex_per_boe_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 29,
+      "name": "energy_by_field",
+      "file": "outputs\\results\\q29_energy_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 30,
+      "name": "energy_intensity_by_field",
+      "file": "outputs\\results\\q30_energy_intensity_by_field.csv",
+      "rows": 5
+    },
+    {
+      "step": 31,
+      "name": "top10_wells_opex_per_boe",
+      "file": "outputs\\results\\q31_top10_wells_opex_per_boe.csv",
+      "rows": 10
+    },
+    {
+      "step": 32,
+      "name": "bottom10_wells_boe",
+      "file": "outputs\\results\\q32_bottom10_wells_boe.csv",
+      "rows": 10
+    },
+    {
+      "step": 33,
+      "name": "monthly_maintenance_trend",
+      "file": "outputs\\results\\q33_monthly_maintenance_trend.csv",
+      "rows": 24
+    },
+    {
+      "step": 34,
+      "name": "maintenance_type_share",
+      "file": "outputs\\results\\q34_maintenance_type_share.csv",
+      "rows": 3
+    },
+    {
+      "step": 35,
+      "name": "avg_maint_cost_by_equipment_type",
+      "file": "outputs\\results\\q35_avg_maint_cost_by_equipment_type.csv",
+      "rows": 4
+    },
+    {
+      "step": 36,
+      "name": "top15_maintenance_work_orders",
+      "file": "outputs\\results\\q36_top15_maintenance_work_orders.csv",
+      "rows": 15
+    },
+    {
+      "step": 37,
+      "name": "repeat_failure_equipment",
+      "file": "outputs\\results\\q37_repeat_failure_equipment.csv",
+      "rows": 10
+    },
+    {
+      "step": 38,
+      "name": "downtime_cost_by_cause",
+      "file": "outputs\\results\\q38_downtime_cost_by_cause.csv",
+      "rows": 5
+    },
+    {
+      "step": 39,
+      "name": "planned_vs_unplanned_downtime",
+      "file": "outputs\\results\\q39_planned_vs_unplanned_downtime.csv",
+      "rows": 2
+    },
+    {
+      "step": 40,
+      "name": "field_scorecard",
+      "file": "outputs\\results\\q40_field_scorecard.csv",
+      "rows": 5
+    },
+    {
+      "step": 41,
+      "name": "worst_downtime_months",
+      "file": "outputs\\results\\q41_worst_downtime_months.csv",
+      "rows": 5
+    },
+    {
+      "step": 42,
+      "name": "quarterly_production_cost",
+      "file": "outputs\\results\\q42_quarterly_production_cost.csv",
+      "rows": 8
+    },
+    {
+      "step": 43,
+      "name": "energy_totals",
+      "file": "outputs\\results\\q43_energy_totals.csv",
+      "rows": 1
+    },
+    {
+      "step": 44,
+      "name": "maintenance_backlog",
+      "file": "outputs\\results\\q44_maintenance_backlog.csv",
+      "rows": 2
+    },
+    {
+      "step": 45,
+      "name": "dq_invalid_values",
+      "file": "outputs\\results\\q45_dq_invalid_values.csv",
+      "rows": 1
+    },
+    {
+      "step": 46,
+      "name": "dq_orphans",
+      "file": "outputs\\results\\q46_dq_orphans.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "audit_row_counts",
+      "file": "outputs\\results\\q47_audit_row_counts.csv",
+      "rows": 8
+    },
+    {
+      "step": 48,
+      "name": "kpi_reconciliation_totals",
+      "file": "outputs\\results\\q48_kpi_reconciliation_totals.csv",
+      "rows": 1
+    }
+  ],
+  "chart_monthly_production": "outputs\\charts\\monthly_production.png",
+  "chart_monthly_downtime": "outputs\\charts\\monthly_downtime.png",
+  "chart_monthly_costs": "outputs\\charts\\monthly_costs.png",
+  "chart_boe_by_field": "outputs\\charts\\boe_by_field.png",
+  "chart_downtime_by_cause": "outputs\\charts\\downtime_by_cause.png",
+  "chart_cost_per_boe": "outputs\\charts\\cost_per_boe.png"
+}

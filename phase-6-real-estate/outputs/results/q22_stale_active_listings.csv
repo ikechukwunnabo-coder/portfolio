@@ -1,0 +1,21 @@
+ListingID,City,Neighborhood,PropertyType,ListDate,ListPrice,AgeDays,AgentID,AgentName
+598,Austin,Zilker,Multi-Family,2023-05-13,847126.0,963,18,Agent 18
+593,Georgetown,Sun City,Multi-Family,2023-05-18,759441.0,958,13,Agent 13
+588,Austin,Tarrytown,Multi-Family,2023-05-23,671756.0,953,8,Agent 8
+583,Buda,Garlic Creek,Multi-Family,2023-05-28,584071.0,948,3,Agent 3
+578,Round Rock,Brushy Creek,Multi-Family,2023-06-02,496386.0,943,18,Agent 18
+573,Austin,Downtown,Multi-Family,2023-06-07,408701.0,938,13,Agent 13
+568,Pflugerville,Falcon Pointe,Multi-Family,2023-06-12,321016.0,933,8,Agent 8
+563,Austin,East Austin,Multi-Family,2023-06-17,233331.0,928,3,Agent 3
+558,San Marcos,Rio Vista,Multi-Family,2023-06-22,845646.0,923,18,Agent 18
+553,Round Rock,Lake Creek,Multi-Family,2023-06-27,757961.0,918,13,Agent 13
+548,Kyle,Plum Creek,Multi-Family,2023-07-02,670276.0,913,8,Agent 8
+543,Cedar Park,Lakeline,Multi-Family,2023-07-07,582591.0,908,3,Agent 3
+538,Austin,Zilker,Multi-Family,2023-07-12,504906.0,903,18,Agent 18
+533,Georgetown,Sun City,Multi-Family,2023-07-17,417221.0,898,13,Agent 13
+528,Austin,Tarrytown,Multi-Family,2023-07-22,329536.0,893,8,Agent 8
+523,Buda,Garlic Creek,Multi-Family,2023-07-27,241851.0,888,3,Agent 3
+518,Round Rock,Brushy Creek,Multi-Family,2023-08-01,854166.0,883,18,Agent 18
+513,Austin,Downtown,Multi-Family,2023-08-06,766481.0,878,13,Agent 13
+508,Pflugerville,Falcon Pointe,Multi-Family,2023-08-11,678796.0,873,8,Agent 8
+503,Austin,East Austin,Multi-Family,2023-08-16,591111.0,868,3,Agent 3

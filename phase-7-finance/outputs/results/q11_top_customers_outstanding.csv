@@ -1,0 +1,16 @@
+CustomerName,CustomerSegment,Outstanding,OpenInvoices
+Customer 16,Enterprise,49000.0,4
+Customer 76,Enterprise,49000.0,4
+Customer 52,Enterprise,43000.0,4
+Customer 36,Enterprise,40500.0,3
+Customer 37,SMB,37875.0,4
+Customer 97,SMB,37875.0,4
+Customer 88,Enterprise,37000.0,4
+Customer 28,Enterprise,37000.0,4
+Customer 32,Enterprise,36000.0,3
+Customer 72,Enterprise,36000.0,3
+Customer 73,SMB,33375.0,4
+Customer 13,SMB,33375.0,4
+Customer 56,Enterprise,33000.0,3
+Customer 96,Enterprise,33000.0,3
+Customer 68,Enterprise,31500.0,3

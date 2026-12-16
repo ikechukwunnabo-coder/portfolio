@@ -1,0 +1,159 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#f6f5f0'>
+<title>Phase 11 Telecom Dashboard</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+body{margin:0;background:#f6f5f0;color:#1d232b;font-family:Segoe UI,Arial,sans-serif}.wrap{max-width:1200px;margin:0 auto;padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.kpi{background:#fff;border:1px solid #e3ded3;border-radius:10px;padding:14px}.label{font-size:12px;color:#5b6672}.value{font-size:28px;font-weight:700;margin-top:6px;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}.card{background:#fff;border:1px solid #e3ded3;border-radius:10px;padding:16px} h1{margin:0 0 6px;font-family:Georgia,serif} h2{margin:0 0 10px;font-size:18px;font-family:Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #ece7dc;text-align:left} th{color:#5b6672}
+img{width:100%;border:1px solid #e3ded3;border-radius:8px;background:#fff}.note{color:#5b6672;font-size:13px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style><link rel='stylesheet' href='../assets/theme.css'><script src='../assets/theme.js'></script></head>
+<body><main class='wrap'><p style='color:#0d7a6f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px'>Phase 11 · SQL / Telecom</p>
+<h1>Telecommunications &amp; Technology Dashboard</h1><p class='note'>Synthetic/practice dataset. Revenue $3.16m, ARPU $75.13, churn rate 3.28%.</p>
+<div class='kpis'><div class="kpi"><div class="label">Subscribers</div><div class="value">2,500</div></div><div class="kpi"><div class="label">Subscriber-months</div><div class="value">42,037</div></div><div class="kpi"><div class="label">Revenue</div><div class="value">$3.16m</div></div><div class="kpi"><div class="label">ARPU</div><div class="value">$75.13</div></div><div class="kpi"><div class="label">Churn rate</div><div class="value">3.28%</div></div><div class="kpi"><div class="label">Avg data usage</div><div class="value">84.08 GB</div></div><div class="kpi"><div class="label">Avg availability</div><div class="value">99.14%</div></div><div class="kpi"><div class="label">DQ issues</div><div class="value">0</div></div></div>
+<div class='grid'><div class='card'><h2>Revenue / churn trend</h2><img src='charts/monthly_revenue_churn.png' alt='trend'></div>
+<div class='card'><h2>Network quality trend</h2><img src='charts/network_availability_latency.png' alt='network'></div></div>
+<div class='grid'><div class='card'><h2>Revenue by plan</h2><table><thead><tr><th>Plan</th><th>Revenue</th><th>ARPU</th></tr></thead><tbody><tr><td>Unlimited</td><td>1058368.18</td><td>159.32081589643232</td></tr><tr><td>Premium</td><td>726643.67</td><td>87.65303618817853</td></tr><tr><td>Standard</td><td>673887.07</td><td>43.18128091759579</td></tr><tr><td>Business</td><td>507247.9</td><td>243.63491834774257</td></tr><tr><td>Basic</td><td>192163.53</td><td>20.40819137638063</td></tr></tbody></table></div>
+<div class='card'><h2>Churn risk proxy</h2><table><thead><tr><th>Risk bucket</th><th>Sub-months</th><th>Churn rate %</th></tr></thead><tbody><tr><td>High risk</td><td>8119</td><td>6.035226013055795</td></tr><tr><td>Medium risk</td><td>16749</td><td>3.2598961132007878</td></tr><tr><td>Low risk</td><td>17169</td><td>1.986137806511736</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Revenue by region</h2><img src='charts/revenue_by_region.png' alt='region'></div>
+<div class='card'><h2>Top regions (revenue)</h2><table><thead><tr><th>Region</th><th>Revenue</th></tr></thead><tbody><tr><td>West</td><td>837102.66</td></tr><tr><td>East</td><td>818444.74</td></tr><tr><td>North</td><td>785539.73</td></tr><tr><td>South</td><td>717223.22</td></tr></tbody></table></div></div>
+<p class='note'>Files: <code>REPORT.html</code>, <code>REPORT.pdf</code>, <code>sql/</code>, <code>outputs/results/</code>.</p></main></body></html>

@@ -1,0 +1,5 @@
+EquipmentType,WorkOrders,TotalCostUsd,PartsCostUsd,LaborCostUsd
+Pump,280,1709700.0,1399025.0,310675.0
+Compressor,274,1484528.0,1174448.0,310080.0
+Separator,175,1014773.0,812303.0,202470.0
+Generator,171,964265.0,766130.0,198135.0

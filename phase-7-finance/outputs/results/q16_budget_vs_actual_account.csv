@@ -1,0 +1,7 @@
+AccountName,Budget,Actual,Variance,VariancePct
+Rent Expense,3048000.0,3324775.0,276775.0,9.08
+Salaries Expense,3048000.0,3200450.0,152450.0,5.0
+Cost of Goods Sold,3048000.0,3190140.0,142140.0,4.66
+Marketing Expense,3048000.0,3047055.0,-945.0,-0.03
+Utilities Expense,3048000.0,3045615.0,-2385.0,-0.08
+Tax Expense,3048000.0,3040380.0,-7620.0,-0.25

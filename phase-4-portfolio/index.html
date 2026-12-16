@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Portfolio Presentation Pack</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="phase-4-portfolio-presentation">Phase 4 — Portfolio Presentation</h1>
+<p>Turning the portfolio projects into a hireable personal brand.</p>
+<p>This phase contains the reusable copy and assets you need to publish and present the work.
+Everything is written to be edited — replace placeholders, tighten to your voice, and keep the
+numbers accurate to the source projects.</p>
+<hr />
+<h2 id="contents">Contents</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/CASE_STUDY_PHASE1.md</code></td>
+<td>One-page retail case study (problem → approach → result → impact)</td>
+</tr>
+<tr>
+<td><code>docs/CASE_STUDY_PHASE2.md</code></td>
+<td>One-page hospitality case study</td>
+</tr>
+<tr>
+<td><code>docs/CASE_STUDY_PHASE3.md</code></td>
+<td>One-page education case study</td>
+</tr>
+<tr>
+<td><code>docs/CV_BULLETS.md</code></td>
+<td>Quantified, action-verb CV bullets + compact block + core-skills line</td>
+</tr>
+<tr>
+<td><code>docs/LINKEDIN_PROFILE.md</code></td>
+<td>Headline, About, featured projects, experience, skills, post drafts</td>
+</tr>
+<tr>
+<td><code>docs/DEMO_SCRIPT.md</code></td>
+<td>5-minute interview walkthrough with likely Q&amp;A</td>
+</tr>
+</tbody>
+</table>
+<p>Rendered <code>CASE_STUDY_PHASE*.html</code> and <code>.pdf</code> sit alongside their Markdown sources once the
+build step below is run.</p>
+<hr />
+<h2 id="publishing-checklist">Publishing checklist</h2>
+<p><strong>GitHub</strong>
+- [ ] Create a repo (e.g. <code>data-analyst-portfolio</code>) and push the <code>portfolio/</code> tree.
+- [ ] Confirm the root <code>README.md</code> renders and all relative links resolve.
+- [ ] Add a short repo description and topics: <code>data-analysis</code>, <code>sql</code>, <code>excel</code>, <code>power-bi</code>, <code>dax</code>, <code>python</code>.
+- [ ] Verify no credentials are committed (exclude the unrelated <code>httpsgithub...txt</code> file).
+- [ ] Optionally add screenshots to the README project cards.</p>
+<p><strong>Case studies</strong>
+- [ ] Edit the contact placeholders in each case study.
+- [ ] Render to HTML/PDF (see below) and save alongside the Markdown.
+- [ ] Check each fits roughly one page when printed.</p>
+<p><strong>CV</strong>
+- [ ] Pick 2–3 bullets per project; lead with the number.
+- [ ] Mirror the target job description's language.
+- [ ] Keep to one page.</p>
+<p><strong>LinkedIn</strong>
+- [ ] Update headline and About.
+- [ ] Pin the flagship projects in Featured (retail first).
+- [ ] Add skills in the listed order.
+- [ ] Publish the launch post.</p>
+<p><strong>Demo</strong>
+- [ ] Pre-open the tabs listed at the top of <code>DEMO_SCRIPT.md</code>.
+- [ ] Practise the 0:30 / 2:00 / 3:15 / 4:15 timing cues.
+- [ ] Have source figures ready for likely Q&amp;A.</p>
+<hr />
+<h2 id="render-the-case-studies">Render the case studies</h2>
+<p>From the <code>portfolio/</code> root:</p>
+<pre><code class="language-bash">python assets/build_docs.py phase-4-portfolio/docs/CASE_STUDY_PHASE1.md phase-4-portfolio/docs/CASE_STUDY_PHASE1.html &quot;Case Study — RetailPro Retail Analytics&quot;
+python assets/build_docs.py phase-4-portfolio/docs/CASE_STUDY_PHASE2.md phase-4-portfolio/docs/CASE_STUDY_PHASE2.html &quot;Case Study — EcoAdventure Hospitality&quot;
+python assets/build_docs.py phase-4-portfolio/docs/CASE_STUDY_PHASE3.md phase-4-portfolio/docs/CASE_STUDY_PHASE3.html &quot;Case Study — Skills Centre Education&quot;
+</code></pre>
+<p>Then print each HTML to PDF with headless Edge:</p>
+<pre><code class="language-powershell">&amp; &quot;C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe&quot; --headless=new --disable-gpu `
+  --no-pdf-header-footer --print-to-pdf=&quot;phase-4-portfolio/docs/CASE_STUDY_PHASE1.pdf&quot; `
+  &quot;file:///C:/Users/SOLUTION/Desktop/OPENCODE TUTORIALS/opencodeskills/DataAnalyst_MS/portfolio/phase-4-portfolio/docs/CASE_STUDY_PHASE1.html&quot;
+</code></pre>
+<p>Repeat for phases 2 and 3.</p>
+<hr />
+<h2 id="guardrails">Guardrails</h2>
+<ul>
+<li><strong>Keep numbers accurate.</strong> Every figure here traces to a phase <code>summary.json</code> or <code>REPORT</code>.</li>
+<li><strong>Stay honest about the data.</strong> All businesses are fictional and datasets are synthetic;
+  say so in interviews and on the repo.</li>
+<li><strong>Don't over-claim the <code>.pbix</code>.</strong> The Power BI report is authored in Desktop from the shipped
+  model, DAX and build guide — describe it that way.</li>
+<li><strong>Never commit credentials.</strong> The workspace contains an unrelated credentials file; keep it out
+  of the repo.</li>
+</ul>
+</main>
+</body>
+</html>

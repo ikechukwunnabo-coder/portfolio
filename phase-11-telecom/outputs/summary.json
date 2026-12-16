@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "subscribers": 2500,
+    "subscriber_months": 42037,
+    "revenue": 3158310.3499999996,
+    "arpu": 75.1316780455313,
+    "churned": 1377,
+    "churn_rate_pct": 3.275685705449961,
+    "avg_data_usage_gb": 84.07908604324761,
+    "avg_availability_pct": 99.1415908002736,
+    "dq_issues": 0
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_active_subscribers_churn",
+      "file": "outputs\\results\\q01_monthly_active_subscribers_churn.csv",
+      "rows": 24
+    },
+    {
+      "step": 2,
+      "name": "monthly_revenue_arpu",
+      "file": "outputs\\results\\q02_monthly_revenue_arpu.csv",
+      "rows": 24
+    },
+    {
+      "step": 3,
+      "name": "monthly_data_usage",
+      "file": "outputs\\results\\q03_monthly_data_usage.csv",
+      "rows": 24
+    },
+    {
+      "step": 4,
+      "name": "revenue_by_plan",
+      "file": "outputs\\results\\q04_revenue_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 5,
+      "name": "churn_rate_by_plan",
+      "file": "outputs\\results\\q05_churn_rate_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 6,
+      "name": "revenue_by_region",
+      "file": "outputs\\results\\q06_revenue_by_region.csv",
+      "rows": 8
+    },
+    {
+      "step": 7,
+      "name": "churn_by_region",
+      "file": "outputs\\results\\q07_churn_by_region.csv",
+      "rows": 4
+    },
+    {
+      "step": 8,
+      "name": "data_usage_by_plan",
+      "file": "outputs\\results\\q08_data_usage_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 9,
+      "name": "voice_sms_by_plan",
+      "file": "outputs\\results\\q09_voice_sms_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 10,
+      "name": "outages_tickets_by_region_month",
+      "file": "outputs\\results\\q10_outages_tickets_by_region_month.csv",
+      "rows": 96
+    },
+    {
+      "step": 11,
+      "name": "support_tickets_by_plan",
+      "file": "outputs\\results\\q11_support_tickets_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 12,
+      "name": "arpu_by_segment",
+      "file": "outputs\\results\\q12_arpu_by_segment.csv",
+      "rows": 3
+    },
+    {
+      "step": 13,
+      "name": "churn_by_segment",
+      "file": "outputs\\results\\q13_churn_by_segment.csv",
+      "rows": 3
+    },
+    {
+      "step": 14,
+      "name": "high_usage_subscribers",
+      "file": "outputs\\results\\q14_high_usage_subscribers.csv",
+      "rows": 20
+    },
+    {
+      "step": 15,
+      "name": "churned_subscribers_by_plan",
+      "file": "outputs\\results\\q15_churned_subscribers_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 16,
+      "name": "revenue_contribution_region",
+      "file": "outputs\\results\\q16_revenue_contribution_region.csv",
+      "rows": 4
+    },
+    {
+      "step": 17,
+      "name": "monthly_availability_by_region",
+      "file": "outputs\\results\\q17_monthly_availability_by_region.csv",
+      "rows": 96
+    },
+    {
+      "step": 18,
+      "name": "latency_packetloss_by_region",
+      "file": "outputs\\results\\q18_latency_packetloss_by_region.csv",
+      "rows": 4
+    },
+    {
+      "step": 19,
+      "name": "dropped_calls_by_region",
+      "file": "outputs\\results\\q19_dropped_calls_by_region.csv",
+      "rows": 4
+    },
+    {
+      "step": 20,
+      "name": "worst_availability_days",
+      "file": "outputs\\results\\q20_worst_availability_days.csv",
+      "rows": 15
+    },
+    {
+      "step": 21,
+      "name": "monthly_dropped_calls",
+      "file": "outputs\\results\\q21_monthly_dropped_calls.csv",
+      "rows": 24
+    },
+    {
+      "step": 22,
+      "name": "availability_trend_monthly",
+      "file": "outputs\\results\\q22_availability_trend_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 23,
+      "name": "packet_loss_trend_monthly",
+      "file": "outputs\\results\\q23_packet_loss_trend_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 24,
+      "name": "outages_vs_churn_monthly",
+      "file": "outputs\\results\\q24_outages_vs_churn_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 25,
+      "name": "tickets_vs_churn_monthly",
+      "file": "outputs\\results\\q25_tickets_vs_churn_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 26,
+      "name": "high_ticket_subscribers",
+      "file": "outputs\\results\\q26_high_ticket_subscribers.csv",
+      "rows": 20
+    },
+    {
+      "step": 27,
+      "name": "arpu_trend_by_plan",
+      "file": "outputs\\results\\q27_arpu_trend_by_plan.csv",
+      "rows": 120
+    },
+    {
+      "step": 28,
+      "name": "subscriber_growth_by_join_month",
+      "file": "outputs\\results\\q28_subscriber_growth_by_join_month.csv",
+      "rows": 17
+    },
+    {
+      "step": 29,
+      "name": "churned_vs_retained_revenue",
+      "file": "outputs\\results\\q29_churned_vs_retained_revenue.csv",
+      "rows": 2
+    },
+    {
+      "step": 30,
+      "name": "usage_overage_proxy_by_plan",
+      "file": "outputs\\results\\q30_usage_overage_proxy_by_plan.csv",
+      "rows": 5
+    },
+    {
+      "step": 31,
+      "name": "region_revenue_per_submonth",
+      "file": "outputs\\results\\q31_region_revenue_per_submonth.csv",
+      "rows": 4
+    },
+    {
+      "step": 32,
+      "name": "top_cities_by_revenue",
+      "file": "outputs\\results\\q32_top_cities_by_revenue.csv",
+      "rows": 8
+    },
+    {
+      "step": 33,
+      "name": "service_quality_score_proxy_by_region",
+      "file": "outputs\\results\\q33_service_quality_score_proxy_by_region.csv",
+      "rows": 4
+    },
+    {
+      "step": 34,
+      "name": "monthly_churn_count",
+      "file": "outputs\\results\\q34_monthly_churn_count.csv",
+      "rows": 24
+    },
+    {
+      "step": 35,
+      "name": "cumulative_churn",
+      "file": "outputs\\results\\q35_cumulative_churn.csv",
+      "rows": 24
+    },
+    {
+      "step": 36,
+      "name": "plan_mix_by_month",
+      "file": "outputs\\results\\q36_plan_mix_by_month.csv",
+      "rows": 120
+    },
+    {
+      "step": 37,
+      "name": "revenue_by_month_segment",
+      "file": "outputs\\results\\q37_revenue_by_month_segment.csv",
+      "rows": 72
+    },
+    {
+      "step": 38,
+      "name": "data_usage_distribution_buckets",
+      "file": "outputs\\results\\q38_data_usage_distribution_buckets.csv",
+      "rows": 5
+    },
+    {
+      "step": 39,
+      "name": "churn_risk_proxy",
+      "file": "outputs\\results\\q39_churn_risk_proxy.csv",
+      "rows": 3
+    },
+    {
+      "step": 40,
+      "name": "region_availability_vs_churn",
+      "file": "outputs\\results\\q40_region_availability_vs_churn.csv",
+      "rows": 4
+    },
+    {
+      "step": 41,
+      "name": "best_revenue_months",
+      "file": "outputs\\results\\q41_best_revenue_months.csv",
+      "rows": 10
+    },
+    {
+      "step": 42,
+      "name": "worst_churn_months",
+      "file": "outputs\\results\\q42_worst_churn_months.csv",
+      "rows": 10
+    },
+    {
+      "step": 43,
+      "name": "network_worst_regions_packet_loss",
+      "file": "outputs\\results\\q43_network_worst_regions_packet_loss.csv",
+      "rows": 4
+    },
+    {
+      "step": 44,
+      "name": "customer_lifetime_months_proxy",
+      "file": "outputs\\results\\q44_customer_lifetime_months_proxy.csv",
+      "rows": 3
+    },
+    {
+      "step": 45,
+      "name": "arpu_by_region_plan",
+      "file": "outputs\\results\\q45_arpu_by_region_plan.csv",
+      "rows": 20
+    },
+    {
+      "step": 46,
+      "name": "dq_null_invalid",
+      "file": "outputs\\results\\q46_dq_null_invalid.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "dq_orphans",
+      "file": "outputs\\results\\q47_dq_orphans.csv",
+      "rows": 1
+    },
+    {
+      "step": 48,
+      "name": "kpi_control_totals",
+      "file": "outputs\\results\\q48_kpi_control_totals.csv",
+      "rows": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+CauseCategory,CauseDetail,Events,DowntimeHours,CostImpactUsd
+Electrical,Power trip,317,3520.6,2099097.6
+Mechanical,Pump failure,295,3316.6,1859669.6
+Process,Separator upset,294,3146.4,1807428.4
+Weather,Storm access delay,261,2876.6,1642252.0
+Planned,Scheduled shutdown,233,2513.8,1403858.8

@@ -1,0 +1,9 @@
+Service,Requests,Resolved,Backlog,AvgWaitDays,SatisfactionScore
+Primary Healthcare,707345,637949,98043,9.74,78.15
+Business Licensing,673355,607175,96033,4.31,78.39
+Public Schools,624445,563699,89458,6.38,78.2
+Waste Management,585078,522691,82258,7.44,77.9
+Social Grants,552878,504037,77878,8.43,79.08
+Water Supply,551711,500366,77484,12.88,78.83
+Public Transport,513310,461740,70810,11.79,78.24
+Road Maintenance,473490,428914,64785,19.2,77.74

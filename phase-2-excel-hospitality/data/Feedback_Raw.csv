@@ -1,0 +1,701 @@
+FeedbackID,BookingID,Rating,Comment,Date
+1,270,5.0,Would return,2025-10-24
+2,692,4.0,Staff very helpful,2025-05-10
+3,449,4.0,Amazing rainforest,2025-08-30
+4,466,5.0,A bit pricey,2025-12-10
+5,198,5.0,Perfect family trip,2025-05-09
+6,646,5.0,Room was clean,2025-06-13
+7,654,4.0,Would return,2025-02-21
+8,662,5.0,Amazing rainforest,2025-02-08
+9,981,5.0,Food could be better,2025-04-11
+10,453,4.0,Amazing rainforest,2025-01-31
+11,636,5.0,Perfect family trip,2025-04-24
+12,304,4.0,Room was clean,2025-11-16
+13,613,5.0,Staff very helpful,2025-09-27
+14,718,5.0,Quiet and relaxing,2025-01-21
+15,271,4.0,Amazing rainforest,2025-11-03
+16,944,5.0,Perfect family trip,2025-11-24
+17,100,5.0,A bit pricey,2025-03-23
+18,966,5.0,Lovely stay,2025-05-09
+19,158,5.0,Amazing rainforest,2025-01-04
+20,191,,Amazing rainforest,2025-09-18
+21,379,5.0,Would return,2025-08-09
+22,580,4.0,Great guides,2025-08-25
+23,510,5.0,Amazing rainforest,2025-10-30
+24,637,1.0,Lovely stay,2025-03-22
+25,727,4.0,Perfect family trip,2025-02-14
+26,84,4.0,Great guides,2025-03-11
+27,615,4.0,Would return,2025-03-19
+28,588,5.0,Amazing rainforest,2025-01-04
+29,88,3.0,Amazing rainforest,2025-10-29
+30,200,5.0,A bit pricey,2025-03-25
+31,618,3.0,Would return,2025-02-08
+32,921,2.0,Quiet and relaxing,2025-06-10
+33,707,2.0,Lovely stay,2025-04-27
+34,779,1.0,Amazing rainforest,2025-11-09
+35,851,1.0,Staff very helpful,2025-06-25
+36,713,5.0,Lovely stay,2025-04-26
+37,432,2.0,Quiet and relaxing,2025-09-21
+38,847,4.0,Room was clean,2025-03-06
+39,448,4.0,Amazing rainforest,2025-04-15
+40,66,3.0,Quiet and relaxing,2025-04-03
+41,702,,Perfect family trip,2025-05-16
+42,59,4.0,Great guides,2025-10-06
+43,181,3.0,A bit pricey,2025-09-10
+44,444,1.0,Would return,2025-04-26
+45,337,3.0,Quiet and relaxing,2025-05-31
+46,845,3.0,Food could be better,2025-02-16
+47,571,5.0,Amazing rainforest,2025-11-28
+48,791,2.0,Quiet and relaxing,2025-04-21
+49,74,5.0,Staff very helpful,2025-06-27
+50,902,,A bit pricey,2025-04-05
+51,408,4.0,Quiet and relaxing,2025-07-17
+52,329,1.0,A bit pricey,2025-07-29
+53,386,5.0,Room was clean,2025-03-13
+54,1015,4.0,Amazing rainforest,2025-01-25
+55,500,4.0,Staff very helpful,2025-04-17
+56,178,2.0,Great guides,2025-02-04
+57,247,1.0,Would return,2025-01-27
+58,86,5.0,Amazing rainforest,2025-08-19
+59,742,5.0,Would return,2025-10-24
+60,862,5.0,Room was clean,2025-05-23
+61,587,3.0,Amazing rainforest,2025-11-23
+62,129,2.0,Room was clean,2025-05-06
+63,907,5.0,Great guides,2025-08-23
+64,937,2.0,Amazing rainforest,2025-09-10
+65,264,5.0,Room was clean,2025-04-24
+66,774,4.0,Quiet and relaxing,2025-09-06
+67,146,3.0,Staff very helpful,2025-02-02
+68,760,2.0,Perfect family trip,2025-01-08
+69,935,4.0,Staff very helpful,2025-11-07
+70,473,5.0,Food could be better,2025-12-28
+71,325,5.0,Great guides,2025-11-11
+72,451,1.0,Room was clean,2025-10-02
+73,417,3.0,Food could be better,2025-01-05
+74,524,4.0,Perfect family trip,2025-06-06
+75,479,2.0,Lovely stay,2025-12-31
+76,551,4.0,Food could be better,2025-03-11
+77,758,5.0,Lovely stay,2025-06-08
+78,233,4.0,Room was clean,2025-04-08
+79,870,5.0,Lovely stay,2025-04-13
+80,703,5.0,A bit pricey,2025-01-14
+81,291,5.0,Amazing rainforest,2025-11-10
+82,593,4.0,Quiet and relaxing,2025-11-28
+83,313,5.0,Room was clean,2025-02-21
+84,986,3.0,Room was clean,2025-08-01
+85,923,1.0,Lovely stay,2025-06-01
+86,488,5.0,Quiet and relaxing,2025-03-30
+87,795,5.0,Great guides,2025-11-13
+88,621,1.0,Great guides,2025-12-13
+89,984,1.0,Lovely stay,2025-12-09
+90,315,3.0,Great guides,2025-12-04
+91,29,5.0,Staff very helpful,2025-06-08
+92,886,1.0,Lovely stay,2025-01-25
+93,28,5.0,Would return,2025-05-29
+94,49,3.0,Amazing rainforest,2025-03-25
+95,240,4.0,Lovely stay,2025-01-28
+96,600,2.0,Amazing rainforest,2025-08-12
+97,778,5.0,A bit pricey,2025-01-26
+98,31,4.0,Lovely stay,2025-04-25
+99,294,5.0,Food could be better,2025-01-31
+100,890,4.0,Lovely stay,2025-10-05
+101,549,4.0,Quiet and relaxing,2025-12-23
+102,1001,,Room was clean,2025-04-09
+103,190,3.0,Quiet and relaxing,2025-09-10
+104,62,2.0,Staff very helpful,2025-03-31
+105,1013,4.0,Great guides,2025-02-19
+106,816,1.0,Amazing rainforest,2025-03-06
+107,122,2.0,Room was clean,2025-04-18
+108,407,1.0,Lovely stay,2025-12-07
+109,340,3.0,Would return,2025-09-20
+110,52,3.0,Lovely stay,2025-05-19
+111,156,4.0,Staff very helpful,2025-06-21
+112,526,4.0,Food could be better,2025-02-23
+113,674,5.0,Would return,2025-05-08
+114,11,4.0,Room was clean,2025-12-19
+115,616,0.0,A bit pricey,2025-01-19
+116,441,4.0,Staff very helpful,2025-10-01
+117,568,5.0,Perfect family trip,2025-08-01
+118,82,4.0,Food could be better,2025-01-12
+119,704,3.0,Quiet and relaxing,2025-11-17
+120,176,2.0,Would return,2025-03-19
+121,288,5.0,Quiet and relaxing,2025-06-02
+122,574,1.0,Quiet and relaxing,2025-06-02
+123,244,5.0,Amazing rainforest,2025-08-29
+124,878,3.0,Room was clean,2025-12-09
+125,359,5.0,Food could be better,2025-01-24
+126,786,4.0,Staff very helpful,2025-09-07
+127,248,1.0,Food could be better,2025-08-21
+128,93,,Amazing rainforest,2025-05-04
+129,783,3.0,A bit pricey,2025-06-22
+130,104,4.0,Lovely stay,2025-02-07
+131,476,4.0,Amazing rainforest,2025-08-13
+132,469,,Great guides,2025-11-17
+133,768,3.0,Great guides,2025-04-23
+134,1000,4.0,Food could be better,2025-05-02
+135,978,5.0,Room was clean,2025-04-02
+136,579,5.0,Staff very helpful,2025-01-26
+137,841,4.0,Room was clean,2025-08-25
+138,236,4.0,Great guides,2025-03-21
+139,193,,Amazing rainforest,2025-06-01
+140,530,0.0,Would return,2025-05-22
+141,256,,Amazing rainforest,2025-10-16
+142,807,,Staff very helpful,2025-01-22
+143,852,3.0,Room was clean,2025-11-18
+144,92,2.0,Great guides,2025-08-20
+145,624,2.0,Staff very helpful,2025-08-20
+146,145,2.0,Lovely stay,2025-10-13
+147,543,5.0,Food could be better,2025-05-06
+148,809,5.0,A bit pricey,2025-08-26
+149,899,5.0,Room was clean,2025-10-30
+150,594,3.0,Great guides,2025-06-23
+151,302,5.0,Would return,2025-07-07
+152,672,5.0,Quiet and relaxing,2025-06-13
+153,763,5.0,Lovely stay,2025-05-05
+154,897,3.0,Would return,2025-08-12
+155,458,2.0,Lovely stay,2025-05-24
+156,538,5.0,Perfect family trip,2025-12-08
+157,911,5.0,A bit pricey,2025-01-17
+158,194,5.0,Perfect family trip,2025-04-11
+159,87,3.0,Perfect family trip,2025-06-24
+160,265,3.0,Room was clean,2025-08-07
+161,575,4.0,Great guides,2025-05-24
+162,102,5.0,Room was clean,2025-12-01
+163,217,1.0,Lovely stay,2025-06-03
+164,40,2.0,Food could be better,2025-01-02
+165,706,4.0,Great guides,2025-04-09
+166,17,4.0,A bit pricey,2025-11-07
+167,523,1.0,A bit pricey,2025-10-13
+168,401,1.0,Room was clean,2025-01-11
+169,826,5.0,Food could be better,2025-03-28
+170,267,2.0,Room was clean,2025-02-28
+171,137,3.0,Great guides,2025-04-27
+172,81,2.0,Lovely stay,2025-06-03
+173,127,3.0,Food could be better,2025-02-28
+174,119,5.0,Perfect family trip,2025-03-03
+175,708,4.0,Staff very helpful,2025-01-20
+176,805,2.0,A bit pricey,2025-02-16
+177,355,3.0,Amazing rainforest,2025-01-24
+178,195,4.0,A bit pricey,2025-11-13
+179,769,4.0,A bit pricey,2025-12-14
+180,96,1.0,Quiet and relaxing,2025-05-19
+181,657,5.0,Perfect family trip,2025-07-19
+182,537,4.0,Great guides,2025-07-19
+183,797,5.0,Food could be better,2025-10-15
+184,109,4.0,A bit pricey,2025-10-03
+185,855,3.0,Perfect family trip,2025-01-19
+186,513,6.0,Quiet and relaxing,2025-10-09
+187,683,,Staff very helpful,2025-09-10
+188,1006,5.0,Room was clean,2025-07-06
+189,125,3.0,Amazing rainforest,2025-02-21
+190,802,5.0,Would return,2025-08-12
+191,900,2.0,Lovely stay,2025-07-07
+192,42,5.0,Quiet and relaxing,2025-07-03
+193,239,1.0,Quiet and relaxing,2025-09-22
+194,6,3.0,Lovely stay,2025-11-11
+195,65,1.0,A bit pricey,2025-05-30
+196,535,4.0,Food could be better,2025-08-22
+197,46,2.0,Perfect family trip,2025-07-29
+198,874,1.0,Staff very helpful,2025-07-10
+199,887,1.0,Amazing rainforest,2025-07-11
+200,4,4.0,Lovely stay,2025-09-17
+201,412,5.0,Amazing rainforest,2025-12-05
+202,371,4.0,Staff very helpful,2025-06-24
+203,331,5.0,Would return,2025-01-07
+204,430,5.0,Room was clean,2025-06-27
+205,592,4.0,Staff very helpful,2025-06-19
+206,438,5.0,Room was clean,2025-08-02
+207,196,3.0,Room was clean,2025-09-13
+208,629,5.0,Amazing rainforest,2025-12-05
+209,853,3.0,Staff very helpful,2025-03-05
+210,839,4.0,Food could be better,2025-05-13
+211,785,3.0,Staff very helpful,2025-07-04
+212,995,6.0,Room was clean,2025-02-23
+213,499,5.0,Room was clean,2025-04-29
+214,322,4.0,Lovely stay,2025-02-25
+215,736,4.0,A bit pricey,2025-05-26
+216,351,4.0,Perfect family trip,2025-04-04
+217,869,1.0,Would return,2025-04-16
+218,455,5.0,A bit pricey,2025-01-22
+219,165,1.0,Staff very helpful,2025-05-08
+220,798,3.0,Would return,2025-11-02
+221,358,5.0,Lovely stay,2025-10-14
+222,566,5.0,Quiet and relaxing,2025-12-18
+223,958,5.0,Room was clean,2025-12-06
+224,79,5.0,Lovely stay,2025-04-18
+225,110,6.0,Great guides,2025-12-24
+226,202,5.0,Amazing rainforest,2025-12-15
+227,112,3.0,Staff very helpful,2025-12-16
+228,144,3.0,Food could be better,2025-08-23
+229,525,4.0,Food could be better,2025-07-23
+230,207,5.0,Quiet and relaxing,2025-03-22
+231,547,5.0,A bit pricey,2025-02-25
+232,812,1.0,Room was clean,2025-12-08
+233,601,3.0,Food could be better,2025-07-17
+234,360,5.0,Great guides,2025-05-11
+235,103,5.0,Lovely stay,2025-08-04
+236,871,1.0,Amazing rainforest,2025-04-18
+237,47,4.0,Great guides,2025-06-14
+238,5,5.0,Lovely stay,2025-05-04
+239,544,4.0,Room was clean,2025-12-16
+240,387,4.0,Great guides,2025-01-25
+241,124,3.0,Food could be better,2025-08-01
+242,596,3.0,Food could be better,2025-07-05
+243,289,3.0,Staff very helpful,2025-05-17
+244,457,1.0,Staff very helpful,2025-03-13
+245,228,5.0,Great guides,2025-02-27
+246,528,3.0,Perfect family trip,2025-04-06
+247,212,1.0,Quiet and relaxing,2025-06-18
+248,382,4.0,Lovely stay,2025-06-03
+249,932,3.0,Amazing rainforest,2025-04-03
+250,824,3.0,Lovely stay,2025-07-30
+251,670,5.0,Lovely stay,2025-12-31
+252,667,4.0,Lovely stay,2025-03-28
+253,943,4.0,Lovely stay,2025-08-10
+254,506,3.0,A bit pricey,2025-07-07
+255,643,4.0,A bit pricey,2025-01-10
+256,746,4.0,Quiet and relaxing,2025-07-29
+257,714,4.0,Room was clean,2025-02-05
+258,885,5.0,Would return,2025-11-29
+259,215,5.0,Great guides,2025-10-16
+260,138,2.0,Room was clean,2025-11-18
+261,914,3.0,Great guides,2025-12-18
+262,633,1.0,Quiet and relaxing,2025-05-06
+263,465,5.0,Perfect family trip,2025-07-03
+264,135,5.0,Food could be better,2025-05-19
+265,675,5.0,Room was clean,2025-05-01
+266,925,1.0,Quiet and relaxing,2025-10-20
+267,858,5.0,Would return,2025-12-31
+268,147,5.0,Quiet and relaxing,2025-01-31
+269,815,5.0,Would return,2025-03-29
+270,519,5.0,Perfect family trip,2025-07-02
+271,238,2.0,Amazing rainforest,2025-03-01
+272,564,3.0,A bit pricey,2025-06-22
+273,372,4.0,Would return,2025-04-19
+274,393,5.0,Quiet and relaxing,2025-06-17
+275,655,5.0,Lovely stay,2025-04-23
+276,631,5.0,A bit pricey,2025-02-04
+277,106,3.0,Food could be better,2025-01-18
+278,164,4.0,Amazing rainforest,2025-11-10
+279,534,4.0,Great guides,2025-06-30
+280,350,5.0,A bit pricey,2025-12-03
+281,128,4.0,Food could be better,2025-11-20
+282,717,5.0,Perfect family trip,2025-07-31
+283,650,5.0,Food could be better,2025-11-23
+284,963,4.0,Great guides,2025-07-06
+285,400,1.0,Staff very helpful,2025-11-05
+286,987,3.0,A bit pricey,2025-09-11
+287,994,3.0,Perfect family trip,2025-12-17
+288,32,5.0,Would return,2025-03-29
+289,334,2.0,Quiet and relaxing,2025-04-17
+290,540,1.0,Room was clean,2025-01-15
+291,666,1.0,Quiet and relaxing,2025-01-28
+292,625,3.0,A bit pricey,2025-12-13
+293,113,2.0,Quiet and relaxing,2025-08-02
+294,804,3.0,Amazing rainforest,2025-02-19
+295,133,5.0,Food could be better,2025-03-12
+296,975,2.0,Food could be better,2025-01-22
+297,305,5.0,Lovely stay,2025-12-02
+298,723,5.0,Amazing rainforest,2025-06-20
+299,576,1.0,Great guides,2025-06-10
+300,440,4.0,Great guides,2025-09-20
+301,390,2.0,Staff very helpful,2025-11-29
+302,262,5.0,Room was clean,2025-10-14
+303,295,1.0,Quiet and relaxing,2025-07-09
+304,210,5.0,Food could be better,2025-10-16
+305,638,4.0,Great guides,2025-08-25
+306,416,2.0,Would return,2025-05-08
+307,478,5.0,A bit pricey,2025-07-15
+308,348,1.0,Quiet and relaxing,2025-12-16
+309,160,4.0,Amazing rainforest,2025-04-15
+310,819,4.0,Room was clean,2025-03-07
+311,597,4.0,Amazing rainforest,2025-05-20
+312,98,5.0,Amazing rainforest,2025-01-08
+313,894,3.0,Lovely stay,2025-12-10
+314,459,5.0,Lovely stay,2025-08-05
+315,280,1.0,Perfect family trip,2025-09-05
+316,879,5.0,Great guides,2025-12-01
+317,187,1.0,Perfect family trip,2025-07-03
+318,942,3.0,Staff very helpful,2025-05-19
+319,392,3.0,A bit pricey,2025-07-03
+320,225,3.0,Lovely stay,2025-12-25
+321,15,4.0,A bit pricey,2025-05-05
+322,171,5.0,Lovely stay,2025-06-09
+323,813,4.0,Staff very helpful,2025-04-02
+324,377,5.0,Room was clean,2025-05-05
+325,116,3.0,Amazing rainforest,2025-08-06
+326,447,3.0,Would return,2025-03-15
+327,634,4.0,Food could be better,2025-11-03
+328,572,5.0,Great guides,2025-11-02
+329,20,1.0,Amazing rainforest,2025-07-12
+330,108,2.0,Great guides,2025-11-21
+331,1004,4.0,Amazing rainforest,2025-02-22
+332,533,4.0,Food could be better,2025-02-22
+333,237,,Amazing rainforest,2025-10-19
+334,507,0.0,Room was clean,2025-01-17
+335,838,4.0,Staff very helpful,2025-05-13
+336,234,4.0,Lovely stay,2025-01-22
+337,230,3.0,Lovely stay,2025-04-26
+338,590,1.0,A bit pricey,2025-04-18
+339,906,5.0,Lovely stay,2025-02-21
+340,320,5.0,A bit pricey,2025-04-26
+341,781,4.0,A bit pricey,2025-06-24
+342,585,1.0,Perfect family trip,2025-01-03
+343,410,4.0,Perfect family trip,2025-03-09
+344,836,4.0,Perfect family trip,2025-06-27
+345,411,3.0,Perfect family trip,2025-10-12
+346,822,4.0,Would return,2025-07-11
+347,60,5.0,Food could be better,2025-03-17
+348,363,1.0,Room was clean,2025-08-16
+349,776,2.0,Lovely stay,2025-04-10
+350,928,4.0,Room was clean,2025-11-17
+351,117,4.0,Staff very helpful,2025-12-31
+352,69,1.0,Room was clean,2025-09-06
+353,659,4.0,Great guides,2025-01-23
+354,669,3.0,Staff very helpful,2025-02-27
+355,361,1.0,Room was clean,2025-01-18
+356,641,5.0,Great guides,2025-09-24
+357,388,2.0,Great guides,2025-12-22
+358,630,4.0,Room was clean,2025-05-11
+359,38,5.0,Would return,2025-04-06
+360,701,4.0,Perfect family trip,2025-05-07
+361,653,1.0,Room was clean,2025-07-29
+362,107,4.0,Lovely stay,2025-01-05
+363,771,1.0,Staff very helpful,2025-09-20
+364,352,4.0,Food could be better,2025-01-09
+365,357,5.0,Great guides,2025-07-28
+366,324,5.0,Quiet and relaxing,2025-03-10
+367,586,5.0,Amazing rainforest,2025-05-22
+368,252,2.0,Staff very helpful,2025-01-10
+369,716,5.0,Quiet and relaxing,2025-07-30
+370,788,5.0,Great guides,2025-08-12
+371,679,1.0,Lovely stay,2025-03-11
+372,56,5.0,Lovely stay,2025-08-28
+373,216,1.0,Staff very helpful,2025-01-26
+374,339,5.0,Would return,2025-07-21
+375,724,4.0,Quiet and relaxing,2025-06-14
+376,57,5.0,Perfect family trip,2025-05-27
+377,553,3.0,Would return,2025-11-08
+378,961,1.0,Would return,2025-11-25
+379,170,0.0,Food could be better,2025-01-10
+380,292,5.0,Great guides,2025-07-27
+381,182,3.0,Food could be better,2025-08-28
+382,54,4.0,Would return,2025-01-31
+383,450,5.0,Quiet and relaxing,2025-08-13
+384,880,5.0,Perfect family trip,2025-06-17
+385,347,4.0,Room was clean,2025-01-19
+386,753,5.0,Quiet and relaxing,2025-05-26
+387,152,4.0,Room was clean,2025-12-23
+388,563,5.0,Lovely stay,2025-06-17
+389,231,5.0,Perfect family trip,2025-11-23
+390,784,2.0,Room was clean,2025-06-18
+391,570,4.0,Lovely stay,2025-08-07
+392,770,5.0,Staff very helpful,2025-03-22
+393,872,5.0,Quiet and relaxing,2025-02-19
+394,189,2.0,Would return,2025-11-27
+395,389,5.0,Would return,2025-07-08
+396,909,5.0,Room was clean,2025-08-29
+397,856,5.0,A bit pricey,2025-09-16
+398,186,5.0,Would return,2025-06-09
+399,44,5.0,Great guides,2025-02-08
+400,402,5.0,Quiet and relaxing,2025-03-23
+401,607,5.0,Room was clean,2025-03-06
+402,611,,Staff very helpful,2025-09-08
+403,143,5.0,Staff very helpful,2025-01-29
+404,950,2.0,Food could be better,2025-04-06
+405,710,5.0,Great guides,2025-12-08
+406,803,2.0,Food could be better,2025-06-09
+407,353,1.0,Food could be better,2025-09-25
+408,318,5.0,Great guides,2025-09-10
+409,323,5.0,Lovely stay,2025-09-30
+410,793,5.0,Food could be better,2025-09-21
+411,756,4.0,Food could be better,2025-01-09
+412,720,5.0,Would return,2025-06-15
+413,645,5.0,A bit pricey,2025-05-09
+414,330,2.0,Amazing rainforest,2025-12-03
+415,955,3.0,Lovely stay,2025-07-16
+416,151,4.0,Food could be better,2025-02-21
+417,800,5.0,Quiet and relaxing,2025-11-08
+418,68,2.0,A bit pricey,2025-11-27
+419,730,4.0,A bit pricey,2025-05-20
+420,555,5.0,Great guides,2025-07-11
+421,749,4.0,Great guides,2025-06-23
+422,905,5.0,Lovely stay,2025-08-19
+423,480,5.0,Great guides,2025-08-09
+424,328,5.0,Quiet and relaxing,2025-01-08
+425,515,5.0,Lovely stay,2025-03-05
+426,489,3.0,Would return,2025-11-19
+427,684,5.0,Great guides,2025-01-31
+428,558,3.0,Room was clean,2025-08-27
+429,652,2.0,Great guides,2025-07-18
+430,850,4.0,Room was clean,2025-12-26
+431,792,4.0,Great guides,2025-12-19
+432,467,4.0,Room was clean,2025-04-13
+433,698,6.0,Room was clean,2025-02-19
+434,821,4.0,Great guides,2025-07-31
+435,132,5.0,Staff very helpful,2025-02-19
+436,1008,4.0,Amazing rainforest,2025-10-24
+437,297,5.0,Staff very helpful,2025-09-11
+438,284,2.0,A bit pricey,2025-02-24
+439,843,2.0,Amazing rainforest,2025-12-15
+440,418,5.0,Would return,2025-08-10
+441,747,2.0,Perfect family trip,2025-03-03
+442,131,5.0,Perfect family trip,2025-04-05
+443,557,5.0,Room was clean,2025-04-26
+444,446,5.0,Great guides,2025-06-08
+445,115,5.0,Room was clean,2025-01-13
+446,522,5.0,Great guides,2025-12-12
+447,529,3.0,Amazing rainforest,2025-11-12
+448,556,1.0,Would return,2025-09-05
+449,830,4.0,Amazing rainforest,2025-06-28
+450,428,4.0,Amazing rainforest,2025-12-18
+451,272,5.0,Would return,2025-04-28
+452,314,2.0,A bit pricey,2025-03-27
+453,378,,Staff very helpful,2025-01-16
+454,470,5.0,Food could be better,2025-07-08
+455,709,0.0,Perfect family trip,2025-11-25
+456,429,2.0,Room was clean,2025-02-27
+457,285,4.0,Perfect family trip,2025-03-29
+458,130,2.0,Lovely stay,2025-03-19
+459,396,3.0,A bit pricey,2025-02-19
+460,877,,Great guides,2025-09-18
+461,394,4.0,Amazing rainforest,2025-09-28
+462,327,3.0,Perfect family trip,2025-04-19
+463,998,5.0,Staff very helpful,2025-10-17
+464,211,4.0,Food could be better,2025-11-22
+465,639,1.0,Staff very helpful,2025-05-25
+466,940,4.0,Would return,2025-10-26
+467,180,5.0,Would return,2025-04-01
+468,711,2.0,A bit pricey,2025-10-10
+469,41,4.0,Lovely stay,2025-03-18
+470,307,2.0,Would return,2025-01-15
+471,681,5.0,Quiet and relaxing,2025-03-07
+472,374,4.0,Quiet and relaxing,2025-07-19
+473,205,5.0,Food could be better,2025-09-30
+474,827,,A bit pricey,2025-07-24
+475,934,5.0,Would return,2025-10-17
+476,273,4.0,Food could be better,2025-05-30
+477,9,2.0,Would return,2025-03-26
+478,356,1.0,Quiet and relaxing,2025-09-29
+479,818,3.0,Great guides,2025-01-25
+480,1012,2.0,Food could be better,2025-03-03
+481,71,5.0,Amazing rainforest,2025-11-14
+482,398,5.0,Amazing rainforest,2025-05-27
+483,924,2.0,Would return,2025-12-21
+484,731,5.0,Staff very helpful,2025-02-19
+485,647,3.0,Room was clean,2025-09-03
+486,140,5.0,Lovely stay,2025-08-03
+487,169,3.0,Room was clean,2025-03-12
+488,8,5.0,Perfect family trip,2025-10-22
+489,842,5.0,Room was clean,2025-01-11
+490,857,4.0,Amazing rainforest,2025-05-16
+491,772,1.0,Staff very helpful,2025-07-27
+492,94,4.0,Great guides,2025-02-01
+493,527,3.0,Quiet and relaxing,2025-09-05
+494,901,5.0,Lovely stay,2025-09-06
+495,688,4.0,Food could be better,2025-05-24
+496,492,2.0,Amazing rainforest,2025-07-21
+497,80,4.0,Food could be better,2025-07-27
+498,550,5.0,A bit pricey,2025-05-26
+499,956,4.0,Would return,2025-08-09
+500,343,,Perfect family trip,2025-07-06
+501,462,2.0,Amazing rainforest,2025-05-07
+502,974,4.0,Perfect family trip,2025-02-16
+503,50,5.0,Would return,2025-07-01
+504,737,4.0,Lovely stay,2025-08-04
+505,251,1.0,Staff very helpful,2025-03-16
+506,148,4.0,A bit pricey,2025-02-17
+507,391,4.0,Staff very helpful,2025-06-01
+508,977,4.0,Food could be better,2025-09-13
+509,965,5.0,Room was clean,2025-03-26
+510,58,3.0,Quiet and relaxing,2025-07-11
+511,922,5.0,Food could be better,2025-02-02
+512,832,2.0,Lovely stay,2025-08-05
+513,136,2.0,Quiet and relaxing,2025-05-20
+514,861,1.0,A bit pricey,2025-07-26
+515,895,2.0,Lovely stay,2025-10-12
+516,964,5.0,Room was clean,2025-08-04
+517,383,5.0,Amazing rainforest,2025-02-28
+518,26,4.0,Would return,2025-03-12
+519,48,5.0,Lovely stay,2025-11-11
+520,734,2.0,Lovely stay,2025-08-19
+521,175,3.0,Lovely stay,2025-07-13
+522,30,2.0,Would return,2025-12-15
+523,154,3.0,Would return,2025-07-04
+524,531,5.0,Perfect family trip,2025-07-26
+525,559,4.0,Great guides,2025-02-14
+526,722,5.0,Great guides,2025-02-19
+527,162,5.0,Great guides,2025-04-26
+528,245,2.0,A bit pricey,2025-07-10
+529,834,3.0,Perfect family trip,2025-07-24
+530,159,3.0,Room was clean,2025-09-05
+531,502,5.0,Quiet and relaxing,2025-06-04
+532,433,,A bit pricey,2025-08-17
+533,947,,Food could be better,2025-03-19
+534,833,5.0,Perfect family trip,2025-04-23
+535,757,2.0,Staff very helpful,2025-02-05
+536,367,5.0,Lovely stay,2025-09-03
+537,980,5.0,Would return,2025-03-05
+538,55,5.0,A bit pricey,2025-08-23
+539,640,1.0,Quiet and relaxing,2025-01-26
+540,25,5.0,Lovely stay,2025-01-09
+541,299,,Amazing rainforest,2025-06-22
+542,19,6.0,Quiet and relaxing,2025-01-15
+543,255,3.0,Would return,2025-04-22
+544,226,4.0,Would return,2025-10-06
+545,420,3.0,A bit pricey,2025-08-17
+546,773,1.0,Amazing rainforest,2025-01-02
+547,744,2.0,Staff very helpful,2025-11-07
+548,223,5.0,Perfect family trip,2025-01-17
+549,668,1.0,Would return,2025-11-06
+550,425,5.0,Amazing rainforest,2025-07-20
+551,219,5.0,Would return,2025-08-04
+552,811,4.0,Would return,2025-05-03
+553,741,1.0,Amazing rainforest,2025-05-10
+554,971,,Amazing rainforest,2025-01-12
+555,443,4.0,Lovely stay,2025-06-25
+556,752,4.0,Lovely stay,2025-08-13
+557,287,2.0,Amazing rainforest,2025-09-19
+558,67,5.0,Lovely stay,2025-03-04
+559,454,1.0,Quiet and relaxing,2025-08-29
+560,945,5.0,Would return,2025-07-11
+561,72,,Food could be better,2025-12-31
+562,627,4.0,Quiet and relaxing,2025-01-20
+563,413,4.0,A bit pricey,2025-07-18
+564,83,,Quiet and relaxing,2025-07-10
+565,916,5.0,Lovely stay,2025-06-22
+566,988,,Great guides,2025-02-14
+567,16,5.0,A bit pricey,2025-10-19
+568,740,4.0,Food could be better,2025-04-28
+569,536,4.0,Lovely stay,2025-03-22
+570,677,5.0,Great guides,2025-04-08
+571,452,4.0,Lovely stay,2025-12-15
+572,699,5.0,Room was clean,2025-01-07
+573,405,3.0,Amazing rainforest,2025-01-13
+574,491,5.0,Quiet and relaxing,2025-01-06
+575,814,5.0,Lovely stay,2025-11-02
+576,761,4.0,Room was clean,2025-03-26
+577,365,4.0,Amazing rainforest,2025-10-19
+578,460,4.0,Staff very helpful,2025-08-30
+579,105,3.0,Lovely stay,2025-10-23
+580,269,5.0,Food could be better,2025-11-19
+581,868,5.0,Food could be better,2025-07-17
+582,983,,A bit pricey,2025-12-16
+583,242,5.0,Food could be better,2025-06-15
+584,431,5.0,Would return,2025-01-22
+585,690,5.0,Room was clean,2025-04-25
+586,204,1.0,Room was clean,2025-10-14
+587,946,3.0,Quiet and relaxing,2025-05-08
+588,97,5.0,Perfect family trip,2025-04-15
+589,468,5.0,Great guides,2025-12-11
+590,620,2.0,Amazing rainforest,2025-07-11
+591,493,1.0,Room was clean,2025-05-28
+592,167,1.0,Perfect family trip,2025-04-24
+593,649,4.0,Food could be better,2025-02-21
+594,884,2.0,A bit pricey,2025-11-13
+595,316,3.0,Great guides,2025-01-24
+596,362,5.0,Room was clean,2025-02-15
+597,139,5.0,Lovely stay,2025-10-19
+598,277,5.0,Lovely stay,2025-02-26
+599,385,5.0,Would return,2025-05-15
+600,569,2.0,Food could be better,2025-05-31
+601,808,5.0,Great guides,2025-01-24
+602,89,,Amazing rainforest,2025-12-15
+603,810,4.0,Perfect family trip,2025-02-23
+604,281,2.0,Perfect family trip,2025-08-05
+605,461,1.0,Room was clean,2025-11-15
+606,632,5.0,Food could be better,2025-07-12
+607,883,5.0,Would return,2025-07-26
+608,614,2.0,Quiet and relaxing,2025-09-21
+609,203,,Room was clean,2025-09-12
+610,403,5.0,Lovely stay,2025-09-10
+611,341,4.0,A bit pricey,2025-08-25
+612,366,1.0,Food could be better,2025-03-31
+613,24,2.0,A bit pricey,2025-05-25
+614,346,4.0,Room was clean,2025-04-08
+615,949,4.0,A bit pricey,2025-01-14
+616,335,3.0,Quiet and relaxing,2025-12-04
+617,311,,Great guides,2025-03-29
+618,915,5.0,Quiet and relaxing,2025-09-07
+619,354,3.0,Perfect family trip,2025-09-11
+620,1010,5.0,Lovely stay,2025-04-16
+621,241,5.0,A bit pricey,2025-12-01
+622,319,4.0,Room was clean,2025-05-10
+623,750,2.0,Great guides,2025-06-16
+624,263,5.0,Amazing rainforest,2025-03-02
+625,99,1.0,Room was clean,2025-06-03
+626,1002,2.0,Perfect family trip,2025-06-08
+627,908,5.0,Lovely stay,2025-04-18
+628,881,5.0,Food could be better,2025-09-01
+629,90,2.0,Lovely stay,2025-06-09
+630,516,1.0,Great guides,2025-03-11
+631,332,1.0,Staff very helpful,2025-11-19
+632,693,1.0,Amazing rainforest,2025-08-25
+633,434,3.0,Staff very helpful,2025-11-16
+634,929,1.0,Food could be better,2025-05-15
+635,738,5.0,Would return,2025-04-21
+636,487,4.0,Lovely stay,2025-05-12
+637,1003,5.0,Room was clean,2025-06-04
+638,848,2.0,Food could be better,2025-07-24
+639,764,5.0,A bit pricey,2025-12-22
+640,261,5.0,A bit pricey,2025-08-30
+641,306,5.0,Food could be better,2025-11-24
+642,903,4.0,Amazing rainforest,2025-11-14
+643,197,5.0,Quiet and relaxing,2025-06-19
+644,141,4.0,Amazing rainforest,2025-10-04
+645,595,2.0,Would return,2025-06-11
+646,123,4.0,Staff very helpful,2025-04-20
+647,495,3.0,Lovely stay,2025-12-13
+648,111,5.0,Room was clean,2025-07-12
+649,85,5.0,Lovely stay,2025-04-16
+650,951,2.0,Room was clean,2025-03-11
+651,514,5.0,Lovely stay,2025-08-30
+652,483,4.0,Food could be better,2025-01-15
+653,695,5.0,Staff very helpful,2025-12-25
+654,938,2.0,Food could be better,2025-01-16
+655,75,1.0,Great guides,2025-11-05
+656,972,3.0,Food could be better,2025-01-11
+657,743,6.0,Would return,2025-02-07
+658,274,4.0,Perfect family trip,2025-03-21
+659,397,6.0,A bit pricey,2025-03-02
+660,155,2.0,Room was clean,2025-03-16
+661,192,1.0,Perfect family trip,2025-07-01
+662,931,5.0,Room was clean,2025-12-21
+663,188,4.0,Staff very helpful,2025-06-06
+664,51,4.0,Quiet and relaxing,2025-12-08
+665,39,1.0,Amazing rainforest,2025-12-21
+666,419,4.0,Amazing rainforest,2025-04-07
+667,892,4.0,Room was clean,2025-01-17
+668,209,4.0,Room was clean,2025-12-16
+669,376,5.0,Lovely stay,2025-08-11
+670,464,5.0,Lovely stay,2025-10-27
+671,471,5.0,Lovely stay,2025-04-29
+672,518,,Quiet and relaxing,2025-04-16
+673,76,,Room was clean,2025-09-09
+674,249,5.0,Staff very helpful,2025-03-22
+675,560,4.0,Lovely stay,2025-11-30
+676,303,5.0,Would return,2025-04-05
+677,583,5.0,Perfect family trip,2025-09-05
+678,754,1.0,Staff very helpful,2025-12-15
+679,968,4.0,Food could be better,2025-11-25
+680,12,5.0,Amazing rainforest,2025-12-29
+681,989,2.0,Room was clean,2025-06-15
+682,486,5.0,Perfect family trip,2025-06-06
+683,463,5.0,Would return,2025-08-12
+684,992,,Perfect family trip,2025-10-27
+685,628,1.0,Would return,2025-01-11
+686,282,4.0,Room was clean,2025-09-27
+687,254,1.0,Perfect family trip,2025-07-06
+688,999,5.0,Great guides,2025-07-26
+689,794,3.0,Perfect family trip,2025-12-15
+690,927,4.0,Perfect family trip,2025-04-24
+691,578,2.0,Food could be better,2025-07-08
+692,933,5.0,Perfect family trip,2025-10-05
+693,220,2.0,Quiet and relaxing,2025-02-23
+694,426,5.0,Room was clean,2025-02-11
+695,370,5.0,Food could be better,2025-12-02
+696,954,5.0,Great guides,2025-05-29
+697,70,5.0,Quiet and relaxing,2025-03-27
+698,996,6.0,Would return,2025-01-25
+699,581,4.0,Lovely stay,2025-07-24
+700,22,5.0,Perfect family trip,2025-08-05

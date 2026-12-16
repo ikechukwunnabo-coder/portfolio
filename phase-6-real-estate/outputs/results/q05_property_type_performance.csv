@@ -1,0 +1,4 @@
+PropertyType,ListingsRepresented,Sales,AvgSalePrice,AvgSqFt,AvgPricePerSqFt,AvgDaysOnMarket,AvgSaleToListPct
+Townhouse,120,120,522549.57,1962.5,297.33,67.5,99.5
+Single Family,120,120,505536.28,1931.25,298.22,66.5,99.5
+Condo,120,120,489576.14,1981.25,282.54,65.5,99.5

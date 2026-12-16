@@ -1,0 +1,305 @@
+{
+  "summary": {
+    "deliveries": 12000,
+    "delivered": 11807,
+    "revenue": 132135940.4,
+    "fuel_cost": 2635559.33,
+    "ops_cost": 3779602.2,
+    "on_time_pct": 55.42474803082917,
+    "avg_delay_hours": 1.6294939509572681,
+    "total_distance_km": 6572816.1,
+    "warehouses": 8,
+    "vehicles": 40,
+    "dq_issues": 0
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_delivery_volume_revenue",
+      "file": "outputs\\results\\q01_monthly_delivery_volume_revenue.csv",
+      "rows": 24
+    },
+    {
+      "step": 2,
+      "name": "monthly_on_time_rate",
+      "file": "outputs\\results\\q02_monthly_on_time_rate.csv",
+      "rows": 24
+    },
+    {
+      "step": 3,
+      "name": "monthly_fuel_ops_cost",
+      "file": "outputs\\results\\q03_monthly_fuel_ops_cost.csv",
+      "rows": 24
+    },
+    {
+      "step": 4,
+      "name": "delivery_status_mix",
+      "file": "outputs\\results\\q04_delivery_status_mix.csv",
+      "rows": 3
+    },
+    {
+      "step": 5,
+      "name": "revenue_by_warehouse",
+      "file": "outputs\\results\\q05_revenue_by_warehouse.csv",
+      "rows": 32
+    },
+    {
+      "step": 6,
+      "name": "on_time_by_warehouse",
+      "file": "outputs\\results\\q06_on_time_by_warehouse.csv",
+      "rows": 8
+    },
+    {
+      "step": 7,
+      "name": "cost_per_delivery_by_warehouse",
+      "file": "outputs\\results\\q07_cost_per_delivery_by_warehouse.csv",
+      "rows": 8
+    },
+    {
+      "step": 8,
+      "name": "revenue_by_route",
+      "file": "outputs\\results\\q08_revenue_by_route.csv",
+      "rows": 120
+    },
+    {
+      "step": 9,
+      "name": "distance_fuel_by_route",
+      "file": "outputs\\results\\q09_distance_fuel_by_route.csv",
+      "rows": 30
+    },
+    {
+      "step": 10,
+      "name": "late_deliveries_by_route",
+      "file": "outputs\\results\\q10_late_deliveries_by_route.csv",
+      "rows": 10
+    },
+    {
+      "step": 11,
+      "name": "fleet_utilization_by_vehicle_type",
+      "file": "outputs\\results\\q11_fleet_utilization_by_vehicle_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 12,
+      "name": "top_vehicles_by_revenue",
+      "file": "outputs\\results\\q12_top_vehicles_by_revenue.csv",
+      "rows": 10
+    },
+    {
+      "step": 13,
+      "name": "vehicle_maintenance_cost",
+      "file": "outputs\\results\\q13_vehicle_maintenance_cost.csv",
+      "rows": 10
+    },
+    {
+      "step": 14,
+      "name": "fuel_efficiency_by_vehicle_type",
+      "file": "outputs\\results\\q14_fuel_efficiency_by_vehicle_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 15,
+      "name": "driver_delivery_volume",
+      "file": "outputs\\results\\q15_driver_delivery_volume.csv",
+      "rows": 10
+    },
+    {
+      "step": 16,
+      "name": "driver_on_time_performance",
+      "file": "outputs\\results\\q16_driver_on_time_performance.csv",
+      "rows": 10
+    },
+    {
+      "step": 17,
+      "name": "driver_late_deliveries",
+      "file": "outputs\\results\\q17_driver_late_deliveries.csv",
+      "rows": 10
+    },
+    {
+      "step": 18,
+      "name": "customer_segment_revenue",
+      "file": "outputs\\results\\q18_customer_segment_revenue.csv",
+      "rows": 4
+    },
+    {
+      "step": 19,
+      "name": "top_customers_by_revenue",
+      "file": "outputs\\results\\q19_top_customers_by_revenue.csv",
+      "rows": 10
+    },
+    {
+      "step": 20,
+      "name": "region_revenue_cost",
+      "file": "outputs\\results\\q20_region_revenue_cost.csv",
+      "rows": 4
+    },
+    {
+      "step": 21,
+      "name": "avg_delivery_delay_hours",
+      "file": "outputs\\results\\q21_avg_delivery_delay_hours.csv",
+      "rows": 24
+    },
+    {
+      "step": 22,
+      "name": "delay_distribution_buckets",
+      "file": "outputs\\results\\q22_delay_distribution_buckets.csv",
+      "rows": 5
+    },
+    {
+      "step": 23,
+      "name": "weight_shipped_by_month",
+      "file": "outputs\\results\\q23_weight_shipped_by_month.csv",
+      "rows": 24
+    },
+    {
+      "step": 24,
+      "name": "cost_per_km_by_vehicle_type",
+      "file": "outputs\\results\\q24_cost_per_km_by_vehicle_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 25,
+      "name": "warehouse_throughput_monthly",
+      "file": "outputs\\results\\q25_warehouse_throughput_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 26,
+      "name": "warehouse_utilization",
+      "file": "outputs\\results\\q26_warehouse_utilization.csv",
+      "rows": 8
+    },
+    {
+      "step": 27,
+      "name": "warehouse_labor_productivity",
+      "file": "outputs\\results\\q27_warehouse_labor_productivity.csv",
+      "rows": 8
+    },
+    {
+      "step": 28,
+      "name": "equipment_downtime_by_warehouse",
+      "file": "outputs\\results\\q28_equipment_downtime_by_warehouse.csv",
+      "rows": 8
+    },
+    {
+      "step": 29,
+      "name": "orders_picked_monthly",
+      "file": "outputs\\results\\q29_orders_picked_monthly.csv",
+      "rows": 24
+    },
+    {
+      "step": 30,
+      "name": "high_utilization_days",
+      "file": "outputs\\results\\q30_high_utilization_days.csv",
+      "rows": 15
+    },
+    {
+      "step": 31,
+      "name": "revenue_per_km",
+      "file": "outputs\\results\\q31_revenue_per_km.csv",
+      "rows": 24
+    },
+    {
+      "step": 32,
+      "name": "cost_per_kg",
+      "file": "outputs\\results\\q32_cost_per_kg.csv",
+      "rows": 24
+    },
+    {
+      "step": 33,
+      "name": "margin_proxy_by_month",
+      "file": "outputs\\results\\q33_margin_proxy_by_month.csv",
+      "rows": 24
+    },
+    {
+      "step": 34,
+      "name": "worst_routes_by_margin",
+      "file": "outputs\\results\\q34_worst_routes_by_margin.csv",
+      "rows": 10
+    },
+    {
+      "step": 35,
+      "name": "best_routes_by_margin",
+      "file": "outputs\\results\\q35_best_routes_by_margin.csv",
+      "rows": 10
+    },
+    {
+      "step": 36,
+      "name": "on_time_by_vehicle_type",
+      "file": "outputs\\results\\q36_on_time_by_vehicle_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 37,
+      "name": "deliveries_by_weekday",
+      "file": "outputs\\results\\q37_deliveries_by_weekday.csv",
+      "rows": 7
+    },
+    {
+      "step": 38,
+      "name": "monthly_deliveries_by_region",
+      "file": "outputs\\results\\q38_monthly_deliveries_by_region.csv",
+      "rows": 96
+    },
+    {
+      "step": 39,
+      "name": "cancelled_returned_deliveries",
+      "file": "outputs\\results\\q39_cancelled_returned_deliveries.csv",
+      "rows": 24
+    },
+    {
+      "step": 40,
+      "name": "top_lanes",
+      "file": "outputs\\results\\q40_top_lanes.csv",
+      "rows": 10
+    },
+    {
+      "step": 41,
+      "name": "fleet_age_vs_maintenance",
+      "file": "outputs\\results\\q41_fleet_age_vs_maintenance.csv",
+      "rows": 7
+    },
+    {
+      "step": 42,
+      "name": "capacity_utilization_proxy",
+      "file": "outputs\\results\\q42_capacity_utilization_proxy.csv",
+      "rows": 3
+    },
+    {
+      "step": 43,
+      "name": "warehouse_service_area_revenue",
+      "file": "outputs\\results\\q43_warehouse_service_area_revenue.csv",
+      "rows": 32
+    },
+    {
+      "step": 44,
+      "name": "driver_efficiency",
+      "file": "outputs\\results\\q44_driver_efficiency.csv",
+      "rows": 10
+    },
+    {
+      "step": 45,
+      "name": "late_delivery_cost_exposure",
+      "file": "outputs\\results\\q45_late_delivery_cost_exposure.csv",
+      "rows": 30
+    },
+    {
+      "step": 46,
+      "name": "dq_delivery_validity",
+      "file": "outputs\\results\\q46_dq_delivery_validity.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "dq_keys_orphans",
+      "file": "outputs\\results\\q47_dq_keys_orphans.csv",
+      "rows": 1
+    },
+    {
+      "step": 48,
+      "name": "kpi_control_totals",
+      "file": "outputs\\results\\q48_kpi_control_totals.csv",
+      "rows": 1
+    }
+  ]
+}

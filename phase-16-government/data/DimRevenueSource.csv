@@ -1,0 +1,7 @@
+SourceID,SourceName,RevenueType
+1,PAYE Tax,Tax
+2,VAT,Tax
+3,Corporate Tax,Tax
+4,Import Duties,Tax
+5,Licences & Permits,Non-tax
+6,Fees & Charges,Non-tax

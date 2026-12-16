@@ -1,0 +1,25 @@
+CourseID,CourseName,Category,Level,Fee,DurationWeeks
+1,Data Analytics with Python,Data & Analytics,Beginner,85000,8
+2,SQL for Business,Data & Analytics,Beginner,65000,6
+3,Power BI Essentials,Data & Analytics,Intermediate,95000,8
+4,Advanced Excel,Data & Analytics,Beginner,50000,4
+5,Machine Learning Foundations,Data & Analytics,Advanced,180000,12
+6,Python Programming,Software Development,Beginner,90000,10
+7,Web Development Bootcamp,Software Development,Intermediate,220000,16
+8,Mobile App Development,Software Development,Advanced,240000,16
+9,Cloud Fundamentals,Software Development,Beginner,110000,8
+10,Cybersecurity Basics,Software Development,Intermediate,150000,10
+11,Digital Marketing,Digital Marketing,Beginner,70000,6
+12,Social Media Strategy,Digital Marketing,Intermediate,85000,6
+13,SEO & Content,Digital Marketing,Beginner,60000,4
+14,Email Marketing,Digital Marketing,Beginner,45000,3
+15,Business Analysis,Business,Intermediate,120000,8
+16,Project Management,Business,Intermediate,130000,10
+17,Entrepreneurship,Business,Beginner,55000,6
+18,Financial Modelling,Business,Advanced,160000,10
+19,Graphic Design,Design,Beginner,65000,8
+20,UI/UX Design,Design,Intermediate,110000,10
+21,Video Editing,Design,Beginner,55000,6
+22,Electrical Installation,Trades,Beginner,75000,12
+23,Solar Technology,Trades,Intermediate,95000,12
+24,Welding & Fabrication,Trades,Beginner,70000,10

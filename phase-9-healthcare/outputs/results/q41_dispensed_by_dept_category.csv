@@ -1,0 +1,49 @@
+DepartmentName,Category,DispensedQty
+Cardiology,IV/Fluids,20039
+Cardiology,Antibiotic,18061
+Cardiology,Analgesic,16163
+Cardiology,Cardio,15152
+Cardiology,Diabetic,14748
+Cardiology,Oncology,13105
+Cardiology,Supplement,11497
+Cardiology,Respiratory,10379
+Emergency,IV/Fluids,27334
+Emergency,Antibiotic,23840
+Emergency,Analgesic,23078
+Emergency,Cardio,14702
+Emergency,Oncology,13883
+Emergency,Diabetic,13804
+Emergency,Respiratory,12833
+Emergency,Supplement,11127
+General Medicine,IV/Fluids,27019
+General Medicine,Antibiotic,24616
+General Medicine,Analgesic,23209
+General Medicine,Diabetic,14291
+General Medicine,Cardio,14170
+General Medicine,Oncology,13774
+General Medicine,Respiratory,11650
+General Medicine,Supplement,10233
+Oncology,Oncology,21414
+Oncology,IV/Fluids,19451
+Oncology,Analgesic,17512
+Oncology,Antibiotic,17205
+Oncology,Cardio,14957
+Oncology,Diabetic,14145
+Oncology,Supplement,11614
+Oncology,Respiratory,11595
+Pediatrics,IV/Fluids,19825
+Pediatrics,Antibiotic,17702
+Pediatrics,Analgesic,17226
+Pediatrics,Cardio,14692
+Pediatrics,Diabetic,14199
+Pediatrics,Oncology,13876
+Pediatrics,Supplement,11150
+Pediatrics,Respiratory,10914
+Surgery,IV/Fluids,18794
+Surgery,Antibiotic,16934
+Surgery,Analgesic,15980
+Surgery,Diabetic,14509
+Surgery,Oncology,14346
+Surgery,Cardio,13349
+Surgery,Respiratory,10957
+Surgery,Supplement,10611

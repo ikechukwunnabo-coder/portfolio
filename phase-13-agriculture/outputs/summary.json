@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "yield_tonnes": 58631.27,
+    "revenue_usd": 14813021.93,
+    "expense_usd": 1612875.99,
+    "gross_profit_usd": 13200145.94,
+    "farms": 30,
+    "crops": 8,
+    "production_lots": 370,
+    "avg_yield_per_ha": 8.709765927325611,
+    "dq_issues": 0
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "annual_production_volume",
+      "file": "outputs\\results\\q01_annual_production_volume.csv",
+      "rows": 3
+    },
+    {
+      "step": 2,
+      "name": "production_by_crop",
+      "file": "outputs\\results\\q02_production_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 3,
+      "name": "production_by_region",
+      "file": "outputs\\results\\q03_production_by_region.csv",
+      "rows": 8
+    },
+    {
+      "step": 4,
+      "name": "yield_per_ha_by_crop",
+      "file": "outputs\\results\\q04_yield_per_ha_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 5,
+      "name": "seasonal_production",
+      "file": "outputs\\results\\q05_seasonal_production.csv",
+      "rows": 6
+    },
+    {
+      "step": 6,
+      "name": "top_farms_by_production",
+      "file": "outputs\\results\\q06_top_farms_by_production.csv",
+      "rows": 10
+    },
+    {
+      "step": 7,
+      "name": "annual_revenue",
+      "file": "outputs\\results\\q07_annual_revenue.csv",
+      "rows": 3
+    },
+    {
+      "step": 8,
+      "name": "revenue_by_crop",
+      "file": "outputs\\results\\q08_revenue_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 9,
+      "name": "revenue_by_region",
+      "file": "outputs\\results\\q09_revenue_by_region.csv",
+      "rows": 8
+    },
+    {
+      "step": 10,
+      "name": "avg_selling_price_by_crop",
+      "file": "outputs\\results\\q10_avg_selling_price_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 11,
+      "name": "buyer_mix",
+      "file": "outputs\\results\\q11_buyer_mix.csv",
+      "rows": 5
+    },
+    {
+      "step": 12,
+      "name": "monthly_revenue_trend",
+      "file": "outputs\\results\\q12_monthly_revenue_trend.csv",
+      "rows": 6
+    },
+    {
+      "step": 13,
+      "name": "annual_expenditure",
+      "file": "outputs\\results\\q13_annual_expenditure.csv",
+      "rows": 3
+    },
+    {
+      "step": 14,
+      "name": "expenditure_by_cost_category",
+      "file": "outputs\\results\\q14_expenditure_by_cost_category.csv",
+      "rows": 7
+    },
+    {
+      "step": 15,
+      "name": "expenditure_by_crop",
+      "file": "outputs\\results\\q15_expenditure_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 16,
+      "name": "expenditure_by_region",
+      "file": "outputs\\results\\q16_expenditure_by_region.csv",
+      "rows": 8
+    },
+    {
+      "step": 17,
+      "name": "gross_profit_by_year",
+      "file": "outputs\\results\\q17_gross_profit_by_year.csv",
+      "rows": 3
+    },
+    {
+      "step": 18,
+      "name": "gross_profit_by_crop",
+      "file": "outputs\\results\\q18_gross_profit_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 19,
+      "name": "gross_margin_pct_by_crop",
+      "file": "outputs\\results\\q19_gross_margin_pct_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 20,
+      "name": "profit_by_farm",
+      "file": "outputs\\results\\q20_profit_by_farm.csv",
+      "rows": 30
+    },
+    {
+      "step": 21,
+      "name": "cost_per_ha_by_crop",
+      "file": "outputs\\results\\q21_cost_per_ha_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 22,
+      "name": "revenue_per_ha_by_crop",
+      "file": "outputs\\results\\q22_revenue_per_ha_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 23,
+      "name": "monthly_commodity_price_trend",
+      "file": "outputs\\results\\q23_monthly_commodity_price_trend.csv",
+      "rows": 36
+    },
+    {
+      "step": 24,
+      "name": "price_trend_by_crop",
+      "file": "outputs\\results\\q24_price_trend_by_crop.csv",
+      "rows": 288
+    },
+    {
+      "step": 25,
+      "name": "highest_price_months",
+      "file": "outputs\\results\\q25_highest_price_months.csv",
+      "rows": 10
+    },
+    {
+      "step": 26,
+      "name": "price_volatility_by_crop",
+      "file": "outputs\\results\\q26_price_volatility_by_crop.csv",
+      "rows": 8
+    },
+    {
+      "step": 27,
+      "name": "weather_by_region_year",
+      "file": "outputs\\results\\q27_weather_by_region_year.csv",
+      "rows": 24
+    },
+    {
+      "step": 28,
+      "name": "drought_flags_by_region_year",
+      "file": "outputs\\results\\q28_drought_flags_by_region_year.csv",
+      "rows": 24
+    },
+    {
+      "step": 29,
+      "name": "yield_vs_rainfall_proxy",
+      "file": "outputs\\results\\q29_yield_vs_rainfall_proxy.csv",
+      "rows": 24
+    },
+    {
+      "step": 30,
+      "name": "input_cost_share",
+      "file": "outputs\\results\\q30_input_cost_share.csv",
+      "rows": 7
+    },
+    {
+      "step": 31,
+      "name": "fertilizer_cost_trend",
+      "file": "outputs\\results\\q31_fertilizer_cost_trend.csv",
+      "rows": 3
+    },
+    {
+      "step": 32,
+      "name": "labor_cost_by_region",
+      "file": "outputs\\results\\q32_labor_cost_by_region.csv",
+      "rows": 8
+    },
+    {
+      "step": 33,
+      "name": "production_efficiency",
+      "file": "outputs\\results\\q33_production_efficiency.csv",
+      "rows": 8
+    },
+    {
+      "step": 34,
+      "name": "unsold_share_proxy",
+      "file": "outputs\\results\\q34_unsold_share_proxy.csv",
+      "rows": 8
+    },
+    {
+      "step": 35,
+      "name": "distribution_buyer_concentration",
+      "file": "outputs\\results\\q35_distribution_buyer_concentration.csv",
+      "rows": 5
+    },
+    {
+      "step": 36,
+      "name": "farm_type_profitability",
+      "file": "outputs\\results\\q36_farm_type_profitability.csv",
+      "rows": 3
+    },
+    {
+      "step": 37,
+      "name": "best_crop_by_region_revenue",
+      "file": "outputs\\results\\q37_best_crop_by_region_revenue.csv",
+      "rows": 8
+    },
+    {
+      "step": 38,
+      "name": "yoy_yield_change",
+      "file": "outputs\\results\\q38_yoy_yield_change.csv",
+      "rows": 3
+    },
+    {
+      "step": 39,
+      "name": "yoy_revenue_change",
+      "file": "outputs\\results\\q39_yoy_revenue_change.csv",
+      "rows": 3
+    },
+    {
+      "step": 40,
+      "name": "crop_price_vs_sold_price",
+      "file": "outputs\\results\\q40_crop_price_vs_sold_price.csv",
+      "rows": 8
+    },
+    {
+      "step": 41,
+      "name": "top_10_profitable_lots",
+      "file": "outputs\\results\\q41_top_10_profitable_lots.csv",
+      "rows": 10
+    },
+    {
+      "step": 42,
+      "name": "worst_10_profitable_lots",
+      "file": "outputs\\results\\q42_worst_10_profitable_lots.csv",
+      "rows": 10
+    },
+    {
+      "step": 43,
+      "name": "rainfall_seasonality",
+      "file": "outputs\\results\\q43_rainfall_seasonality.csv",
+      "rows": 12
+    },
+    {
+      "step": 44,
+      "name": "expense_to_revenue_ratio",
+      "file": "outputs\\results\\q44_expense_to_revenue_ratio.csv",
+      "rows": 3
+    },
+    {
+      "step": 45,
+      "name": "farm_size_vs_profit",
+      "file": "outputs\\results\\q45_farm_size_vs_profit.csv",
+      "rows": 30
+    },
+    {
+      "step": 46,
+      "name": "dq_null_invalid",
+      "file": "outputs\\results\\q46_dq_null_invalid.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "dq_orphan_keys",
+      "file": "outputs\\results\\q47_dq_orphan_keys.csv",
+      "rows": 1
+    },
+    {
+      "step": 48,
+      "name": "kpi_control_totals",
+      "file": "outputs\\results\\q48_kpi_control_totals.csv",
+      "rows": 1
+    }
+  ]
+}

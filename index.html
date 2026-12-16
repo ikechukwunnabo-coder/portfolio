@@ -1,0 +1,502 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Central index for the Data Analyst and FP&A portfolio: five projects across retail, hospitality, education and professional services.">
+<meta name="theme-color" content="#f6f5f0">
+<title>Portfolio Index â€” Data Analytics &amp; FP&amp;A</title>
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-main">
+      <h1 id="hero-title">Sixteen projects,<br>one method.</h1>
+      <p class="lede">Each phase takes messy data through the same loop: audit, clean, reconcile, model and recommend. Open any phase below, or follow the roadmap from start to finish.</p>
+      <p class="hero-note">Retail, hospitality, education, professional services and real estate. SQL, Excel, Power BI and Python.</p>
+      <div class="hero-actions" aria-label="Primary actions">
+        <a class="btn btn--primary" href="ROADMAP.html">Read the roadmap</a>
+        <a class="btn btn--secondary" href="phase-4-portfolio/docs/CV_BULLETS.md" download="CV-Bullets.md">Download CV / Resume</a>
+      </div>
+    </div>
+
+    <nav class="contents" aria-label="Project contents">
+      <p class="contents-title">Contents</p>
+      <ol>
+        <li><a href="#phase-1"><span class="contents-num">01</span><span>RetailPro, SQL analytics</span></a></li>
+        <li><a href="#phase-2"><span class="contents-num">02</span><span>EcoAdventure, Excel reporting</span></a></li>
+        <li><a href="#phase-3"><span class="contents-num">03</span><span>Northern Skills, Power BI</span></a></li>
+        <li><a href="#phase-4"><span class="contents-num">04</span><span>Presentation pack</span></a></li>
+        <li><a href="#phase-5"><span class="contents-num">05</span><span>Meridian, FP&amp;A model</span></a></li>
+        <li><a href="#phase-6"><span class="contents-num">06</span><span>RealEstate, sales analytics</span></a></li>
+        <li><a href="#phase-7"><span class="contents-num">07</span><span>FinanceAnalytics, P&amp;L &amp; cash</span></a></li>
+        <li><a href="#phase-8"><span class="contents-num">08</span><span>OilGasAnalytics, production &amp; downtime</span></a></li>
+        <li><a href="#phase-9"><span class="contents-num">09</span><span>HealthcareAnalytics, admissions &amp; pharmacy</span></a></li>
+      </ol>
+      <p class="contents-note">All data is synthetic. Every figure is reproducible from the scripts in each phase.</p>
+    </nav>
+  </section>
+
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <div class="filterbar">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects by tool">
+        <button type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">9</span></button>
+        <button type="button" data-filter="sql" aria-pressed="false">SQL <span class="filter-count">6</span></button>
+        <button type="button" data-filter="excel" aria-pressed="false">Excel <span class="filter-count">7</span></button>
+        <button type="button" data-filter="powerbi" aria-pressed="false">Power BI <span class="filter-count">2</span></button>
+        <button type="button" data-filter="fpna" aria-pressed="false">FP&amp;A <span class="filter-count">1</span></button>
+        <button type="button" data-filter="career" aria-pressed="false">Career <span class="filter-count">1</span></button>
+      </div>
+      <p class="count" aria-live="polite"><span id="visible-count">6</span> shown</p>
+    </div>
+
+    <article class="entry" id="phase-1" data-tools="sql excel">
+      <div class="folio" aria-hidden="true">01</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Retail</p>
+            <h3><a href="phase-1-sql-retail/DASHBOARD.html">RetailPro: sales and profitability</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-1-sql-retail/DASHBOARD.html">Open dashboard</a>
+        </div>
+        <p class="entry-desc">Rebuilt 33,951 raw order lines into a trusted reporting layer and 48 analyses covering revenue, margin, customers, returns and discounting.</p>
+        <dl class="metrics">
+          <div><dt>Net revenue</dt><dd>â‚¦11.75bn</dd></div>
+          <div><dt>Gross profit</dt><dd>â‚¦2.78bn</dd></div>
+          <div><dt>Analyses</dt><dd>48</dd></div>
+        </dl>
+        <p class="stack">SQL, Python, Plotly, Excel</p>
+        <ul class="links" aria-label="RetailPro deliverables">
+          <li><a href="phase-1-sql-retail/REPORT.html">48-step report</a></li>
+          <li><a href="phase-1-sql-retail/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-1-sql-retail/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-1-sql-retail/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-2" data-tools="excel">
+      <div class="folio" aria-hidden="true">02</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Hospitality</p>
+            <h3><a href="phase-2-excel-hospitality/excel/EcoAdventure_Report.xlsx">EcoAdventure: revenue and occupancy</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-2-excel-hospitality/excel/EcoAdventure_Report.xlsx">Open workbook</a>
+        </div>
+        <p class="entry-desc">Cleaned 1,015 bookings to 1,000 and built a 15-sheet Excel reporting pack with pivots, native charts and an interactive dashboard.</p>
+        <dl class="metrics">
+          <div><dt>Revenue</dt><dd>â‚¦566.6m</dd></div>
+          <div><dt>Occupancy</dt><dd>31.3%</dd></div>
+          <div><dt>Bookings</dt><dd>1,000</dd></div>
+        </dl>
+        <p class="stack">Excel, Power Query, pivots, native charts</p>
+        <ul class="links" aria-label="EcoAdventure deliverables">
+          <li><a href="phase-2-excel-hospitality/README.md">Case study</a></li>
+          <li><a href="phase-2-excel-hospitality/data/DATA_DICTIONARY.md">Data dictionary</a></li>
+          <li><a href="phase-2-excel-hospitality/excel/EcoAdventure_Report.xlsx">Workbook</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-3" data-tools="powerbi">
+      <div class="folio" aria-hidden="true">03</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Education</p>
+            <h3><a href="phase-3-powerbi-training/powerbi/dashboard_mockup.png">Northern Skills: learner analytics</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-3-powerbi-training/powerbi/dashboard_mockup.png">See the report layout</a>
+        </div>
+        <p class="entry-desc">Modelled a star schema and a 25+ measure DAX library for enrolment, attendance, assessment and fee collection. The report is rebuildable from the guide; no proprietary .pbix is shipped.</p>
+        <dl class="metrics">
+          <div><dt>Enrolments</dt><dd>2,500</dd></div>
+          <div><dt>Completion</dt><dd>54.8%</dd></div>
+          <div><dt>Fee collection</dt><dd>74.6%</dd></div>
+        </dl>
+        <p class="stack">Power BI, DAX, Power Query, star schema</p>
+        <ul class="links" aria-label="Northern Skills deliverables">
+          <li><a href="phase-3-powerbi-training/powerbi/star_schema.png">Model diagram</a></li>
+          <li><a href="phase-3-powerbi-training/powerbi/DAX_LIBRARY.md">DAX library</a></li>
+          <li><a href="phase-3-powerbi-training/powerbi/BUILD_GUIDE.md">Build guide</a></li>
+          <li><a href="phase-3-powerbi-training/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-4" data-tools="career">
+      <div class="folio" aria-hidden="true">04</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Presentation</p>
+            <h3><a href="phase-4-portfolio/index.html">Portfolio presentation pack</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-4-portfolio/index.html">Open the pack</a>
+        </div>
+        <p class="entry-desc">Turns the technical work into a hireable story: one-page case studies, quantified CV bullets, LinkedIn copy and a five-minute interview demo.</p>
+        <dl class="metrics">
+          <div><dt>Case studies</dt><dd>3</dd></div>
+          <div><dt>Career assets</dt><dd>4</dd></div>
+          <div><dt>Demo</dt><dd>5 min</dd></div>
+        </dl>
+        <p class="stack">Case studies, CV, LinkedIn, demo script</p>
+        <ul class="links" aria-label="Presentation pack deliverables">
+          <li><a href="phase-4-portfolio/docs/CASE_STUDY_PHASE1.pdf">Retail case study</a></li>
+          <li><a href="phase-4-portfolio/docs/CASE_STUDY_PHASE2.pdf">Hospitality case study</a></li>
+          <li><a href="phase-4-portfolio/docs/CASE_STUDY_PHASE3.pdf">Education case study</a></li>
+          <li><a href="phase-4-portfolio/docs/CV_BULLETS.md">CV bullets</a></li>
+          <li><a href="phase-4-portfolio/docs/LINKEDIN_PROFILE.md">LinkedIn copy</a></li>
+          <li><a href="phase-4-portfolio/docs/DEMO_SCRIPT.md">Demo script</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry entry--flagship" id="phase-5" data-tools="sql excel powerbi fpna">
+      <div class="folio" aria-hidden="true">05</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Professional services <span class="badge badge--flagship">â˜… FLAGSHIP PROJECT</span></p>
+            <h3><a href="phase-5-financial-modelling/reports/EXECUTIVE_RECOMMENDATIONS.html">Meridian Advisory: FP&amp;A model and 2026 plan</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-5-financial-modelling/reports/EXECUTIVE_RECOMMENDATIONS.html">Read the board memo</a>
+        </div>
+        <p class="entry-desc">A full finance stack: cleaned financial data mart, 16-sheet Excel model, 12-table Power BI schema, three-scenario 2026 forecast and a quantified investment case.</p>
+        <dl class="metrics">
+          <div><dt>Revenue 2025</dt><dd>â‚¦2.66bn</dd></div>
+          <div><dt>Gross margin</dt><dd>32.3%</dd></div>
+          <div><dt>NPV at 18%</dt><dd>+â‚¦44.4m</dd></div>
+        </dl>
+        <p class="stack">SQL, Excel, Power BI, Python, financial modelling</p>
+        <p class="flag">Flagship project: the board memo turns the model into seven decisions and a 90-day plan.</p>
+        <ul class="links" aria-label="Meridian deliverables">
+          <li><a href="phase-5-financial-modelling/reports/EXECUTIVE_RECOMMENDATIONS.pdf">Memo PDF</a></li>
+          <li><a href="phase-5-financial-modelling/reports/MARKET_COMPETITOR_RESEARCH.html">Market study</a></li>
+          <li><a href="phase-5-financial-modelling/excel/Financial_Model.xlsx">Excel model</a></li>
+          <li><a href="phase-5-financial-modelling/powerbi/BUILD_GUIDE.md">Power BI guide</a></li>
+          <li><a href="phase-5-financial-modelling/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-6" data-tools="sql excel">
+      <div class="folio" aria-hidden="true">06</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Real estate</p>
+            <h3><a href="phase-6-real-estate/REPORT.html">RealEstate: 48-step sales &amp; profitability analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-6-real-estate/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Exported the local SQL Server RealEstateAnalytics model into a reproducible analysis pack: listing pipeline, pricing, agent/neighborhood performance, and profit after transaction and allocated property costs across 48 business questions.</p>
+        <dl class="metrics">
+          <div><dt>Total revenue</dt><dd>$182.12m</dd></div>
+          <div><dt>Gross profit</dt><dd>$164.32m</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Real estate deliverables">
+          <li><a href="phase-6-real-estate/REPORT.html">48-step report</a></li>
+          <li><a href="phase-6-real-estate/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-6-real-estate/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-6-real-estate/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-6-real-estate/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-7" data-tools="sql excel">
+      <div class="folio" aria-hidden="true">07</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Finance</p>
+            <h3><a href="phase-7-finance/REPORT.html">FinanceAnalytics: 48-step P&amp;L, cash &amp; AR/AP analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-7-finance/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Exported the local SQL Server FinanceAnalytics model into a reproducible analysis pack: revenue/expense/net income, cash movement, AR/AP aging, budget variance, and GL reconciliation controls across 48 business questions.</p>
+        <dl class="metrics">
+          <div><dt>Revenue</dt><dd>$18.65m</dd></div>
+          <div><dt>Net income</dt><dd>-$5.12m</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Finance deliverables">
+          <li><a href="phase-7-finance/REPORT.html">48-step report</a></li>
+          <li><a href="phase-7-finance/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-7-finance/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-7-finance/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-7-finance/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-8" data-tools="sql excel">
+      <div class="folio" aria-hidden="true">08</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Oil, Gas & Energy</p>
+            <h3><a href="phase-8-oil-gas/REPORT.html">OilGasAnalytics: 48-step production, downtime &amp; cost analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-8-oil-gas/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step OilGasAnalytics audit covering oil/gas production, downtime causes and bad actors, maintenance spend, operating/energy cost, and unit economics. Includes control totals and DQ checks over the exported SQL Server practice model.</p>
+        <dl class="metrics">
+          <div><dt>Production</dt><dd>5.51m BOE</dd></div>
+          <div><dt>Downtime cost</dt><dd>$20.21m</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Oil and gas deliverables">
+          <li><a href="phase-8-oil-gas/REPORT.html">48-step report</a></li>
+          <li><a href="phase-8-oil-gas/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-8-oil-gas/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-8-oil-gas/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-8-oil-gas/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-9" data-tools="sql excel">
+      <div class="folio" aria-hidden="true">09</div>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Healthcare</p>
+            <h3><a href="phase-9-healthcare/REPORT.html">HealthcareAnalytics: 48-step admissions, wait-time &amp; pharmacy analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-9-healthcare/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step HealthcareAnalytics audit covering admissions demand, bed-capacity pressure, treatment costs, patient waiting times, outcomes/readmissions, and pharmacy stockouts/inventory signals from the local SQL Server practice model.</p>
+        <dl class="metrics">
+          <div><dt>Admissions</dt><dd>3,500</dd></div>
+          <div><dt>Avg wait</dt><dd>104 min</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Healthcare deliverables">
+          <li><a href="phase-9-healthcare/REPORT.html">48-step report</a></li>
+          <li><a href="phase-9-healthcare/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-9-healthcare/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-9-healthcare/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-9-healthcare/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+    <article class="entry" id="phase-10">
+      <p class="entry-no">10</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Logistics</p>
+            <h3><a href="phase-10-logistics/REPORT.html">LogisticsAnalytics: 48-step delivery, fleet &amp; warehouse analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-10-logistics/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step logistics/supply-chain audit covering delivery performance, fuel and operating costs, fleet utilisation, warehouse operations, route efficiency, and DQ controls from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Deliveries</dt><dd>12,000</dd></div>
+          <div><dt>On-time</dt><dd>52.33%</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Logistics deliverables">
+          <li><a href="phase-10-logistics/REPORT.html">48-step report</a></li>
+          <li><a href="phase-10-logistics/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-10-logistics/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-10-logistics/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-10-logistics/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-11">
+      <p class="entry-no">11</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Telecom</p>
+            <h3><a href="phase-11-telecom/REPORT.html">TelecomAnalytics: 48-step subscriber, network &amp; churn analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-11-telecom/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step telecom audit covering subscriber revenue/ARPU, data usage, network availability/latency, support burden, and churn-risk signals from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Revenue</dt><dd>$4.35m</dd></div>
+          <div><dt>Churn rate</dt><dd>3.43%</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Telecom deliverables">
+          <li><a href="phase-11-telecom/REPORT.html">48-step report</a></li>
+          <li><a href="phase-11-telecom/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-11-telecom/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-11-telecom/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-11-telecom/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-12">
+      <p class="entry-no">12</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Education</p>
+            <h3><a href="phase-12-education/REPORT.html">EducationAnalytics: 48-step enrolment, performance &amp; fee analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-12-education/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step education audit covering student enrolment, attendance, academic performance, fee collection, and teacher effectiveness from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Students</dt><dd>900</dd></div>
+          <div><dt>Attendance</dt><dd>87.40%</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Education deliverables">
+          <li><a href="phase-12-education/REPORT.html">48-step report</a></li>
+          <li><a href="phase-12-education/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-12-education/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-12-education/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-12-education/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-13">
+      <p class="entry-no">13</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Agriculture</p>
+            <h3><a href="phase-13-agriculture/REPORT.html">AgricultureAnalytics: 48-step yield, cost &amp; commodity analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-13-agriculture/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step agriculture audit covering crop yields, farm expenditure, commodity prices, weather patterns, and distribution/profitability from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Revenue</dt><dd>$1.65m</dd></div>
+          <div><dt>Gross profit</dt><dd>$892.0k</dd></div>
+          <div><dt>DQ issues</dt><dd>0</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Agriculture deliverables">
+          <li><a href="phase-13-agriculture/REPORT.html">48-step report</a></li>
+          <li><a href="phase-13-agriculture/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-13-agriculture/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-13-agriculture/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-13-agriculture/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-14">
+      <p class="entry-no">14</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Marketing &amp; Customer Intelligence</p>
+            <h3><a href="phase-14-marketing/REPORT.html">MarketingAnalytics: 48-step spend, campaign ROI &amp; CLV analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-14-marketing/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step marketing audit covering advertising spend, campaign conversion, customer acquisition, retention, cohorts, and lifetime value from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Revenue</dt><dd>$1.08m</dd></div>
+          <div><dt>Blended ROAS</dt><dd>3.14</dd></div>
+          <div><dt>Retention</dt><dd>92.9%</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Marketing deliverables">
+          <li><a href="phase-14-marketing/REPORT.html">48-step report</a></li>
+          <li><a href="phase-14-marketing/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-14-marketing/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-14-marketing/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-14-marketing/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-15">
+      <p class="entry-no">15</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Human Resources &amp; Workforce</p>
+            <h3><a href="phase-15-hr/REPORT.html">HRAnalytics: 48-step recruitment, attrition &amp; workforce cost analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-15-hr/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step HR audit covering headcount, recruitment funnel and time to hire, attrition drivers and tenure, attendance and absence, productivity, payroll and workforce composition from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Active headcount</dt><dd>514</dd></div>
+          <div><dt>Attrition (2-yr)</dt><dd>40.2%</dd></div>
+          <div><dt>Attendance</dt><dd>90.8%</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="HR deliverables">
+          <li><a href="phase-15-hr/REPORT.html">48-step report</a></li>
+          <li><a href="phase-15-hr/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-15-hr/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-15-hr/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-15-hr/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="phase-16">
+      <p class="entry-no">16</p>
+      <div class="entry-body">
+        <div class="entry-head">
+          <div>
+            <p class="entry-kicker">Government &amp; Public Sector</p>
+            <h3><a href="phase-16-government/REPORT.html">GovtAnalytics: 48-step budget, revenue &amp; service delivery analysis</a></h3>
+          </div>
+          <a class="btn btn--primary entry-action" href="phase-16-government/REPORT.html">Open 48-step report</a>
+        </div>
+        <p class="entry-desc">Built a 48-step public-sector audit covering budget release and utilisation, revenue collection by source and region, expenditure and fiscal balance, population and dependency, and service demand, coverage and cost from a synthetic local practice model.</p>
+        <dl class="metrics">
+          <div><dt>Budget</dt><dd>$10.98b</dd></div>
+          <div><dt>Collection efficiency</dt><dd>82.7%</dd></div>
+          <div><dt>Services resolved</dt><dd>4.23m</dd></div>
+        </dl>
+        <p class="stack">SQL Server, Python, pandas, matplotlib, Excel</p>
+        <ul class="links" aria-label="Government deliverables">
+          <li><a href="phase-16-government/REPORT.html">48-step report</a></li>
+          <li><a href="phase-16-government/DASHBOARD.html">Dashboard</a></li>
+          <li><a href="phase-16-government/REPORT.pdf">Report PDF</a></li>
+          <li><a href="phase-16-government/DASHBOARD.xlsx">Excel dashboard</a></li>
+          <li><a href="phase-16-government/README.md">Case study</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>Sixteen projects, one repeatable method. Data is synthetic/practice data and every figure reconciles to the committed scripts.</p>
+    <nav aria-label="Footer links">
+      <a href="ROADMAP.html">Roadmap</a>
+      <a href="ROADMAP.pdf">Roadmap PDF</a>
+      <a href="phase-5-financial-modelling/reports/MARKET_COMPETITOR_RESEARCH.html">Market study</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

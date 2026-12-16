@@ -1,0 +1,9 @@
+DepartmentName,BedCapacity,AvgMonthlyBedDays,AvgUtilizationPct
+Emergency,40,171.69,14.11
+Orthopedics,30,106.5,11.66
+Maternity,28,84.31,9.9
+Cardiology,30,89.0,9.77
+Oncology,25,71.5,9.43
+Pediatrics,35,98.88,9.29
+Surgery,50,118.06,7.77
+General Medicine,60,130.88,7.18

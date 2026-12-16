@@ -1,0 +1,6 @@
+PlanID,PlanName,MonthlyFeeUsd,DataAllowanceGb,VoiceMins,SMS
+1,Basic,15,10,200,500
+2,Standard,30,30,500,1000
+3,Premium,55,80,1500,2000
+4,Unlimited,80,200,3000,4000
+5,Business,120,300,5000,6000

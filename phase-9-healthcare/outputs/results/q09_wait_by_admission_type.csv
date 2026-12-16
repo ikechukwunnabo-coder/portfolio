@@ -1,0 +1,4 @@
+AdmissionType,Admissions,AvgWaitMinutes,AvgLOS
+Emergency,1506,129.05,3.95
+Urgent,737,107.33,4.08
+Elective,1257,91.39,3.96

@@ -1,0 +1,13 @@
+AdmissionType,TriageLevel,Admissions,AvgWaitMinutes,LongWaitAdmissions
+Emergency,Low,368,187.13,329
+Urgent,Low,189,154.84,157
+Elective,Low,323,144.15,229
+Emergency,Medium,608,134.25,341
+Urgent,Medium,297,115.51,120
+Elective,Medium,490,98.69,108
+Emergency,High,368,89.29,70
+Urgent,High,179,69.7,3
+Emergency,Critical,162,67.9,12
+Elective,High,294,54.29,1
+Urgent,Critical,72,42.47,0
+Elective,Critical,150,26.66,0

@@ -1,0 +1,9 @@
+WarehouseID,WarehouseName,Region,City,CapacityPallets
+1,WH-NEW-01,Northeast,New York,15270
+2,WH-BOS-02,Northeast,Boston,8860
+3,WH-CHI-03,Midwest,Chicago,13390
+4,WH-DAL-04,South,Dallas,13191
+5,WH-ATL-05,South,Atlanta,19964
+6,WH-LOS-06,West,Los Angeles,19284
+7,WH-SEA-07,West,Seattle,13734
+8,WH-COL-08,Midwest,Columbus,14265

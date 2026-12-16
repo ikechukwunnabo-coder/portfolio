@@ -1,0 +1,16 @@
+AccountName,DepartmentName,PeriodStart,Budget,Actual,OverBudget
+Rent Expense,Sales,2024-04-01,26500.0,42875.0,16375.0
+Cost of Goods Sold,Operations,2024-05-01,28000.0,43250.0,15250.0
+Salaries Expense,Operations,2024-09-01,28000.0,43000.0,15000.0
+Rent Expense,Finance,2024-09-01,29500.0,44125.0,14625.0
+Rent Expense,Sales,2024-07-01,26500.0,39875.0,13375.0
+Rent Expense,Finance,2024-03-01,29500.0,42750.0,13250.0
+Cost of Goods Sold,Operations,2024-07-01,28000.0,41000.0,13000.0
+Rent Expense,Sales,2024-09-01,26500.0,39375.0,12875.0
+Rent Expense,Sales,2024-01-01,26500.0,39375.0,12875.0
+Cost of Goods Sold,Operations,2024-01-01,28000.0,40500.0,12500.0
+Cost of Goods Sold,Marketing,2024-05-01,31000.0,43000.0,12000.0
+Rent Expense,Sales,2024-10-01,26500.0,38375.0,11875.0
+Salaries Expense,Operations,2024-12-01,28000.0,39750.0,11750.0
+Salaries Expense,Operations,2024-05-01,28000.0,39250.0,11250.0
+Cost of Goods Sold,Marketing,2024-08-01,31000.0,42250.0,11250.0

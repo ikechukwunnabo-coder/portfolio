@@ -1,0 +1,4 @@
+PaymentMethod,Payments,Amount
+ACH,166,1608625.0
+Card,125,624250.0
+Wire,125,621281.25

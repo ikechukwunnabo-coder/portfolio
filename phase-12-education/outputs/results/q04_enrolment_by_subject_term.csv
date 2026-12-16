@@ -1,0 +1,61 @@
+Department,SubjectName,Term,Enrollments
+Social Science,Accounting,2024-T1,291
+Humanities,English,2024-T1,290
+Humanities,Government,2024-T1,286
+STEM,Chemistry,2024-T1,280
+STEM,Biology,2024-T1,275
+STEM,Physics,2024-T1,272
+Humanities,Literature,2024-T1,271
+STEM,Computer Science,2024-T1,267
+STEM,Mathematics,2024-T1,265
+Social Science,Economics,2024-T1,261
+STEM,Biology,2024-T2,292
+STEM,Chemistry,2024-T2,291
+STEM,Mathematics,2024-T2,280
+Humanities,Government,2024-T2,276
+Social Science,Economics,2024-T2,273
+Social Science,Accounting,2024-T2,270
+Humanities,English,2024-T2,265
+STEM,Physics,2024-T2,264
+STEM,Computer Science,2024-T2,263
+Humanities,Literature,2024-T2,260
+STEM,Biology,2024-T3,298
+Humanities,Literature,2024-T3,295
+Humanities,Government,2024-T3,287
+Social Science,Accounting,2024-T3,278
+STEM,Computer Science,2024-T3,277
+STEM,Chemistry,2024-T3,272
+STEM,Physics,2024-T3,272
+Humanities,English,2024-T3,271
+STEM,Mathematics,2024-T3,270
+Social Science,Economics,2024-T3,266
+STEM,Biology,2025-T1,293
+STEM,Mathematics,2025-T1,285
+Social Science,Economics,2025-T1,284
+Humanities,Literature,2025-T1,279
+Humanities,Government,2025-T1,276
+Social Science,Accounting,2025-T1,276
+STEM,Computer Science,2025-T1,275
+STEM,Physics,2025-T1,275
+STEM,Chemistry,2025-T1,271
+Humanities,English,2025-T1,257
+Social Science,Economics,2025-T2,294
+STEM,Computer Science,2025-T2,285
+STEM,Chemistry,2025-T2,283
+STEM,Physics,2025-T2,274
+Social Science,Accounting,2025-T2,274
+Humanities,Literature,2025-T2,273
+Humanities,English,2025-T2,272
+STEM,Biology,2025-T2,268
+Humanities,Government,2025-T2,264
+STEM,Mathematics,2025-T2,262
+Social Science,Economics,2025-T3,293
+STEM,Biology,2025-T3,292
+Humanities,Literature,2025-T3,277
+STEM,Computer Science,2025-T3,275
+Social Science,Accounting,2025-T3,271
+Humanities,Government,2025-T3,270
+STEM,Chemistry,2025-T3,267
+STEM,Physics,2025-T3,264
+Humanities,English,2025-T3,256
+STEM,Mathematics,2025-T3,253

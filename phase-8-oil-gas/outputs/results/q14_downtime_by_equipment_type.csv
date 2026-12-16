@@ -1,0 +1,5 @@
+EquipmentType,Events,DowntimeHours,CostImpactUsd
+Compressor,440,4879.2,2839635.2
+Pump,436,4789.2,2718410.4
+Separator,263,2936.2,1685538.0
+Generator,261,2769.4,1568722.8

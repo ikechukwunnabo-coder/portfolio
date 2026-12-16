@@ -1,0 +1,9 @@
+CheckName,IssueCount
+Listings invalid price,0
+Sales invalid price,0
+Close before contract,0
+Contract before listing,0
+Sold missing DOM,0
+Negative transaction cost,0
+Duplicate listing IDs,0
+Duplicate sale IDs,0

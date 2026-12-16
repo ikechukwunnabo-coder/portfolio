@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Meridian — Market & Competitor Research</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="market-competitor-research">Market &amp; Competitor Research</h1>
+<h2 id="nigerian-professional-services-20252026">Nigerian Professional Services, 2025–2026</h2>
+<p><strong>Prepared for:</strong> Meridian Advisory Partners — Board and Executive Committee
+<strong>Prepared by:</strong> Data &amp; Analytics, Meridian Advisory Partners
+<strong>Date:</strong> December 2025
+<strong>Classification:</strong> Internal — decision support</p>
+<blockquote>
+<p><strong>Data note.</strong> This report uses the Phase 5 illustrative dataset built for the
+Meridian FP&amp;A case. Market sizes, growth rates, competitor shares and pricing
+indices are synthetic but internally consistent, and reconcile exactly to
+<code>outputs/summary.json</code> and <code>powerbi/summary.json</code>. They are suitable for
+demonstrating method and decision logic — not for external citation.</p>
+</blockquote>
+<hr />
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<ul>
+<li>The addressable market is <strong>₦44.9bn</strong> in 2025 and is growing at a
+  revenue-weighted <strong>12.7%</strong>. Meridian holds <strong>5.9%</strong> (₦2.66bn), ranking <strong>4th</strong>
+  of eight tracked firms.</li>
+<li>The market is <strong>unconcentrated</strong> (HHI 288). No firm exceeds 8.1%, so share is
+  winnable through focused execution rather than scale alone.</li>
+<li>Growth is concentrated in <strong>Data &amp; Analytics (18%)</strong> and <strong>Digital
+  Transformation (16%)</strong> — the two lines where Meridian already earns its best
+  margins (35.8% and 35.3%).</li>
+<li>Meridian's weakest position is <strong>Strategy</strong>: a large ₦9.5bn pool growing only
+  9%, where Meridian holds just <strong>3.6%</strong> and earns its lowest margin (30.5%).</li>
+<li><strong>Operations</strong> is Meridian's strongest share (7.9%) but the slowest-growing
+  pool (8%) — a cash cow to defend, not a growth engine.</li>
+<li>At a pricing index of <strong>100</strong>, Meridian sits mid-market; premium peers price at
+  112–118. There is headroom to price specialised work up without leaving the
+  market.</li>
+<li><strong>Strategic implication:</strong> play where growth and margin coincide (Data,
+  Digital), defend Operations, and be selective in Strategy. Do not chase share
+  for its own sake in a slow, low-margin pool.</li>
+</ul>
+<hr />
+<h2 id="2-scope-and-method">2. Scope and method</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geography</td>
+<td>Nigeria (Lagos, Abuja, Port Harcourt, Remote, International delivery)</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Strategy, Operations, Risk &amp; Compliance, Digital Transformation, Data &amp; Analytics, Managed Services</td>
+</tr>
+<tr>
+<td>Base year</td>
+<td>2025 actuals; 2026 growth outlook</td>
+</tr>
+<tr>
+<td>Market size</td>
+<td>Bottom-up service-line pools, summed to TAM</td>
+</tr>
+<tr>
+<td>Share</td>
+<td>Our 2025 revenue ÷ service-line market size</td>
+</tr>
+<tr>
+<td>Concentration</td>
+<td>Herfindahl–Hirschman Index (HHI) on tracked competitor shares</td>
+</tr>
+<tr>
+<td>Competitor set</td>
+<td>Seven named peers plus Meridian (eight tracked firms)</td>
+</tr>
+</tbody>
+</table>
+<p>The market model is deliberately transparent: every figure in this report is a
+column in <code>outputs/results/market_share.csv</code>,
+<code>outputs/results/competitor_benchmark.csv</code> or <code>outputs/summary.json</code>. Where a
+judgement is qualitative (positioning, strengths, weaknesses) it is labelled as
+such.</p>
+<hr />
+<h2 id="3-market-size-and-growth">3. Market size and growth</h2>
+<table>
+<thead>
+<tr>
+<th>Service line</th>
+<th style="text-align: right;">Market 2025 (₦m)</th>
+<th style="text-align: right;">Growth</th>
+<th style="text-align: right;">Meridian revenue 2025 (₦m)</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">Margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td style="text-align: right;">9,500</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">339.1</td>
+<td style="text-align: right;">3.57%</td>
+<td style="text-align: right;">30.5%</td>
+</tr>
+<tr>
+<td>Digital Transformation</td>
+<td style="text-align: right;">8,900</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">570.8</td>
+<td style="text-align: right;">6.41%</td>
+<td style="text-align: right;">35.3%</td>
+</tr>
+<tr>
+<td>Data &amp; Analytics</td>
+<td style="text-align: right;">7,800</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">432.0</td>
+<td style="text-align: right;">5.54%</td>
+<td style="text-align: right;">35.8%</td>
+</tr>
+<tr>
+<td>Managed Services</td>
+<td style="text-align: right;">7,100</td>
+<td style="text-align: right;">13%</td>
+<td style="text-align: right;">442.9</td>
+<td style="text-align: right;">6.24%</td>
+<td style="text-align: right;">34.2%</td>
+</tr>
+<tr>
+<td>Risk &amp; Compliance</td>
+<td style="text-align: right;">6,200</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">451.8</td>
+<td style="text-align: right;">7.29%</td>
+<td style="text-align: right;">33.0%</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td style="text-align: right;">5,400</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">426.5</td>
+<td style="text-align: right;">7.90%</td>
+<td style="text-align: right;">32.3%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>44,900</strong></td>
+<td style="text-align: right;"><strong>12.74%</strong></td>
+<td style="text-align: right;"><strong>2,663.1</strong></td>
+<td style="text-align: right;"><strong>5.93%</strong></td>
+<td style="text-align: right;"><strong>32.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the table says</strong></p>
+<ol>
+<li><strong>Strategy is the largest pool but the slowest and least profitable for us.</strong>
+   It accounts for 21% of TAM but only 12.7% of our revenue and our lowest margin.</li>
+<li><strong>Data &amp; Analytics is the fastest-growing pool (18%)</strong> and our highest-margin
+   line (35.8%) — but we hold only 5.5%. This is the clearest mismatch between
+   market growth and our footprint.</li>
+<li><strong>Operations is our best share (7.9%) in the slowest pool (8%).</strong> It funds the
+   firm but will not create growth.</li>
+<li><strong>Digital Transformation is the second-fastest pool (16%) and our largest
+   revenue line (₦570.8m)</strong> at a healthy 35.3% margin — protect and extend.</li>
+</ol>
+<hr />
+<h2 id="4-demand-drivers">4. Demand drivers</h2>
+<p>These are the demand narratives consistent with the growth rates in the dataset.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Lines most exposed</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital and AI transformation programmes</td>
+<td>Digital Transformation, Data &amp; Analytics</td>
+<td>Fastest pools; requires engineering and data talent</td>
+</tr>
+<tr>
+<td>Regulatory change and compliance reporting</td>
+<td>Risk &amp; Compliance</td>
+<td>Steady 11% growth; sticky, recurring work</td>
+</tr>
+<tr>
+<td>Cost optimisation and shared services</td>
+<td>Operations, Managed Services</td>
+<td>Slower growth; price-sensitive, volume-led</td>
+</tr>
+<tr>
+<td>Board-level strategy refresh</td>
+<td>Strategy</td>
+<td>Large but cyclical; discretionary spend</td>
+</tr>
+<tr>
+<td>Outsourced analytics and managed platforms</td>
+<td>Data &amp; Analytics, Managed Services</td>
+<td>Recurring revenue; improves revenue quality</td>
+</tr>
+</tbody>
+</table>
+<p>The data supports a simple read: <strong>discretionary, premium work (Strategy) is
+growing slowest; embedded, technical work (Data, Digital, Risk) is growing
+fastest.</strong> Meridian's delivery mix should follow demand, not history.</p>
+<hr />
+<h2 id="5-competitive-landscape">5. Competitive landscape</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Firm</th>
+<th style="text-align: right;">Share</th>
+<th style="text-align: right;">Pricing index</th>
+<th>Positioning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Apex Consulting</td>
+<td style="text-align: right;">8.10%</td>
+<td style="text-align: right;">112</td>
+<td>Premium strategy</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Global Matrix</td>
+<td style="text-align: right;">7.60%</td>
+<td style="text-align: right;">118</td>
+<td>Full service, global playbook</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>BlueRidge Advisory</td>
+<td style="text-align: right;">6.40%</td>
+<td style="text-align: right;">98</td>
+<td>Mid-market value</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>4</strong></td>
+<td><strong>Meridian Advisory Partners</strong></td>
+<td style="text-align: right;"><strong>5.93%</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+<td><strong>Boutique advisory</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Crest Partners</td>
+<td style="text-align: right;">5.70%</td>
+<td style="text-align: right;">105</td>
+<td>Risk &amp; compliance</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Delta Metrics</td>
+<td style="text-align: right;">4.90%</td>
+<td style="text-align: right;">91</td>
+<td>Productised analytics</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>EastGate Consulting</td>
+<td style="text-align: right;">4.20%</td>
+<td style="text-align: right;">88</td>
+<td>Operations, cost leadership</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Falcon Advisory</td>
+<td style="text-align: right;">3.80%</td>
+<td style="text-align: right;">102</td>
+<td>Digital transformation</td>
+</tr>
+</tbody>
+</table>
+<p>Tracked shares sum to 49.6%; the remaining 50.4% is fragmented long-tail supply.
+<strong>HHI = 288</strong>, well below the 1,500 "unconcentrated" threshold. Translation:
+there is no dominant incumbent to displace, and no firm can set price for the
+market. Differentiation, not scale, decides share.</p>
+<h3 id="positioning-map-qualitative">Positioning map (qualitative)</h3>
+<ul>
+<li><strong>Premium / high price:</strong> Global Matrix (118), Apex (112), Crest (105).</li>
+<li><strong>Mid-market:</strong> Meridian (100), Falcon (102), BlueRidge (98).</li>
+<li><strong>Value / low price:</strong> Delta (91), EastGate (88).</li>
+</ul>
+<p>Meridian is the only mid-priced firm whose stated strength is <strong>data and sector
+depth</strong>. That is a defensible niche: premium firms generalise, value firms
+compete on cost, and Delta productises analytics at the low end. Meridian can
+own <strong>bespoke, sector-specific analytics</strong> between Delta and Apex.</p>
+<hr />
+<h2 id="6-competitor-profiles">6. Competitor profiles</h2>
+<p><strong>Apex Consulting — 8.1%, price 112.</strong> Premium strategy house with brand and
+CXO access. Strength: relationships at the top. Weakness: high cost base limits
+mid-market work. <em>Threat:</em> competes for the same board-level strategy mandates.
+<em>Opening:</em> Apex is expensive and slow to deliver analytically; partner with or
+out-deliver on data.</p>
+<p><strong>Global Matrix — 7.6%, price 118.</strong> Full-service global firm with a standard
+playbook. Strength: global credibility. Weakness: less local flexibility.
+<em>Threat:</em> wins multi-country programmes. <em>Opening:</em> local responsiveness and
+faster turnaround.</p>
+<p><strong>BlueRidge Advisory — 6.4%, price 98.</strong> Mid-market value player with strong
+delivery. Weakness: thin digital bench. <em>Threat:</em> direct price competition in
+mid-market. <em>Opening:</em> superior data and digital capability at a similar price.</p>
+<p><strong>Meridian Advisory Partners — 5.9%, price 100.</strong> Boutique advisory with data,
+analytics and sector depth. Weakness: scale and brand reach. <em>Opportunity:</em>
+convert analytical depth into productised, recurring revenue.</p>
+<p><strong>Crest Partners — 5.7%, price 105.</strong> Risk and compliance specialist with
+regulatory depth. Weakness: slow innovation. <em>Threat:</em> owns compliance budgets.
+<em>Opening:</em> bundle risk analytics into digital transformation.</p>
+<p><strong>Delta Metrics — 4.9%, price 91.</strong> Productised analytics at the low end.
+Strength: repeatable products. Weakness: limited scale and customisation.
+<em>Threat:</em> undercuts on standard dashboards. <em>Opening:</em> bespoke, sector-specific
+models Delta cannot profitably customise.</p>
+<p><strong>EastGate Consulting — 4.2%, price 88.</strong> Operations cost leader. Weakness: low
+brand recall. <em>Threat:</em> price pressure in Operations. <em>Opening:</em> do not fight on
+price; differentiate on outcomes.</p>
+<p><strong>Falcon Advisory — 3.8%, price 102.</strong> Digital transformation with engineering
+talent. Weakness: weak sales coverage. <em>Threat:</em> competes for digital mandates.
+<em>Opening:</em> Falcon cannot cover the market; partner or take overflow.</p>
+<hr />
+<h2 id="7-meridians-position">7. Meridian's position</h2>
+<p><strong>Strengths</strong>
+- Top-quartile share in Operations (7.90%), Risk (7.29%) and Digital (6.41%).
+- Margin leadership in Data &amp; Analytics (35.8%) and Digital (35.3%).
+- Mid-market price point with a differentiated analytical story.</p>
+<p><strong>Weaknesses</strong>
+- Sub-scale in Strategy (3.57%) — the largest pool.
+- 5.9% overall share and 4th place; limited brand reach.
+- Share is spread thin across six lines rather than concentrated in a niche.</p>
+<p><strong>Whitespace</strong>
+- <strong>Data &amp; Analytics:</strong> fastest growth (18%), highest margin (35.8%), only 5.5%
+  share. The single best risk-adjusted growth pool.
+- <strong>Digital + Data bundle:</strong> adjacent, both growing 16–18%, both above-average
+  margin. A combined offer targets the same buyer with two capabilities.
+- <strong>Risk analytics:</strong> 11% growth, 7.3% share, sticky regulatory demand. Bundle
+  with data to defend against Crest.</p>
+<hr />
+<h2 id="8-where-to-play-how-to-win">8. Where to play, how to win</h2>
+<table>
+<thead>
+<tr>
+<th>Play</th>
+<th>Where</th>
+<th>How</th>
+<th>Why the data supports it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Win Data &amp; Analytics</strong></td>
+<td>Data (18% growth)</td>
+<td>Productised sector analytics, 2–3 repeatable offers</td>
+<td>Highest margin (35.8%) + fastest growth + low share (5.5%)</td>
+</tr>
+<tr>
+<td><strong>2. Extend Digital</strong></td>
+<td>Digital (16%)</td>
+<td>Bundle data engineering with transformation</td>
+<td>Largest revenue line, strong margin, fast market</td>
+</tr>
+<tr>
+<td><strong>3. Defend Operations</strong></td>
+<td>Operations (8%)</td>
+<td>Outcome-based pricing, automation</td>
+<td>Best share (7.9%) but slow growth; protect cash</td>
+</tr>
+<tr>
+<td><strong>4. Be selective in Strategy</strong></td>
+<td>Strategy (9%)</td>
+<td>Only pursue high-value, data-led strategy work</td>
+<td>Largest pool but weakest share and margin</td>
+</tr>
+<tr>
+<td><strong>5. Price specialised work up</strong></td>
+<td>All</td>
+<td>3–5% uplift on new/renewal in Data/Digital</td>
+<td>Price index 100 vs premium 112–118</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What not to do:</strong> compete with EastGate and Delta on price, or chase Strategy
+volume to close the share gap. Both destroy margin in pools that are growing
+below the market average.</p>
+<hr />
+<h2 id="9-risks-to-this-view">9. Risks to this view</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market data is illustrative and may not reflect true pools</td>
+<td>High (by design)</td>
+<td>Medium</td>
+<td>Replace with commissioned market study before external use</td>
+</tr>
+<tr>
+<td>Fast-growth pools attract premium entrants</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Move early; build productised IP and references</td>
+</tr>
+<tr>
+<td>Pricing uplift triggers client churn</td>
+<td>Medium</td>
+<td>High</td>
+<td>Segment by price sensitivity; pilot on new logos</td>
+</tr>
+<tr>
+<td>Talent scarcity in data/engineering</td>
+<td>High</td>
+<td>High</td>
+<td>Invest in capability (see investment case)</td>
+</tr>
+<tr>
+<td>Strategy decline accelerates</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Maintain a lean, senior strategy bench</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-kpis-to-monitor">10. KPIs to monitor</h2>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th style="text-align: right;">Current</th>
+<th style="text-align: right;">Target (2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall market share</td>
+<td style="text-align: right;">5.93%</td>
+<td style="text-align: right;">6.3%</td>
+</tr>
+<tr>
+<td>Data &amp; Analytics share</td>
+<td style="text-align: right;">5.54%</td>
+<td style="text-align: right;">6.5%</td>
+</tr>
+<tr>
+<td>Data &amp; Analytics revenue mix</td>
+<td style="text-align: right;">16.2%</td>
+<td style="text-align: right;">20.0%</td>
+</tr>
+<tr>
+<td>Strategy revenue mix</td>
+<td style="text-align: right;">12.7%</td>
+<td style="text-align: right;">≤12.0%</td>
+</tr>
+<tr>
+<td>Operations share</td>
+<td style="text-align: right;">7.90%</td>
+<td style="text-align: right;">Defend ≥7.5%</td>
+</tr>
+<tr>
+<td>Weighted market growth</td>
+<td style="text-align: right;">12.74%</td>
+<td style="text-align: right;">Track quarterly</td>
+</tr>
+<tr>
+<td>Pricing index</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">103</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-sources-and-assumptions">11. Sources and assumptions</h2>
+<ul>
+<li><strong>Market pools, growth rates, shares, pricing indices:</strong> Phase 5 synthetic
+  dataset (<code>data/market.csv</code>, <code>data/competitors.csv</code>), aggregated in
+  <code>outputs/results/market_share.csv</code> and <code>competitor_benchmark.csv</code>.</li>
+<li><strong>Meridian revenue by line:</strong> cleaned invoices, Jan 2025–Dec 2025
+  (₦2,663.1m), reconciled to the P&amp;L.</li>
+<li><strong>Share formula:</strong> service-line revenue ÷ service-line market size. Overall
+  share uses total revenue ÷ total TAM.</li>
+<li><strong>HHI:</strong> sum of squared shares × 10,000 across the eight tracked firms.</li>
+<li><strong>Growth weighting:</strong> revenue-weighted average of service-line growth.</li>
+<li><strong>Limitations:</strong> the competitor set is a sample, not the full market; the
+  long-tail 50.4% is unallocated; qualitative profiles are judgement, not
+  audited fact.</li>
+</ul>
+<hr />
+<p><em>Reconciles to <code>phase-5-financial-modelling/outputs/summary.json</code> and
+<code>phase-5-financial-modelling/powerbi/summary.json</code>.</em></p>
+</main>
+</body>
+</html>

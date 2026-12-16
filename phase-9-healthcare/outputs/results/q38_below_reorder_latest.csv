@@ -1,0 +1,30 @@
+MedicineName,Category,DepartmentName,ClosingStock,ReorderLevel
+Medicine 05,IV/Fluids,Emergency,0,179
+Medicine 13,IV/Fluids,Oncology,0,169
+Medicine 21,IV/Fluids,Emergency,0,150
+Medicine 26,Analgesic,General Medicine,0,130
+Medicine 26,Analgesic,Oncology,0,130
+Medicine 20,Oncology,Oncology,0,113
+Medicine 29,IV/Fluids,Emergency,0,102
+Medicine 24,Supplement,Cardiology,0,101
+Medicine 31,Respiratory,Oncology,0,60
+Medicine 09,Antibiotic,Cardiology,0,52
+Medicine 37,IV/Fluids,Cardiology,6,151
+Medicine 35,Cardio,Emergency,7,42
+Medicine 10,Analgesic,Pediatrics,15,145
+Medicine 11,Cardio,Cardiology,19,99
+Medicine 39,Respiratory,Emergency,21,64
+Medicine 23,Respiratory,Pediatrics,24,64
+Medicine 40,Supplement,Surgery,30,50
+Medicine 09,Antibiotic,Emergency,34,52
+Medicine 37,IV/Fluids,Emergency,37,151
+Medicine 21,IV/Fluids,Surgery,38,150
+Medicine 39,Respiratory,Oncology,54,64
+Medicine 23,Respiratory,Surgery,62,64
+Medicine 13,IV/Fluids,General Medicine,63,169
+Medicine 15,Respiratory,Surgery,78,197
+Medicine 29,IV/Fluids,Pediatrics,90,102
+Medicine 19,Cardio,Oncology,94,110
+Medicine 28,Oncology,Surgery,110,143
+Medicine 28,Oncology,General Medicine,114,143
+Medicine 27,Cardio,Emergency,114,141

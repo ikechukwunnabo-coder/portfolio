@@ -1,0 +1,9 @@
+DepartmentName,Year,Month,BedDays,BedCapacity,UtilizationPct
+Emergency,2024,3,230,40,18.55
+Orthopedics,2024,5,168,30,18.06
+Oncology,2024,8,132,25,17.03
+Maternity,2024,6,128,28,15.24
+Pediatrics,2024,1,145,35,13.36
+Cardiology,2025,3,118,30,12.69
+Surgery,2024,12,185,50,11.94
+General Medicine,2024,10,175,60,9.41

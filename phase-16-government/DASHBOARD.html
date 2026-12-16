@@ -1,0 +1,210 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#f6f5f0'>
+<title>Phase 16 Government Dashboard</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:1.6rem 0}
+.kpis .kpi{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:14px 16px}
+.kpis .label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6672}
+.kpis .value{display:block;font-family:Georgia,serif;font-size:1.5rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1rem 0}
+.card{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:16px}
+.card h2{margin:0 0 10px;font-size:1rem;border:0;padding:0}
+.card img{width:100%;height:auto;border-radius:4px}
+.card table{font-size:.8rem;margin:0}
+.note{color:#5b6672;font-size:.92rem}
+@media(max-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main class='wrap'><p style='color:#0d7a6f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px'>Phase 16 — SQL / Government &amp; Public Sector</p>
+<h1>Government &amp; Public Sector Analytics Dashboard</h1>
+<p class='note'>Synthetic/practice dataset. Budget $10.98b · revenue $9.13b · population 65.7m · <a href="REPORT.html">Open 48-step report</a></p>
+<div class='kpis'>
+<div class="kpi"><div class="label">Total budget</div><div class="value">$10.98b</div></div>
+<div class="kpi"><div class="label">Revenue collected</div><div class="value">$9.13b</div></div>
+<div class="kpi"><div class="label">Expenditure</div><div class="value">$9.66b</div></div>
+<div class="kpi"><div class="label">Fiscal balance</div><div class="value">−$526m</div></div>
+<div class="kpi"><div class="label">Budget utilisation</div><div class="value">95.91%</div></div>
+<div class="kpi"><div class="label">Collection efficiency</div><div class="value">82.66%</div></div>
+<div class="kpi"><div class="label">Services resolved</div><div class="value">4.23m</div></div>
+<div class="kpi"><div class="label">DQ issues</div><div class="value">0</div></div>
+</div>
+<div class='grid'><div class='card'><h2>Monthly revenue vs expenditure</h2><img src='outputs/charts/monthly_revenue_expenditure.png' alt='revenue expenditure'></div>
+<div class='card'><h2>Budget utilisation by department</h2><img src='outputs/charts/budget_utilisation_by_dept.png' alt='utilisation'></div></div>
+<div class='grid'><div class='card'><h2>Revenue by source</h2><img src='outputs/charts/revenue_by_source.png' alt='revenue'></div>
+<div class='card'><h2>Expenditure by category</h2><img src='outputs/charts/expenditure_by_category.png' alt='expenditure'></div></div>
+<div class='grid'><div class='card'><h2>Budget execution by department</h2>
+<table><thead><tr><th>Department</th><th>Released</th><th>Spent</th><th>Utilisation</th></tr></thead><tbody><tr><td>Health</td><td>$1,764m</td><td>$1,758m</td><td>99.7%</td></tr><tr><td>Water Resources</td><td>$568m</td><td>$562m</td><td>99.0%</td></tr><tr><td>Agriculture</td><td>$743m</td><td>$725m</td><td>97.6%</td></tr><tr><td>Transport</td><td>$859m</td><td>$834m</td><td>97.1%</td></tr><tr><td>Trade & Industry</td><td>$474m</td><td>$455m</td><td>96.0%</td></tr><tr><td>Finance & Planning</td><td>$366m</td><td>$350m</td><td>95.8%</td></tr><tr><td>Education</td><td>$2,098m</td><td>$1,983m</td><td>94.5%</td></tr><tr><td>Infrastructure</td><td>$1,529m</td><td>$1,440m</td><td>94.1%</td></tr><tr><td>Environment</td><td>$392m</td><td>$367m</td><td>93.8%</td></tr><tr><td>Security & Defence</td><td>$1,279m</td><td>$1,185m</td><td>92.7%</td></tr></tbody></table></div>
+<div class='card'><h2>Revenue by source</h2>
+<table><thead><tr><th>Source</th><th>Collected</th><th>Share</th><th>Efficiency</th></tr></thead><tbody><tr><td>VAT</td><td>$2.79b</td><td>30.6%</td><td>83.2%</td></tr><tr><td>PAYE Tax</td><td>$2.39b</td><td>26.2%</td><td>83.2%</td></tr><tr><td>Corporate Tax</td><td>$1.80b</td><td>19.7%</td><td>82.5%</td></tr><tr><td>Import Duties</td><td>$1.32b</td><td>14.5%</td><td>85.0%</td></tr><tr><td>Licences & Permits</td><td>$0.45b</td><td>5.0%</td><td>75.8%</td></tr><tr><td>Fees & Charges</td><td>$0.38b</td><td>4.1%</td><td>77.9%</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Expenditure by category</h2>
+<table><thead><tr><th>Category</th><th>Spend</th><th>Share</th></tr></thead><tbody><tr><td>Personnel</td><td>$3.30b</td><td>34.1%</td></tr><tr><td>Capital Projects</td><td>$2.88b</td><td>29.9%</td></tr><tr><td>Goods & Services</td><td>$2.13b</td><td>22.0%</td></tr><tr><td>Transfers</td><td>$0.87b</td><td>9.0%</td></tr><tr><td>Debt Service</td><td>$0.48b</td><td>5.0%</td></tr></tbody></table></div>
+<div class='card'><h2>Fiscal balance by region</h2>
+<table><thead><tr><th>Region</th><th>Revenue</th><th>Expenditure</th><th>Balance</th></tr></thead><tbody><tr><td>Lagos</td><td>$2,179m</td><td>$2,321m</td><td>−$142m</td></tr><tr><td>Oyo</td><td>$1,157m</td><td>$1,245m</td><td>−$88m</td></tr><tr><td>Kano</td><td>$1,881m</td><td>$1,967m</td><td>−$86m</td></tr><tr><td>Kaduna</td><td>$1,296m</td><td>$1,366m</td><td>−$70m</td></tr><tr><td>Enugu</td><td>$570m</td><td>$614m</td><td>−$44m</td></tr><tr><td>Rivers</td><td>$727m</td><td>$767m</td><td>−$40m</td></tr><tr><td>Abuja FCT</td><td>$512m</td><td>$542m</td><td>−$30m</td></tr><tr><td>Delta</td><td>$811m</td><td>$837m</td><td>−$26m</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Service volume</h2><img src='outputs/charts/service_volume.png' alt='services'></div>
+<div class='card'><h2>Service performance</h2>
+<table><thead><tr><th>Service</th><th>Requests</th><th>Resolved</th><th>Wait</th><th>Score</th></tr></thead><tbody><tr><td>Primary Healthcare</td><td>707,345</td><td>90.2%</td><td>9.7d</td><td>78.2</td></tr><tr><td>Business Licensing</td><td>673,355</td><td>90.2%</td><td>4.3d</td><td>78.4</td></tr><tr><td>Public Schools</td><td>624,445</td><td>90.3%</td><td>6.4d</td><td>78.2</td></tr><tr><td>Waste Management</td><td>585,078</td><td>89.3%</td><td>7.4d</td><td>77.9</td></tr><tr><td>Social Grants</td><td>552,878</td><td>91.2%</td><td>8.4d</td><td>79.1</td></tr><tr><td>Water Supply</td><td>551,711</td><td>90.7%</td><td>12.9d</td><td>78.8</td></tr><tr><td>Public Transport</td><td>513,310</td><td>90.0%</td><td>11.8d</td><td>78.2</td></tr><tr><td>Road Maintenance</td><td>473,490</td><td>90.6%</td><td>19.2d</td><td>77.7</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Population by region</h2><img src='outputs/charts/population_by_region.png' alt='population'></div>
+<div class='card'><h2>Population by region (2025)</h2>
+<table><thead><tr><th>Region</th><th>Population</th></tr></thead><tbody><tr><td>Lagos</td><td>15.78m</td></tr><tr><td>Kano</td><td>13.43m</td></tr><tr><td>Kaduna</td><td>9.22m</td></tr><tr><td>Oyo</td><td>8.40m</td></tr><tr><td>Delta</td><td>5.74m</td></tr><tr><td>Rivers</td><td>5.23m</td></tr><tr><td>Enugu</td><td>4.20m</td></tr><tr><td>Abuja FCT</td><td>3.69m</td></tr></tbody></table></div></div>
+<p class='note'>Deliverables: <a href="REPORT.html">48-step report</a> · <a href="REPORT.pdf">PDF</a> · <a href="DASHBOARD.xlsx">Excel workbook</a> · <a href="README.md">README</a></p>
+</main></body></html>

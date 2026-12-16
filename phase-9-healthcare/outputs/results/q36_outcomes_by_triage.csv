@@ -1,0 +1,17 @@
+TriageLevel,Outcome,Admissions
+Critical,Recovered,243
+Critical,Improved,98
+Critical,Transferred,31
+Critical,Deceased,12
+High,Recovered,496
+High,Improved,236
+High,Transferred,77
+High,Deceased,32
+Low,Recovered,541
+Low,Improved,237
+Low,Transferred,70
+Low,Deceased,32
+Medium,Recovered,853
+Medium,Improved,378
+Medium,Transferred,103
+Medium,Deceased,61

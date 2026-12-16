@@ -1,0 +1,599 @@
+{
+  "phase": 14,
+  "title": "Marketing & Customer Intelligence",
+  "steps": 48,
+  "results": [
+    {
+      "step": 1,
+      "key": "monthly_ad_spend",
+      "title": "Monthly advertising spend trend",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "SpendUsd"
+      ]
+    },
+    {
+      "step": 2,
+      "key": "monthly_impressions_clicks",
+      "title": "Monthly impressions, clicks and CTR",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "SpendUsd",
+        "Impressions",
+        "Clicks",
+        "CtrPct"
+      ]
+    },
+    {
+      "step": 3,
+      "key": "spend_by_channel",
+      "title": "Spend by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd"
+      ]
+    },
+    {
+      "step": 4,
+      "key": "roas_by_channel",
+      "title": "ROAS by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "RevenueUsd",
+        "Roas"
+      ]
+    },
+    {
+      "step": 5,
+      "key": "cpc_cpm_by_channel",
+      "title": "CPC and CPM by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "Clicks",
+        "Impressions",
+        "Cpc",
+        "Cpm"
+      ]
+    },
+    {
+      "step": 6,
+      "key": "monthly_leads_by_channel",
+      "title": "Monthly leads by channel",
+      "rows": 168,
+      "cols": [
+        "Ym",
+        "ChannelName",
+        "Leads"
+      ]
+    },
+    {
+      "step": 7,
+      "key": "conversion_rate_by_channel",
+      "title": "Conversion rate by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Leads",
+        "Conversions",
+        "ConversionRatePct"
+      ]
+    },
+    {
+      "step": 8,
+      "key": "cpa_by_channel",
+      "title": "Cost per acquisition by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "Orders",
+        "Cpa"
+      ]
+    },
+    {
+      "step": 9,
+      "key": "campaign_performance_summary",
+      "title": "Campaign performance summary",
+      "rows": 14,
+      "cols": [
+        "CampaignID",
+        "CampaignName",
+        "ChannelName",
+        "Objective",
+        "SpendUsd",
+        "Impressions",
+        "Clicks",
+        "CtrPct",
+        "Leads",
+        "Orders",
+        "RevenueUsd",
+        "Roas",
+        "Cpa"
+      ]
+    },
+    {
+      "step": 10,
+      "key": "top_campaigns_by_roas",
+      "title": "Top campaigns by ROAS",
+      "rows": 5,
+      "cols": [
+        "CampaignName",
+        "ChannelName",
+        "SpendUsd",
+        "RevenueUsd",
+        "Roas"
+      ]
+    },
+    {
+      "step": 11,
+      "key": "bottom_campaigns_by_roas",
+      "title": "Bottom campaigns by ROAS",
+      "rows": 5,
+      "cols": [
+        "CampaignName",
+        "ChannelName",
+        "SpendUsd",
+        "RevenueUsd",
+        "Roas"
+      ]
+    },
+    {
+      "step": 12,
+      "key": "monthly_conversions_revenue",
+      "title": "Monthly conversions and revenue",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "Orders",
+        "RevenueUsd"
+      ]
+    },
+    {
+      "step": 13,
+      "key": "average_order_value_overall",
+      "title": "Average order value (overall)",
+      "rows": 1,
+      "cols": [
+        "Orders",
+        "RevenueUsd",
+        "AvgOrderValue"
+      ]
+    },
+    {
+      "step": 14,
+      "key": "aov_by_channel",
+      "title": "Average order value by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Orders",
+        "RevenueUsd",
+        "AvgOrderValue"
+      ]
+    },
+    {
+      "step": 15,
+      "key": "customer_acquisition_by_channel",
+      "title": "Customer acquisition by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "NewCustomers"
+      ]
+    },
+    {
+      "step": 16,
+      "key": "customer_acquisition_by_month",
+      "title": "Customer acquisition by month",
+      "rows": 23,
+      "cols": [
+        "AcqYm",
+        "NewCustomers"
+      ]
+    },
+    {
+      "step": 17,
+      "key": "new_customers_by_segment",
+      "title": "New customers by segment",
+      "rows": 4,
+      "cols": [
+        "Segment",
+        "NewCustomers"
+      ]
+    },
+    {
+      "step": 18,
+      "key": "monthly_retention_rate",
+      "title": "Monthly retention rate",
+      "rows": 24,
+      "cols": [
+        "DateKey",
+        "Active",
+        "PrevActive",
+        "RetentionRatePct",
+        "ChurnRatePct"
+      ]
+    },
+    {
+      "step": 19,
+      "key": "monthly_churn_rate",
+      "title": "Monthly churn rate",
+      "rows": 24,
+      "cols": [
+        "DateKey",
+        "ChurnRatePct"
+      ]
+    },
+    {
+      "step": 20,
+      "key": "repeat_purchase_rate",
+      "title": "Repeat purchase rate",
+      "rows": 1,
+      "cols": [
+        "Customers",
+        "RepeatCustomers",
+        "RepeatRatePct"
+      ]
+    },
+    {
+      "step": 21,
+      "key": "revenue_by_segment",
+      "title": "Revenue by customer segment",
+      "rows": 4,
+      "cols": [
+        "Segment",
+        "Customers",
+        "RevenueUsd"
+      ]
+    },
+    {
+      "step": 22,
+      "key": "clv_proxy_by_channel",
+      "title": "Customer lifetime value proxy by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Customers",
+        "RevenueUsd",
+        "ClvProxy"
+      ]
+    },
+    {
+      "step": 23,
+      "key": "clv_by_segment",
+      "title": "CLV by segment",
+      "rows": 4,
+      "cols": [
+        "Segment",
+        "Customers",
+        "RevenueUsd",
+        "ClvProxy"
+      ]
+    },
+    {
+      "step": 24,
+      "key": "lifetime_months_by_channel",
+      "title": "Average lifetime months by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Customers",
+        "AvgLifetimeMonths"
+      ]
+    },
+    {
+      "step": 25,
+      "key": "top_customers_by_revenue",
+      "title": "Top customers by revenue",
+      "rows": 10,
+      "cols": [
+        "CustomerID",
+        "Orders",
+        "RevenueUsd",
+        "CustomerCode",
+        "Segment"
+      ]
+    },
+    {
+      "step": 26,
+      "key": "revenue_concentration_top_decile",
+      "title": "Revenue concentration (top decile share)",
+      "rows": 1,
+      "cols": [
+        "TotalRevenue",
+        "TopDecileRevenue",
+        "TopDecileSharePct"
+      ]
+    },
+    {
+      "step": 27,
+      "key": "cohort_retention_proxy",
+      "title": "Cohort retention proxy (month 3)",
+      "rows": 23,
+      "cols": [
+        "CohortMonth",
+        "CohortSize",
+        "RetainedMonth3",
+        "RetentionMonth3Pct"
+      ]
+    },
+    {
+      "step": 28,
+      "key": "monthly_active_customers",
+      "title": "Monthly active customers",
+      "rows": 24,
+      "cols": [
+        "DateKey",
+        "ActiveCustomers"
+      ]
+    },
+    {
+      "step": 29,
+      "key": "lead_conversion_funnel_by_channel",
+      "title": "Lead-to-conversion funnel by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Leads",
+        "ConvertedLeads",
+        "Orders",
+        "ConversionRatePct"
+      ]
+    },
+    {
+      "step": 30,
+      "key": "campaign_conversion_funnel",
+      "title": "Campaign conversion funnel",
+      "rows": 14,
+      "cols": [
+        "CampaignName",
+        "ChannelName",
+        "Leads",
+        "Orders",
+        "RevenueUsd",
+        "SpendUsd",
+        "Roas"
+      ]
+    },
+    {
+      "step": 31,
+      "key": "cost_per_lead_by_channel",
+      "title": "Cost per lead by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "Leads",
+        "CostPerLead"
+      ]
+    },
+    {
+      "step": 32,
+      "key": "cost_per_acquisition_by_campaign",
+      "title": "Cost per acquisition by campaign",
+      "rows": 14,
+      "cols": [
+        "CampaignID",
+        "CampaignName",
+        "SpendUsd",
+        "Orders",
+        "Cpa"
+      ]
+    },
+    {
+      "step": 33,
+      "key": "monthly_roas",
+      "title": "Monthly ROAS",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "SpendUsd",
+        "RevenueUsd",
+        "Roas"
+      ]
+    },
+    {
+      "step": 34,
+      "key": "spend_share_by_channel",
+      "title": "Marketing spend share by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "SpendSharePct"
+      ]
+    },
+    {
+      "step": 35,
+      "key": "revenue_by_month",
+      "title": "Revenue by month",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "Orders",
+        "RevenueUsd"
+      ]
+    },
+    {
+      "step": 36,
+      "key": "conversion_rate_trend",
+      "title": "Conversion rate trend",
+      "rows": 24,
+      "cols": [
+        "Ym",
+        "Leads",
+        "Conversions",
+        "LeadConversionPct"
+      ]
+    },
+    {
+      "step": 37,
+      "key": "cac_by_channel",
+      "title": "Customer acquisition cost by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "SpendUsd",
+        "NewCustomers",
+        "Cac"
+      ]
+    },
+    {
+      "step": 38,
+      "key": "clv_cac_ratio_by_channel",
+      "title": "CLV to CAC ratio by channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "ClvProxy",
+        "Cac",
+        "ClvCacRatio"
+      ]
+    },
+    {
+      "step": 39,
+      "key": "customers_by_acquisition_channel",
+      "title": "Customer count by acquisition channel",
+      "rows": 7,
+      "cols": [
+        "ChannelName",
+        "Customers"
+      ]
+    },
+    {
+      "step": 40,
+      "key": "first_vs_repeat_revenue",
+      "title": "First-time vs repeat purchase revenue",
+      "rows": 2,
+      "cols": [
+        "PurchaseType",
+        "Orders",
+        "RevenueUsd",
+        "RevenueSharePct"
+      ]
+    },
+    {
+      "step": 41,
+      "key": "conversion_by_day_of_week",
+      "title": "Conversion rate by day of week",
+      "rows": 7,
+      "cols": [
+        "Dow",
+        "Leads",
+        "Conversions",
+        "ConversionRatePct"
+      ]
+    },
+    {
+      "step": 42,
+      "key": "top_campaigns_by_conversions",
+      "title": "Top campaigns by conversions",
+      "rows": 5,
+      "cols": [
+        "CampaignName",
+        "ChannelName",
+        "Orders",
+        "RevenueUsd"
+      ]
+    },
+    {
+      "step": 43,
+      "key": "campaign_budget_utilization",
+      "title": "Campaign budget utilization",
+      "rows": 14,
+      "cols": [
+        "CampaignID",
+        "CampaignName",
+        "BudgetUsd",
+        "SpendUsd",
+        "UtilizationPct"
+      ]
+    },
+    {
+      "step": 44,
+      "key": "customer_segment_performance",
+      "title": "Customer segment performance",
+      "rows": 4,
+      "cols": [
+        "Segment",
+        "Customers",
+        "Orders",
+        "RevenueUsd",
+        "AvgOrderValue"
+      ]
+    },
+    {
+      "step": 45,
+      "key": "retention_by_segment",
+      "title": "Retention by segment (average active months)",
+      "rows": 4,
+      "cols": [
+        "Segment",
+        "Customers",
+        "AvgActiveMonths"
+      ]
+    },
+    {
+      "step": 46,
+      "key": "dq_null_invalid",
+      "title": "Data quality: null and invalid records",
+      "rows": 1,
+      "cols": [
+        "BadSpendRows",
+        "BadClickRows",
+        "BadSaleRows",
+        "BadLeadRows"
+      ]
+    },
+    {
+      "step": 47,
+      "key": "dq_orphans",
+      "title": "Data quality: orphan foreign keys",
+      "rows": 1,
+      "cols": [
+        "OrphanSaleCustomer",
+        "OrphanSaleCampaign",
+        "OrphanLeadCampaign",
+        "OrphanSpendDate"
+      ]
+    },
+    {
+      "step": 48,
+      "key": "kpi_control_totals",
+      "title": "KPI control totals",
+      "rows": 1,
+      "cols": [
+        "Customers",
+        "Campaigns",
+        "Orders",
+        "Leads",
+        "SpendUsd",
+        "RevenueUsd",
+        "Roas",
+        "AvgOrderValue"
+      ]
+    }
+  ],
+  "summary": {
+    "customers": 1200,
+    "campaigns": 14,
+    "orders": 2006,
+    "leads": 10094,
+    "ad_spend_usd": 344902.41,
+    "revenue_usd": 1081762.2,
+    "roas": 3.14,
+    "avg_order_value": 539.26,
+    "cpa": 171.94,
+    "conversion_rate_pct": 19.87,
+    "retention_rate_pct": 92.88,
+    "avg_clv_usd": 901.47,
+    "dq_issues": 0
+  }
+}

@@ -1,0 +1,11 @@
+MedicineName,Category,StockoutEvents,DispensedQty
+Medicine 13,IV/Fluids,8,28809
+Medicine 26,Analgesic,8,22652
+Medicine 29,IV/Fluids,8,18211
+Medicine 02,Analgesic,7,28927
+Medicine 21,IV/Fluids,7,25624
+Medicine 22,Diabetic,6,13118
+Medicine 25,Antibiotic,5,30965
+Medicine 34,Analgesic,5,28446
+Medicine 10,Analgesic,5,25771
+Medicine 20,Oncology,5,20739

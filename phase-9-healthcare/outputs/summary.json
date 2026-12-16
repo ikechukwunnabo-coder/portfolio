@@ -1,0 +1,367 @@
+{
+  "Admissions": 3500,
+  "TotalTreatmentCostUsd": 4245826.53,
+  "TotalBillUsd": 5739708.85,
+  "TreatmentLineCostUsd": 4245826.53,
+  "AvgWaitMinutes": 110.95,
+  "AvgLOS": 3.98,
+  "DispensedQty": 761664,
+  "StockoutEvents": 143,
+  "dq_issues": 0,
+  "tables": {
+    "DimDate": 731,
+    "DimDepartment": 8,
+    "DimDoctor": 30,
+    "DimPatient": 600,
+    "DimMedicine": 40,
+    "FactAdmissions": 3500,
+    "FactTreatment": 9854,
+    "FactPharmacyInventory": 5760
+  },
+  "results_index": {
+    "1": "monthly_admissions",
+    "2": "monthly_admissions_by_type",
+    "3": "monthly_wait_los",
+    "4": "monthly_cost_bill",
+    "5": "monthly_bed_days",
+    "6": "admissions_by_department",
+    "7": "bed_utilization_by_dept_month",
+    "8": "wait_by_triage",
+    "9": "wait_by_admission_type",
+    "10": "top_doctors_admissions",
+    "11": "outcomes_distribution",
+    "12": "readmission_by_department",
+    "13": "treatment_cost_by_department",
+    "14": "treatment_type_mix",
+    "15": "monthly_treatment_cost",
+    "16": "los_distribution",
+    "17": "wait_sla_60min",
+    "18": "admissions_by_insurance",
+    "19": "avg_age_by_department",
+    "20": "monthly_pharmacy_demand",
+    "21": "top_medicines_dispensed",
+    "22": "stockouts_by_medicine",
+    "23": "stockouts_by_department",
+    "24": "inventory_turnover_by_category",
+    "25": "capacity_utilization",
+    "26": "peak_utilization_months",
+    "27": "wait_percentiles",
+    "28": "long_wait_by_department",
+    "29": "wait_by_type_triage",
+    "30": "doctor_workload_wait",
+    "31": "cost_per_admission",
+    "32": "cost_per_bed_day",
+    "33": "top_high_cost_admissions",
+    "34": "margin_by_insurance",
+    "35": "readmission_trend",
+    "36": "outcomes_by_triage",
+    "37": "stockout_rate_trend",
+    "38": "below_reorder_latest",
+    "39": "stockout_prone_medicines",
+    "40": "inventory_value_latest",
+    "41": "dispensed_by_dept_category",
+    "42": "quarterly_summary",
+    "43": "dept_admission_type_load",
+    "44": "patient_city_load",
+    "45": "dq_invalid_values",
+    "46": "dq_orphans",
+    "47": "audit_row_counts",
+    "48": "kpi_reconciliation_totals"
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_admissions",
+      "file": "outputs\\results\\q01_monthly_admissions.csv",
+      "rows": 16
+    },
+    {
+      "step": 2,
+      "name": "monthly_admissions_by_type",
+      "file": "outputs\\results\\q02_monthly_admissions_by_type.csv",
+      "rows": 48
+    },
+    {
+      "step": 3,
+      "name": "monthly_wait_los",
+      "file": "outputs\\results\\q03_monthly_wait_los.csv",
+      "rows": 16
+    },
+    {
+      "step": 4,
+      "name": "monthly_cost_bill",
+      "file": "outputs\\results\\q04_monthly_cost_bill.csv",
+      "rows": 16
+    },
+    {
+      "step": 5,
+      "name": "monthly_bed_days",
+      "file": "outputs\\results\\q05_monthly_bed_days.csv",
+      "rows": 16
+    },
+    {
+      "step": 6,
+      "name": "admissions_by_department",
+      "file": "outputs\\results\\q06_admissions_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 7,
+      "name": "bed_utilization_by_dept_month",
+      "file": "outputs\\results\\q07_bed_utilization_by_dept_month.csv",
+      "rows": 128
+    },
+    {
+      "step": 8,
+      "name": "wait_by_triage",
+      "file": "outputs\\results\\q08_wait_by_triage.csv",
+      "rows": 4
+    },
+    {
+      "step": 9,
+      "name": "wait_by_admission_type",
+      "file": "outputs\\results\\q09_wait_by_admission_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 10,
+      "name": "top_doctors_admissions",
+      "file": "outputs\\results\\q10_top_doctors_admissions.csv",
+      "rows": 10
+    },
+    {
+      "step": 11,
+      "name": "outcomes_distribution",
+      "file": "outputs\\results\\q11_outcomes_distribution.csv",
+      "rows": 4
+    },
+    {
+      "step": 12,
+      "name": "readmission_by_department",
+      "file": "outputs\\results\\q12_readmission_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 13,
+      "name": "treatment_cost_by_department",
+      "file": "outputs\\results\\q13_treatment_cost_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 14,
+      "name": "treatment_type_mix",
+      "file": "outputs\\results\\q14_treatment_type_mix.csv",
+      "rows": 6
+    },
+    {
+      "step": 15,
+      "name": "monthly_treatment_cost",
+      "file": "outputs\\results\\q15_monthly_treatment_cost.csv",
+      "rows": 17
+    },
+    {
+      "step": 16,
+      "name": "los_distribution",
+      "file": "outputs\\results\\q16_los_distribution.csv",
+      "rows": 4
+    },
+    {
+      "step": 17,
+      "name": "wait_sla_60min",
+      "file": "outputs\\results\\q17_wait_sla_60min.csv",
+      "rows": 16
+    },
+    {
+      "step": 18,
+      "name": "admissions_by_insurance",
+      "file": "outputs\\results\\q18_admissions_by_insurance.csv",
+      "rows": 4
+    },
+    {
+      "step": 19,
+      "name": "avg_age_by_department",
+      "file": "outputs\\results\\q19_avg_age_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 20,
+      "name": "monthly_pharmacy_demand",
+      "file": "outputs\\results\\q20_monthly_pharmacy_demand.csv",
+      "rows": 24
+    },
+    {
+      "step": 21,
+      "name": "top_medicines_dispensed",
+      "file": "outputs\\results\\q21_top_medicines_dispensed.csv",
+      "rows": 10
+    },
+    {
+      "step": 22,
+      "name": "stockouts_by_medicine",
+      "file": "outputs\\results\\q22_stockouts_by_medicine.csv",
+      "rows": 10
+    },
+    {
+      "step": 23,
+      "name": "stockouts_by_department",
+      "file": "outputs\\results\\q23_stockouts_by_department.csv",
+      "rows": 6
+    },
+    {
+      "step": 24,
+      "name": "inventory_turnover_by_category",
+      "file": "outputs\\results\\q24_inventory_turnover_by_category.csv",
+      "rows": 8
+    },
+    {
+      "step": 25,
+      "name": "capacity_utilization",
+      "file": "outputs\\results\\q25_capacity_utilization.csv",
+      "rows": 8
+    },
+    {
+      "step": 26,
+      "name": "peak_utilization_months",
+      "file": "outputs\\results\\q26_peak_utilization_months.csv",
+      "rows": 8
+    },
+    {
+      "step": 27,
+      "name": "wait_percentiles",
+      "file": "outputs\\results\\q27_wait_percentiles.csv",
+      "rows": 1
+    },
+    {
+      "step": 28,
+      "name": "long_wait_by_department",
+      "file": "outputs\\results\\q28_long_wait_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 29,
+      "name": "wait_by_type_triage",
+      "file": "outputs\\results\\q29_wait_by_type_triage.csv",
+      "rows": 12
+    },
+    {
+      "step": 30,
+      "name": "doctor_workload_wait",
+      "file": "outputs\\results\\q30_doctor_workload_wait.csv",
+      "rows": 10
+    },
+    {
+      "step": 31,
+      "name": "cost_per_admission",
+      "file": "outputs\\results\\q31_cost_per_admission.csv",
+      "rows": 8
+    },
+    {
+      "step": 32,
+      "name": "cost_per_bed_day",
+      "file": "outputs\\results\\q32_cost_per_bed_day.csv",
+      "rows": 8
+    },
+    {
+      "step": 33,
+      "name": "top_high_cost_admissions",
+      "file": "outputs\\results\\q33_top_high_cost_admissions.csv",
+      "rows": 15
+    },
+    {
+      "step": 34,
+      "name": "margin_by_insurance",
+      "file": "outputs\\results\\q34_margin_by_insurance.csv",
+      "rows": 4
+    },
+    {
+      "step": 35,
+      "name": "readmission_trend",
+      "file": "outputs\\results\\q35_readmission_trend.csv",
+      "rows": 16
+    },
+    {
+      "step": 36,
+      "name": "outcomes_by_triage",
+      "file": "outputs\\results\\q36_outcomes_by_triage.csv",
+      "rows": 16
+    },
+    {
+      "step": 37,
+      "name": "stockout_rate_trend",
+      "file": "outputs\\results\\q37_stockout_rate_trend.csv",
+      "rows": 24
+    },
+    {
+      "step": 38,
+      "name": "below_reorder_latest",
+      "file": "outputs\\results\\q38_below_reorder_latest.csv",
+      "rows": 29
+    },
+    {
+      "step": 39,
+      "name": "stockout_prone_medicines",
+      "file": "outputs\\results\\q39_stockout_prone_medicines.csv",
+      "rows": 39
+    },
+    {
+      "step": 40,
+      "name": "inventory_value_latest",
+      "file": "outputs\\results\\q40_inventory_value_latest.csv",
+      "rows": 6
+    },
+    {
+      "step": 41,
+      "name": "dispensed_by_dept_category",
+      "file": "outputs\\results\\q41_dispensed_by_dept_category.csv",
+      "rows": 48
+    },
+    {
+      "step": 42,
+      "name": "quarterly_summary",
+      "file": "outputs\\results\\q42_quarterly_summary.csv",
+      "rows": 6
+    },
+    {
+      "step": 43,
+      "name": "dept_admission_type_load",
+      "file": "outputs\\results\\q43_dept_admission_type_load.csv",
+      "rows": 24
+    },
+    {
+      "step": 44,
+      "name": "patient_city_load",
+      "file": "outputs\\results\\q44_patient_city_load.csv",
+      "rows": 6
+    },
+    {
+      "step": 45,
+      "name": "dq_invalid_values",
+      "file": "outputs\\results\\q45_dq_invalid_values.csv",
+      "rows": 1
+    },
+    {
+      "step": 46,
+      "name": "dq_orphans",
+      "file": "outputs\\results\\q46_dq_orphans.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "audit_row_counts",
+      "file": "outputs\\results\\q47_audit_row_counts.csv",
+      "rows": 8
+    },
+    {
+      "step": 48,
+      "name": "kpi_reconciliation_totals",
+      "file": "outputs\\results\\q48_kpi_reconciliation_totals.csv",
+      "rows": 1
+    }
+  ],
+  "chart_monthly_admissions": "outputs\\charts\\monthly_admissions.png",
+  "chart_monthly_wait_los": "outputs\\charts\\monthly_wait_los.png",
+  "chart_monthly_costs": "outputs\\charts\\monthly_costs.png",
+  "chart_admissions_by_department": "outputs\\charts\\admissions_by_department.png",
+  "chart_bed_utilization": "outputs\\charts\\bed_utilization.png",
+  "chart_stockout_trend": "outputs\\charts\\stockout_trend.png"
+}

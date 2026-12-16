@@ -1,0 +1,203 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#f6f5f0'>
+<title>Phase 15 HR Dashboard</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:1.6rem 0}
+.kpis .kpi{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:14px 16px}
+.kpis .label{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6672}
+.kpis .value{display:block;font-family:Georgia,serif;font-size:1.5rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1rem 0}
+.card{background:#fff;border:1px solid #e3ded3;border-radius:8px;padding:16px}
+.card h2{margin:0 0 10px;font-size:1rem;border:0;padding:0}
+.card img{width:100%;height:auto;border-radius:4px}
+.card table{font-size:.8rem;margin:0}
+.note{color:#5b6672;font-size:.92rem}
+@media(max-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main class='wrap'><p style='color:#0d7a6f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px'>Phase 15 — SQL / Human Resources</p>
+<h1>HR &amp; Workforce Analytics Dashboard</h1>
+<p class='note'>Synthetic/practice dataset. 700 employees · 186 exits · payroll $80.7m · <a href="REPORT.html">Open 48-step report</a></p>
+<div class='kpis'>
+<div class="kpi"><div class="label">Active headcount</div><div class="value">514</div></div>
+<div class="kpi"><div class="label">Hires</div><div class="value">338</div></div>
+<div class="kpi"><div class="label">Exits</div><div class="value">186</div></div>
+<div class="kpi"><div class="label">Attrition (2-yr)</div><div class="value">40.18%</div></div>
+<div class="kpi"><div class="label">Avg tenure</div><div class="value">2.14 yrs</div></div>
+<div class="kpi"><div class="label">Attendance</div><div class="value">90.8%</div></div>
+<div class="kpi"><div class="label">Output / payroll</div><div class="value">3.3x</div></div>
+<div class="kpi"><div class="label">DQ issues</div><div class="value">0</div></div>
+</div>
+<div class='grid'><div class='card'><h2>Headcount trend</h2><img src='outputs/charts/headcount_trend.png' alt='headcount'></div>
+<div class='card'><h2>Attrition by department</h2><img src='outputs/charts/attrition_by_department.png' alt='attrition'></div></div>
+<div class='grid'><div class='card'><h2>Recruitment funnel</h2><img src='outputs/charts/recruitment_funnel.png' alt='funnel'></div>
+<div class='card'><h2>Attendance trend</h2><img src='outputs/charts/attendance_trend.png' alt='attendance'></div></div>
+<div class='grid'><div class='card'><h2>Attrition by department</h2>
+<table><thead><tr><th>Department</th><th>Exits</th><th>Avg HC</th><th>Rate</th></tr></thead><tbody><tr><td>Customer Success</td><td>31</td><td>56</td><td>55.8%</td></tr><tr><td>Sales</td><td>53</td><td>105</td><td>50.6%</td></tr><tr><td>Marketing</td><td>31</td><td>62</td><td>49.7%</td></tr><tr><td>Operations</td><td>29</td><td>62</td><td>46.7%</td></tr><tr><td>Finance</td><td>11</td><td>41</td><td>27.0%</td></tr><tr><td>IT</td><td>5</td><td>20</td><td>24.6%</td></tr><tr><td>Engineering</td><td>19</td><td>82</td><td>23.2%</td></tr><tr><td>HR</td><td>7</td><td>35</td><td>19.9%</td></tr></tbody></table></div>
+<div class='card'><h2>Recruitment by source</h2>
+<table><thead><tr><th>Source</th><th>Apps</th><th>Hires</th><th>Hire rate</th><th>Cost/hire</th></tr></thead><tbody><tr><td>Referral</td><td>564</td><td>73</td><td>12.9%</td><td>$1,230</td></tr><tr><td>Job Board</td><td>620</td><td>72</td><td>11.6%</td><td>$1,908</td></tr><tr><td>LinkedIn</td><td>862</td><td>99</td><td>11.5%</td><td>$2,671</td></tr><tr><td>Company Website</td><td>412</td><td>44</td><td>10.7%</td><td>$927</td></tr><tr><td>Agency</td><td>307</td><td>31</td><td>10.1%</td><td>$5,394</td></tr><tr><td>Campus</td><td>235</td><td>19</td><td>8.1%</td><td>$1,470</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Payroll by department</h2><img src='outputs/charts/payroll_by_department.png' alt='payroll'></div>
+<div class='card'><h2>Cost &amp; efficiency</h2>
+<table><thead><tr><th>Department</th><th>Payroll</th><th>Cost/emp-month</th><th>Output/$</th></tr></thead><tbody><tr><td>Sales</td><td>$18.7m</td><td>$7,556</td><td>4.73x</td></tr><tr><td>Engineering</td><td>$16.7m</td><td>$8,614</td><td>3.13x</td></tr><tr><td>Marketing</td><td>$10.3m</td><td>$6,990</td><td>3.95x</td></tr><tr><td>Operations</td><td>$9.9m</td><td>$6,744</td><td>2.35x</td></tr><tr><td>Finance</td><td>$8.7m</td><td>$9,081</td><td>1.97x</td></tr><tr><td>Customer Success</td><td>$7.6m</td><td>$5,786</td><td>3.54x</td></tr><tr><td>HR</td><td>$5.8m</td><td>$7,013</td><td>1.73x</td></tr><tr><td>IT</td><td>$3.0m</td><td>$6,168</td><td>2.50x</td></tr></tbody></table></div></div>
+<p class='note'>Deliverables: <a href="REPORT.html">48-step report</a> · <a href="REPORT.pdf">PDF</a> · <a href="DASHBOARD.xlsx">Excel workbook</a> · <a href="README.md">README</a></p>
+</main></body></html>

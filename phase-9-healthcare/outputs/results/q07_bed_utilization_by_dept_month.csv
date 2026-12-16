@@ -1,0 +1,129 @@
+DepartmentName,Year,Month,BedUtilizationPct
+Cardiology,2024,1,7.2
+Cardiology,2024,2,10.8
+Cardiology,2024,3,8.39
+Cardiology,2024,4,6.0
+Cardiology,2024,5,8.17
+Cardiology,2024,6,10.44
+Cardiology,2024,7,8.49
+Cardiology,2024,8,9.68
+Cardiology,2024,9,11.33
+Cardiology,2024,10,10.43
+Cardiology,2024,11,12.44
+Cardiology,2024,12,9.78
+Cardiology,2025,1,10.75
+Cardiology,2025,2,9.4
+Cardiology,2025,3,12.69
+Cardiology,2025,4,10.33
+Emergency,2024,1,12.66
+Emergency,2024,2,15.95
+Emergency,2024,3,18.55
+Emergency,2024,4,15.75
+Emergency,2024,5,13.47
+Emergency,2024,6,14.83
+Emergency,2024,7,16.61
+Emergency,2024,8,14.76
+Emergency,2024,9,11.67
+Emergency,2024,10,12.66
+Emergency,2024,11,17.0
+Emergency,2024,12,11.29
+Emergency,2025,1,14.84
+Emergency,2025,2,10.45
+Emergency,2025,3,14.92
+Emergency,2025,4,10.42
+General Medicine,2024,1,5.75
+General Medicine,2024,2,6.78
+General Medicine,2024,3,7.04
+General Medicine,2024,4,8.22
+General Medicine,2024,5,6.51
+General Medicine,2024,6,6.28
+General Medicine,2024,7,6.88
+General Medicine,2024,8,8.12
+General Medicine,2024,9,7.39
+General Medicine,2024,10,9.41
+General Medicine,2024,11,6.0
+General Medicine,2024,12,7.8
+General Medicine,2025,1,8.66
+General Medicine,2025,2,8.33
+General Medicine,2025,3,7.74
+General Medicine,2025,4,3.94
+Maternity,2024,1,10.25
+Maternity,2024,2,8.25
+Maternity,2024,3,10.94
+Maternity,2024,4,11.67
+Maternity,2024,5,9.1
+Maternity,2024,6,15.24
+Maternity,2024,7,10.25
+Maternity,2024,8,10.6
+Maternity,2024,9,7.74
+Maternity,2024,10,8.76
+Maternity,2024,11,12.62
+Maternity,2024,12,8.76
+Maternity,2025,1,11.29
+Maternity,2025,2,7.14
+Maternity,2025,3,9.22
+Maternity,2025,4,6.55
+Oncology,2024,1,11.1
+Oncology,2024,2,9.1
+Oncology,2024,3,7.1
+Oncology,2024,4,12.4
+Oncology,2024,5,9.68
+Oncology,2024,6,8.0
+Oncology,2024,7,6.45
+Oncology,2024,8,17.03
+Oncology,2024,9,7.6
+Oncology,2024,10,10.84
+Oncology,2024,11,9.07
+Oncology,2024,12,6.06
+Oncology,2025,1,9.03
+Oncology,2025,2,11.29
+Oncology,2025,3,5.81
+Oncology,2025,4,10.27
+Orthopedics,2024,1,11.94
+Orthopedics,2024,2,6.32
+Orthopedics,2024,3,10.0
+Orthopedics,2024,4,8.44
+Orthopedics,2024,5,18.06
+Orthopedics,2024,6,12.33
+Orthopedics,2024,7,14.52
+Orthopedics,2024,8,10.32
+Orthopedics,2024,9,12.78
+Orthopedics,2024,10,11.61
+Orthopedics,2024,11,10.44
+Orthopedics,2024,12,12.8
+Orthopedics,2025,1,12.8
+Orthopedics,2025,2,12.74
+Orthopedics,2025,3,12.8
+Orthopedics,2025,4,8.67
+Pediatrics,2024,1,13.36
+Pediatrics,2024,2,12.32
+Pediatrics,2024,3,8.57
+Pediatrics,2024,4,9.33
+Pediatrics,2024,5,11.24
+Pediatrics,2024,6,10.38
+Pediatrics,2024,7,7.28
+Pediatrics,2024,8,8.66
+Pediatrics,2024,9,10.57
+Pediatrics,2024,10,7.93
+Pediatrics,2024,11,4.1
+Pediatrics,2024,12,7.74
+Pediatrics,2025,1,8.11
+Pediatrics,2025,2,7.55
+Pediatrics,2025,3,13.0
+Pediatrics,2025,4,8.57
+Surgery,2024,1,6.45
+Surgery,2024,2,7.17
+Surgery,2024,3,8.26
+Surgery,2024,4,6.67
+Surgery,2024,5,5.61
+Surgery,2024,6,8.93
+Surgery,2024,7,7.1
+Surgery,2024,8,7.74
+Surgery,2024,9,5.87
+Surgery,2024,10,9.48
+Surgery,2024,11,7.8
+Surgery,2024,12,11.94
+Surgery,2025,1,8.9
+Surgery,2025,2,8.14
+Surgery,2025,3,8.52
+Surgery,2025,4,5.67

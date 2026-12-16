@@ -1,0 +1,4 @@
+PaymentStatus,Records,AmountDueUsd,AmountPaidUsd
+Paid,2645,1443250,1443250.0
+Partial,523,289300,201455.0
+Unpaid,132,71750,0.0

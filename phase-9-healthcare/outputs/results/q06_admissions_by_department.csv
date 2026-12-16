@@ -1,0 +1,9 @@
+DepartmentName,Admissions,AvgWaitMinutes,TotalBillUsd
+Emergency,689,108.53,1040020.94
+General Medicine,523,112.45,791507.44
+Surgery,467,111.22,896149.46
+Orthopedics,431,110.38,644613.8
+Pediatrics,418,112.26,615770.78
+Cardiology,356,117.63,689458.64
+Maternity,325,105.76,508414.49
+Oncology,291,110.14,553773.3

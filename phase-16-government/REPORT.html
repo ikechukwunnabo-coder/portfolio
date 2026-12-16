@@ -1,0 +1,669 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f0"><title>Government &amp; Public Sector SQL Analysis Report</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin:1.6rem 0 2.2rem; }
+.kpi { background:#fff; border:1px solid #e3ded3; border-radius:9px; padding:.9rem 1rem; }
+.kpi .label { color:#5b6672; font-size:.78rem; display:block; }
+.kpi .value { font-family:Georgia,serif; font-size:1.35rem; display:block; margin-top:.25rem; }
+.step { margin:2.2rem 0 2.6rem; padding-top:.4rem; }
+.step h3 { margin:.2rem 0 .5rem; font-size:1.22rem; color:#1d232b; }
+.step .q { color:#0d7a6f; font-weight:600; margin:.2rem 0 .8rem; }
+.step .num { font-family:Georgia,serif; color:#b26a1f; font-weight:700; }
+details.sql { margin:.8rem 0; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+details.sql summary { cursor:pointer; padding:.55rem .9rem; font-size:.85rem; font-weight:600; color:#5b6672; }
+details.sql pre { margin:0; border-radius:0 0 8px 8px; max-width:100%; overflow:auto; max-height:420px; white-space:pre; -webkit-overflow-scrolling:touch; }
+.chart img { width:100%; height:auto; border:1px solid #e3ded3; border-radius:8px; background:#fff; }
+figure.chart { margin:1rem 0 1.2rem; }
+.table-wrap { overflow:auto; max-width:100%; max-height:420px; margin:.8rem 0 1rem; -webkit-overflow-scrolling:touch; }
+.insight { background:#f1ede4; border-left:4px solid #b26a1f; padding:.7rem 1rem; margin:.9rem 0; }
+.group-head { margin-top:3rem; padding:.5rem 0 .3rem; border-top:2px solid #0d7a6f; }
+.group-head h2 { border:none; margin:.2rem 0; padding:0; font-size:1.4rem; }
+.toc { columns:2; column-gap:2rem; font-size:.9rem; }
+.toc a { border:none; }
+.meta-table td:first-child { color:#5b6672; width:34%; }
+@media print { .pagebreak { page-break-before:always; } .kpi-grid { grid-template-columns:repeat(4,1fr); } }
+</style></head><body>
+<main class="wrap"><header><div style="color:#0d7a6f;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.72rem;">Data Analytics Portfolio — Phase 16 — SQL</div>
+<h1 style="font-size:2.4rem;margin:.4rem 0 .3rem;border-bottom:3px solid #0d7a6f;padding-bottom:.7rem;">Government &amp; Public Sector Analytics</h1>
+<p style="font-size:1.05rem;color:#5b6672;max-width:78ch;">A 48-step SQL audit of budget execution, revenue collection, public expenditure, demography and service delivery.</p>
+<table class="meta-table" style="margin-top:1.4rem;font-size:.9rem;"><tr><td>Analyst</td><td>Nnabo Ikechukwu</td></tr><tr><td>Date</td><td>2026-12-13</td></tr><tr><td>Dataset</td><td>GovtAnalytics (synthetic/practice local model)</td></tr><tr><td>Tools</td><td>SQL Server (T-SQL), Python (pandas, matplotlib), Excel</td></tr><tr><td>Scope</td><td>48 business questions across budgets, revenue, expenditure, demography and public services.</td></tr></table></header>
+<section><h2>Executive summary</h2>
+<p>Public finance pack (synthetic/practice): a <strong>$10.98b</strong> budget across <strong>10</strong> departments and <strong>8</strong> regions, of which <strong>95.91%</strong> of released funds is spent. Revenue collection reached <strong>$9.13b</strong> at an <strong>82.66%</strong> collection efficiency, leaving a <strong>$525.9m</strong> fiscal deficit against <strong>$9.66b</strong> expenditure. Population is <strong>65.7m</strong>, revenue per capita <strong>$139.01</strong>, <strong>4,226,571</strong> service requests resolved at an average satisfaction of <strong>78.3</strong>, and DQ issues <strong>0</strong>.</p>
+<p><strong>Key findings.</strong> Education ($2.3b), Health ($1.9b) and Infrastructure ($1.7b) dominate the budget; Health spends 99.65% of release while Education, despite the largest envelope, spends 94.53%. VAT (30.58%), PAYE (26.19%) and Corporate Tax (19.66%) supply 76.4% of revenue; Import Duties collect most efficiently (84.97%). Personnel (34.13%) and Capital Projects (29.86%) lead expenditure. Every region runs a deficit, led by Lagos (−$141.9m). Primary Healthcare carries the most demand (707,345 requests), Road Maintenance the longest wait (19.2 days), and Social Grants deliver the most output per budget dollar (1,438.55 resolved per $m).</p>
+<p><strong>Recommendations.</strong> (1) Lift release and execution rates in Education and Infrastructure. (2) Close the structural deficit by growing revenue faster than spending, with monthly cash management. (3) Cut waits in road maintenance, water and transport. (4) Reallocate toward high-throughput services. (5) Keep DQ and reconciliation gates in every refresh.</p>
+<div class="kpi-grid">
+<div class="kpi"><span class="label">Total budget</span><span class="value">$10.98b</span></div>
+<div class="kpi"><span class="label">Revenue collected</span><span class="value">$9.13b</span></div>
+<div class="kpi"><span class="label">Expenditure</span><span class="value">$9.66b</span></div>
+<div class="kpi"><span class="label">Fiscal balance</span><span class="value">−$525.9m</span></div>
+<div class="kpi"><span class="label">Budget utilisation</span><span class="value">95.91%</span></div>
+<div class="kpi"><span class="label">Collection efficiency</span><span class="value">82.66%</span></div>
+<div class="kpi"><span class="label">Population</span><span class="value">65.7m</span></div>
+<div class="kpi"><span class="label">DQ issues</span><span class="value">0</span></div>
+</div></section>
+<section class="pagebreak"><h2>1. Problem statement</h2>
+<p>Government needs one reconciled view of the budget, revenue, expenditure and service delivery to allocate scarce public money and demonstrate delivery.</p>
+<ol><li><strong>Budget execution gap.</strong> Budgets are allocated but release and spending rates are not read together.</li>
+<li><strong>Revenue visibility.</strong> Assessed and collected revenue are tracked separately from expenditure, hiding the fiscal position.</li>
+<li><strong>Service delivery.</strong> Demand, wait times, backlog and satisfaction are not linked to the money spent.</li></ol>
+<h3>Objectives</h3><ul><li>Track budget release and utilisation by department, quarter and month.</li><li>Measure revenue by source and region, and collection efficiency.</li><li>Quantify the fiscal balance and per-capita spending.</li><li>Profile the population and connect it to service demand and coverage.</li><li>Deliver a documented 48-step audit with reproducible outputs.</li></ul></section>
+<section><h2>2. Data &amp; methodology</h2>
+<p>Synthetic government data was modelled as a local star schema across 2024–2025, with department-quarter budget facts, region-month revenue collections, department-month-region expenditure and service-delivery facts. The pipeline computes KPIs, writes 48 CSV result files, generates six charts, and builds this Phase 1-style report.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Table</th><th>Grain</th><th>Rows</th><th>Key fields</th></tr></thead><tbody><tr><td>DimDate</td><td>Date</td><td>731</td><td>DateKey, FullDate, Year, Month</td></tr><tr><td>DimRegion</td><td>Region</td><td>8</td><td>RegionID, RegionName, Zone, BasePopulation</td></tr><tr><td>DimDepartment</td><td>Department</td><td>10</td><td>DepartmentID, DepartmentName, AnnualBudgetUsdM</td></tr><tr><td>DimRevenueSource</td><td>Revenue source</td><td>6</td><td>SourceID, SourceName, RevenueType</td></tr><tr><td>DimService</td><td>Public service</td><td>8</td><td>ServiceID, ServiceName, DepartmentID</td></tr><tr><td>DimDemographic</td><td>Region-year-demographic</td><td>96</td><td>Year, Region, AgeBand, Gender, Population</td></tr><tr><td>FactBudget</td><td>Department-quarter</td><td>80</td><td>Original/Revised/Released budget</td></tr><tr><td>FactRevenueCollection</td><td>Region-month-source</td><td>1,152</td><td>AssessedUsd, CollectedUsd</td></tr><tr><td>FactExpenditure</td><td>Department-month-region-category</td><td>9,600</td><td>AmountUsd</td></tr><tr><td>FactServiceDelivery</td><td>Service-month-region</td><td>1,536</td><td>Requests, Resolved, Backlog, Wait, Satisfaction</td></tr></tbody></table></div>
+<p><strong>Method.</strong> Each step is documented as question → SQL → result table → chart (where relevant) → insight/action. Every figure in this report is reproducible from the committed scripts.</p></section>
+<section><h2>3. Data quality &amp; cleaning decisions</h2>
+<p>DQ checks are embedded in the 48-step audit (steps 44–48). The current refresh recorded <strong>0</strong> issues.</p>
+<ul><li>Checked negative assessed or collected revenue, collected above assessed, and non-positive expenditure and budget releases.</li><li>Checked resolved requests exceeding requests and satisfaction outside 0–100.</li><li>Checked orphan region, source, department and service references across the fact tables.</li><li>Expenditure is normalised per department-year to released budget × utilisation, so it can never materially exceed release.</li><li>Population is fixed by region-year-age-gender, with a 2.5% annual growth assumption; dependency ratios are uniform by design.</li></ul></section>
+<section><h2>4. Reconciliation &amp; benchmark notes</h2>
+<ul><li><strong>Budget reconciliation.</strong> Original $10,982,400,000.00 is revised to $10,996,530,000 and released $10,070,990,000, against $9,659,262,007.66 expenditure (95.91% utilisation).</li><li><strong>Revenue reconciliation.</strong> Assessed $11,049,170,000 is collected at $9,133,346,064.56 (82.66%).</li><li><strong>Fiscal balance.</strong> Collected revenue minus expenditure gives −$525,915,943.10.</li><li><strong>Service output.</strong> 4,226,571 resolved requests against $9,659,262,007.66 expenditure imply about $2.29 per resolved case overall; per-service cost ranges from $695 (Social Grants) to $3,518 (Public Schools).</li><li><strong>Benchmarks.</strong> All rates and thresholds are practice benchmarks for this synthetic model, not official statistics.</li></ul></section>
+<section class="pagebreak"><h2>5. The 48-step analysis</h2><p>Steps 1–48 follow the established portfolio format. SQL for each step is shown alongside its result table.</p><nav class="toc"><h3>Contents</h3><ol><li><a href="#group-1">Budget allocation & release</a> <span style="color:#5b6672;">(steps 1–7)</span></li><li><a href="#group-8">Revenue & collection</a> <span style="color:#5b6672;">(steps 8–16)</span></li><li><a href="#group-17">Expenditure & cost</a> <span style="color:#5b6672;">(steps 17–23)</span></li><li><a href="#group-24">Fiscal balance & execution</a> <span style="color:#5b6672;">(steps 24–26)</span></li><li><a href="#group-27">Demography</a> <span style="color:#5b6672;">(steps 27–31)</span></li><li><a href="#group-32">Service delivery</a> <span style="color:#5b6672;">(steps 32–38)</span></li><li><a href="#group-39">Service efficiency</a> <span style="color:#5b6672;">(steps 39–43)</span></li><li><a href="#group-44">Data quality & controls</a> <span style="color:#5b6672;">(steps 44–48)</span></li></ol></nav>
+<h3 class="group-head" id="group-1">Budget allocation & release</h3>
+<div class="step" id="q1"><div class="num">Step 01</div>
+<h4 class="q">How is the budget allocated across departments?</h4>
+<details class="sql" open><summary>SQL — Budget allocation by department</summary><pre><code>Budget allocation by department
+SELECT d.DepartmentName, SUM(b.OriginalBudgetUsd) OriginalBudgetUsd, SUM(b.RevisedBudgetUsd) RevisedBudgetUsd, SUM(b.ReleasedUsd) ReleasedUsd
+FROM FactBudget b JOIN DimDepartment d ON d.DepartmentID = b.DepartmentID
+GROUP BY d.DepartmentName ORDER BY ReleasedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OriginalBudgetUsd</th><th>RevisedBudgetUsd</th><th>ReleasedUsd</th></tr></thead><tbody><tr><td>Education</td><td>$2,288,000,000.00</td><td>$2,342,258,854.86</td><td>$2,097,755,107.84</td></tr><tr><td>Health</td><td>$1,872,000,000.00</td><td>$1,901,374,823.90</td><td>$1,763,920,952.39</td></tr><tr><td>Infrastructure</td><td>$1,664,000,000.00</td><td>$1,651,723,144.45</td><td>$1,529,378,425.28</td></tr><tr><td>Security &amp; Defence</td><td>$1,456,000,000.00</td><td>$1,421,157,496.08</td><td>$1,279,242,014.97</td></tr><tr><td>Transport</td><td>$936,000,000.00</td><td>$923,675,643.45</td><td>$858,893,682.89</td></tr><tr><td>Agriculture</td><td>$832,000,000.00</td><td>$820,345,741.88</td><td>$742,635,321.81</td></tr><tr><td>Water Resources</td><td>$624,000,000.00</td><td>$618,937,657.19</td><td>$567,879,308.35</td></tr><tr><td>Trade &amp; Industry</td><td>$520,000,000.00</td><td>$517,291,615.62</td><td>$473,566,738.09</td></tr><tr><td>Environment</td><td>$416,000,000.00</td><td>$416,343,395.38</td><td>$391,807,605.08</td></tr><tr><td>Finance &amp; Planning</td><td>$374,400,000.00</td><td>$383,416,688.56</td><td>$365,913,382.59</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OriginalBudgetUsd = $2,288,000,000.00, RevisedBudgetUsd = $2,342,258,854.86, ReleasedUsd = $2,097,755,107.84. Action: Weight scrutiny and delivery targets by department budget size.</div></div>
+<div class="step" id="q2"><div class="num">Step 02</div>
+<h4 class="q">How does the total budget change year over year?</h4>
+<details class="sql" open><summary>SQL — Total budget by year</summary><pre><code>Total budget by year
+SELECT Year, SUM(OriginalBudgetUsd) OriginalBudgetUsd, SUM(RevisedBudgetUsd) RevisedBudgetUsd, SUM(ReleasedUsd) ReleasedUsd
+FROM FactBudget GROUP BY Year ORDER BY Year;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>OriginalBudgetUsd</th><th>RevisedBudgetUsd</th><th>ReleasedUsd</th></tr></thead><tbody><tr><td>2,024.00</td><td>$5,280,000,000.00</td><td>$5,254,440,569.99</td><td>$4,829,415,575.84</td></tr><tr><td>2,025.00</td><td>$5,702,400,000.00</td><td>$5,742,084,491.38</td><td>$5,241,576,963.45</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OriginalBudgetUsd = $5,280,000,000.00, RevisedBudgetUsd = $5,254,440,569.99, ReleasedUsd = $4,829,415,575.84. Action: Plan multi-year spending against the budget trajectory, not one year.</div></div>
+<div class="step" id="q3"><div class="num">Step 03</div>
+<h4 class="q">How much did budgets change between original and revised?</h4>
+<details class="sql" open><summary>SQL — Revised versus original budget</summary><pre><code>Revised versus original budget
+SELECT d.DepartmentName, SUM(b.OriginalBudgetUsd) OriginalBudgetUsd, SUM(b.RevisedBudgetUsd) RevisedBudgetUsd,
+       SUM(b.RevisedBudgetUsd - b.OriginalBudgetUsd) VarianceUsd,
+       100.0 * SUM(b.RevisedBudgetUsd - b.OriginalBudgetUsd) / NULLIF(SUM(b.OriginalBudgetUsd),0) VariancePct
+FROM FactBudget b JOIN DimDepartment d ON d.DepartmentID = b.DepartmentID
+GROUP BY d.DepartmentName ORDER BY VariancePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>OriginalBudgetUsd</th><th>RevisedBudgetUsd</th><th>VarianceUsd</th><th>VariancePct</th></tr></thead><tbody><tr><td>Finance &amp; Planning</td><td>$374,400,000.00</td><td>$383,416,688.56</td><td>$9,016,688.56</td><td>2.41%</td></tr><tr><td>Education</td><td>$2,288,000,000.00</td><td>$2,342,258,854.86</td><td>$54,258,854.86</td><td>2.37%</td></tr><tr><td>Health</td><td>$1,872,000,000.00</td><td>$1,901,374,823.90</td><td>$29,374,823.90</td><td>1.57%</td></tr><tr><td>Environment</td><td>$416,000,000.00</td><td>$416,343,395.38</td><td>$343,395.38</td><td>0.08%</td></tr><tr><td>Trade &amp; Industry</td><td>$520,000,000.00</td><td>$517,291,615.62</td><td>$-2,708,384.38</td><td>-0.52%</td></tr><tr><td>Infrastructure</td><td>$1,664,000,000.00</td><td>$1,651,723,144.45</td><td>$-12,276,855.55</td><td>-0.74%</td></tr><tr><td>Water Resources</td><td>$624,000,000.00</td><td>$618,937,657.19</td><td>$-5,062,342.81</td><td>-0.81%</td></tr><tr><td>Transport</td><td>$936,000,000.00</td><td>$923,675,643.45</td><td>$-12,324,356.55</td><td>-1.32%</td></tr><tr><td>Agriculture</td><td>$832,000,000.00</td><td>$820,345,741.88</td><td>$-11,654,258.12</td><td>-1.40%</td></tr><tr><td>Security &amp; Defence</td><td>$1,456,000,000.00</td><td>$1,421,157,496.08</td><td>$-34,842,503.92</td><td>-2.39%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OriginalBudgetUsd = $374,400,000.00, RevisedBudgetUsd = $383,416,688.56, VarianceUsd = $9,016,688.56. Action: Explain large revisions before they become mid-year service cuts.</div></div>
+<div class="step" id="q4"><div class="num">Step 04</div>
+<h4 class="q">What share of the revised budget is actually released?</h4>
+<details class="sql" open><summary>SQL — Budget release rate by department</summary><pre><code>Budget release rate by department
+SELECT d.DepartmentName, SUM(b.RevisedBudgetUsd) RevisedBudgetUsd, SUM(b.ReleasedUsd) ReleasedUsd,
+       100.0 * SUM(b.ReleasedUsd) / NULLIF(SUM(b.RevisedBudgetUsd),0) ReleaseRatePct
+FROM FactBudget b JOIN DimDepartment d ON d.DepartmentID = b.DepartmentID
+GROUP BY d.DepartmentName ORDER BY ReleaseRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>RevisedBudgetUsd</th><th>ReleasedUsd</th><th>ReleaseRatePct</th></tr></thead><tbody><tr><td>Finance &amp; Planning</td><td>$383,416,688.56</td><td>$365,913,382.59</td><td>95.43%</td></tr><tr><td>Environment</td><td>$416,343,395.38</td><td>$391,807,605.08</td><td>94.11%</td></tr><tr><td>Transport</td><td>$923,675,643.45</td><td>$858,893,682.89</td><td>92.99%</td></tr><tr><td>Health</td><td>$1,901,374,823.90</td><td>$1,763,920,952.39</td><td>92.77%</td></tr><tr><td>Infrastructure</td><td>$1,651,723,144.45</td><td>$1,529,378,425.28</td><td>92.59%</td></tr><tr><td>Water Resources</td><td>$618,937,657.19</td><td>$567,879,308.35</td><td>91.75%</td></tr><tr><td>Trade &amp; Industry</td><td>$517,291,615.62</td><td>$473,566,738.09</td><td>91.55%</td></tr><tr><td>Agriculture</td><td>$820,345,741.88</td><td>$742,635,321.81</td><td>90.53%</td></tr><tr><td>Security &amp; Defence</td><td>$1,421,157,496.08</td><td>$1,279,242,014.97</td><td>90.01%</td></tr><tr><td>Education</td><td>$2,342,258,854.86</td><td>$2,097,755,107.84</td><td>89.56%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> RevisedBudgetUsd = $383,416,688.56, ReleasedUsd = $365,913,382.59, ReleaseRatePct = 95.43%. Action: Push release rates toward 100%; late release is a delivery risk.</div></div>
+<div class="step" id="q5"><div class="num">Step 05</div>
+<h4 class="q">How much of released budget is spent by department?</h4>
+<details class="sql" open><summary>SQL — Budget utilisation by department</summary><pre><code>Budget utilisation by department
+WITH rel AS (
+  SELECT DepartmentID, SUM(ReleasedUsd) ReleasedUsd FROM FactBudget GROUP BY DepartmentID
+), ex AS (
+  SELECT DepartmentID, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY DepartmentID
+)
+SELECT d.DepartmentName, rel.ReleasedUsd, ex.ExpenditureUsd,
+       100.0 * ex.ExpenditureUsd / NULLIF(rel.ReleasedUsd,0) UtilisationPct
+FROM rel JOIN ex ON ex.DepartmentID = rel.DepartmentID
+JOIN DimDepartment d ON d.DepartmentID = rel.DepartmentID ORDER BY UtilisationPct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>RevisedBudgetUsd</th><th>ReleasedUsd</th><th>ReleaseRatePct</th><th>ExpenditureUsd</th><th>UtilisationPct</th></tr></thead><tbody><tr><td>Health</td><td>$1,901,374,823.90</td><td>$1,763,920,952.39</td><td>92.77%</td><td>$1,757,762,518.32</td><td>99.65%</td></tr><tr><td>Water Resources</td><td>$618,937,657.19</td><td>$567,879,308.35</td><td>91.75%</td><td>$562,359,082.82</td><td>99.03%</td></tr><tr><td>Agriculture</td><td>$820,345,741.88</td><td>$742,635,321.81</td><td>90.53%</td><td>$724,959,017.66</td><td>97.62%</td></tr><tr><td>Transport</td><td>$923,675,643.45</td><td>$858,893,682.89</td><td>92.99%</td><td>$834,038,080.03</td><td>97.11%</td></tr><tr><td>Trade &amp; Industry</td><td>$517,291,615.62</td><td>$473,566,738.09</td><td>91.55%</td><td>$454,579,827.31</td><td>95.99%</td></tr><tr><td>Finance &amp; Planning</td><td>$383,416,688.56</td><td>$365,913,382.59</td><td>95.43%</td><td>$350,379,706.36</td><td>95.75%</td></tr><tr><td>Education</td><td>$2,342,258,854.86</td><td>$2,097,755,107.84</td><td>89.56%</td><td>$1,982,933,115.95</td><td>94.53%</td></tr><tr><td>Infrastructure</td><td>$1,651,723,144.45</td><td>$1,529,378,425.28</td><td>92.59%</td><td>$1,439,709,728.37</td><td>94.14%</td></tr><tr><td>Environment</td><td>$416,343,395.38</td><td>$391,807,605.08</td><td>94.11%</td><td>$367,353,748.36</td><td>93.76%</td></tr><tr><td>Security &amp; Defence</td><td>$1,421,157,496.08</td><td>$1,279,242,014.97</td><td>90.01%</td><td>$1,185,187,182.48</td><td>92.65%</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/budget_utilisation_by_dept.png" alt="Budget utilisation by department"><figcaption>Budget utilisation by department</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> RevisedBudgetUsd = $1,901,374,823.90, ReleasedUsd = $1,763,920,952.39, ReleaseRatePct = 92.77%. Action: Investigate departments far below full utilisation for execution bottlenecks.</div></div>
+<div class="step" id="q6"><div class="num">Step 06</div>
+<h4 class="q">Where is budget released but not spent?</h4>
+<details class="sql" open><summary>SQL — Underspend versus budget release by department</summary><pre><code>Underspend versus budget release by department
+WITH rel AS (SELECT DepartmentID, SUM(ReleasedUsd) ReleasedUsd FROM FactBudget GROUP BY DepartmentID),
+ex AS (SELECT DepartmentID, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY DepartmentID)
+SELECT d.DepartmentName, rel.ReleasedUsd, ex.ExpenditureUsd, rel.ReleasedUsd - ex.ExpenditureUsd UnderspendUsd
+FROM rel JOIN ex ON ex.DepartmentID = rel.DepartmentID
+JOIN DimDepartment d ON d.DepartmentID = rel.DepartmentID ORDER BY UnderspendUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>ReleasedUsd</th><th>ExpenditureUsd</th><th>UnderspendUsd</th></tr></thead><tbody><tr><td>Education</td><td>$2,097,755,107.84</td><td>$1,982,933,115.95</td><td>$114,821,991.89</td></tr><tr><td>Security &amp; Defence</td><td>$1,279,242,014.97</td><td>$1,185,187,182.48</td><td>$94,054,832.49</td></tr><tr><td>Infrastructure</td><td>$1,529,378,425.28</td><td>$1,439,709,728.37</td><td>$89,668,696.91</td></tr><tr><td>Transport</td><td>$858,893,682.89</td><td>$834,038,080.03</td><td>$24,855,602.86</td></tr><tr><td>Environment</td><td>$391,807,605.08</td><td>$367,353,748.36</td><td>$24,453,856.72</td></tr><tr><td>Trade &amp; Industry</td><td>$473,566,738.09</td><td>$454,579,827.31</td><td>$18,986,910.78</td></tr><tr><td>Agriculture</td><td>$742,635,321.81</td><td>$724,959,017.66</td><td>$17,676,304.15</td></tr><tr><td>Finance &amp; Planning</td><td>$365,913,382.59</td><td>$350,379,706.36</td><td>$15,533,676.23</td></tr><tr><td>Health</td><td>$1,763,920,952.39</td><td>$1,757,762,518.32</td><td>$6,158,434.07</td></tr><tr><td>Water Resources</td><td>$567,879,308.35</td><td>$562,359,082.82</td><td>$5,520,225.53</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ReleasedUsd = $2,097,755,107.84, ExpenditureUsd = $1,982,933,115.95, UnderspendUsd = $114,821,991.89. Action: Reallocate released-but-unspent funds to priority programmes.</div></div>
+<div class="step" id="q7"><div class="num">Step 07</div>
+<h4 class="q">How does budget release move by quarter?</h4>
+<details class="sql" open><summary>SQL — Quarterly budget release trend</summary><pre><code>Quarterly budget release trend
+SELECT Year, Quarter, SUM(ReleasedUsd) ReleasedUsd FROM FactBudget GROUP BY Year, Quarter ORDER BY Year, Quarter;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>Quarter</th><th>ReleasedUsd</th></tr></thead><tbody><tr><td>2,024.00</td><td>1.00</td><td>$1,256,000,778.50</td></tr><tr><td>2,024.00</td><td>2.00</td><td>$1,213,079,170.76</td></tr><tr><td>2,024.00</td><td>3.00</td><td>$1,163,281,010.87</td></tr><tr><td>2,024.00</td><td>4.00</td><td>$1,197,054,615.71</td></tr><tr><td>2,025.00</td><td>1.00</td><td>$1,336,723,506.19</td></tr><tr><td>2,025.00</td><td>2.00</td><td>$1,280,038,230.07</td></tr><tr><td>2,025.00</td><td>3.00</td><td>$1,290,658,078.01</td></tr><tr><td>2,025.00</td><td>4.00</td><td>$1,334,157,149.18</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ReleasedUsd = $1,256,000,778.50. Action: Smooth quarterly release so services are not starved early in the year.</div></div>
+<h3 class="group-head" id="group-8">Revenue & collection</h3>
+<div class="step" id="q8"><div class="num">Step 08</div>
+<h4 class="q">Which revenue sources raise the most money?</h4>
+<details class="sql" open><summary>SQL — Revenue collected by source</summary><pre><code>Revenue collected by source
+SELECT s.SourceName, SUM(f.AssessedUsd) AssessedUsd, SUM(f.CollectedUsd) CollectedUsd,
+       100.0 * SUM(f.CollectedUsd) / (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) SharePct
+FROM FactRevenueCollection f JOIN DimRevenueSource s ON s.SourceID = f.SourceID
+GROUP BY s.SourceName ORDER BY CollectedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>AssessedUsd</th><th>CollectedUsd</th><th>SharePct</th></tr></thead><tbody><tr><td>VAT</td><td>$3,358,835,179.83</td><td>$2,793,077,606.66</td><td>30.58%</td></tr><tr><td>PAYE Tax</td><td>$2,875,130,402.31</td><td>$2,392,082,008.05</td><td>26.19%</td></tr><tr><td>Corporate Tax</td><td>$2,177,447,615.23</td><td>$1,795,528,560.91</td><td>19.66%</td></tr><tr><td>Import Duties</td><td>$1,555,900,612.88</td><td>$1,321,981,213.01</td><td>14.47%</td></tr><tr><td>Licences &amp; Permits</td><td>$598,703,014.61</td><td>$454,132,822.77</td><td>4.97%</td></tr><tr><td>Fees &amp; Charges</td><td>$483,156,138.97</td><td>$376,543,853.16</td><td>4.12%</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/revenue_by_source.png" alt="Revenue collected by source"><figcaption>Revenue collected by source</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> AssessedUsd = $3,358,835,179.83, CollectedUsd = $2,793,077,606.66, SharePct = 30.58%. Action: Protect the largest revenue sources and broaden the base over time.</div></div>
+<div class="step" id="q9"><div class="num">Step 09</div>
+<h4 class="q">How does revenue vary by region?</h4>
+<details class="sql" open><summary>SQL — Revenue collected by region</summary><pre><code>Revenue collected by region
+SELECT r.RegionName, SUM(f.AssessedUsd) AssessedUsd, SUM(f.CollectedUsd) CollectedUsd
+FROM FactRevenueCollection f JOIN DimRegion r ON r.RegionID = f.RegionID
+GROUP BY r.RegionName ORDER BY CollectedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>AssessedUsd</th><th>CollectedUsd</th></tr></thead><tbody><tr><td>Lagos</td><td>$2,646,111,340.88</td><td>$2,178,920,246.10</td></tr><tr><td>Kano</td><td>$2,273,383,981.72</td><td>$1,880,971,074.76</td></tr><tr><td>Kaduna</td><td>$1,545,907,021.86</td><td>$1,295,930,466.14</td></tr><tr><td>Oyo</td><td>$1,406,084,188.70</td><td>$1,156,999,618.29</td></tr><tr><td>Delta</td><td>$984,363,650.61</td><td>$811,267,610.68</td></tr><tr><td>Rivers</td><td>$870,314,191.34</td><td>$727,172,583.43</td></tr><tr><td>Enugu</td><td>$700,114,684.79</td><td>$569,589,599.24</td></tr><tr><td>Abuja FCT</td><td>$622,893,903.93</td><td>$512,494,865.92</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AssessedUsd = $2,646,111,340.88, CollectedUsd = $2,178,920,246.10. Action: Target collection support to regions where revenue lags population.</div></div>
+<div class="step" id="q10"><div class="num">Step 10</div>
+<h4 class="q">Is revenue collection improving month to month?</h4>
+<details class="sql" open><summary>SQL — Monthly revenue trend</summary><pre><code>Monthly revenue trend
+SELECT MonthStart, SUM(AssessedUsd) AssessedUsd, SUM(CollectedUsd) CollectedUsd
+FROM FactRevenueCollection GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>AssessedUsd</th><th>CollectedUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>$462,223,219.44</td><td>$380,561,056.29</td></tr><tr><td>2024-02</td><td>$487,341,715.45</td><td>$406,203,030.92</td></tr><tr><td>2024-03</td><td>$534,587,278.32</td><td>$455,529,923.76</td></tr><tr><td>2024-04</td><td>$524,797,653.51</td><td>$431,375,509.68</td></tr><tr><td>2024-05</td><td>$506,812,030.90</td><td>$410,938,066.32</td></tr><tr><td>2024-06</td><td>$510,365,133.88</td><td>$434,949,551.35</td></tr><tr><td>2024-07</td><td>$451,559,800.31</td><td>$367,683,071.33</td></tr><tr><td>2024-08</td><td>$423,147,705.01</td><td>$337,910,077.48</td></tr><tr><td>2024-09</td><td>$404,751,599.77</td><td>$334,928,889.32</td></tr><tr><td>2024-10</td><td>$385,889,481.92</td><td>$323,867,427.18</td></tr><tr><td>2024-11</td><td>$387,051,683.54</td><td>$315,343,115.40</td></tr><tr><td>2024-12</td><td>$439,873,058.03</td><td>$354,142,299.12</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> AssessedUsd = $462,223,219.44, CollectedUsd = $380,561,056.29. Action: Even out collection through the year to reduce cash-flow stress.</div></div>
+<div class="step" id="q11"><div class="num">Step 11</div>
+<h4 class="q">Which revenue sources are collected most efficiently?</h4>
+<details class="sql" open><summary>SQL — Collection efficiency by source</summary><pre><code>Collection efficiency by source
+SELECT s.SourceName, SUM(f.AssessedUsd) AssessedUsd, SUM(f.CollectedUsd) CollectedUsd,
+       100.0 * SUM(f.CollectedUsd) / NULLIF(SUM(f.AssessedUsd),0) CollectionEfficiencyPct
+FROM FactRevenueCollection f JOIN DimRevenueSource s ON s.SourceID = f.SourceID
+GROUP BY s.SourceName ORDER BY CollectionEfficiencyPct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>AssessedUsd</th><th>CollectedUsd</th><th>CollectionEfficiencyPct</th></tr></thead><tbody><tr><td>Import Duties</td><td>$1,555,900,612.88</td><td>$1,321,981,213.01</td><td>84.97%</td></tr><tr><td>PAYE Tax</td><td>$2,875,130,402.31</td><td>$2,392,082,008.05</td><td>83.20%</td></tr><tr><td>VAT</td><td>$3,358,835,179.83</td><td>$2,793,077,606.66</td><td>83.16%</td></tr><tr><td>Corporate Tax</td><td>$2,177,447,615.23</td><td>$1,795,528,560.91</td><td>82.46%</td></tr><tr><td>Fees &amp; Charges</td><td>$483,156,138.97</td><td>$376,543,853.16</td><td>77.93%</td></tr><tr><td>Licences &amp; Permits</td><td>$598,703,014.61</td><td>$454,132,822.77</td><td>75.85%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AssessedUsd = $1,555,900,612.88, CollectedUsd = $1,321,981,213.01, CollectionEfficiencyPct = 84.97%. Action: Fix the weakest source's collection process first; duties lead today.</div></div>
+<div class="step" id="q12"><div class="num">Step 12</div>
+<h4 class="q">Where does the most revenue come from by source and region?</h4>
+<details class="sql" open><summary>SQL — Revenue by source and region (top 12)</summary><pre><code>Revenue by source and region (top 12)
+SELECT TOP 12 s.SourceName, r.RegionName, SUM(f.CollectedUsd) CollectedUsd
+FROM FactRevenueCollection f JOIN DimRevenueSource s ON s.SourceID = f.SourceID
+JOIN DimRegion r ON r.RegionID = f.RegionID
+GROUP BY s.SourceName, r.RegionName ORDER BY CollectedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Source</th><th>Region</th><th>CollectedUsd</th></tr></thead><tbody><tr><td>VAT</td><td>Lagos</td><td>$654,528,282.45</td></tr><tr><td>VAT</td><td>Kano</td><td>$583,359,792.33</td></tr><tr><td>PAYE Tax</td><td>Lagos</td><td>$569,671,338.97</td></tr><tr><td>PAYE Tax</td><td>Kano</td><td>$499,302,390.05</td></tr><tr><td>Corporate Tax</td><td>Lagos</td><td>$437,767,326.72</td></tr><tr><td>VAT</td><td>Kaduna</td><td>$394,484,636.61</td></tr><tr><td>VAT</td><td>Oyo</td><td>$354,832,364.15</td></tr><tr><td>Corporate Tax</td><td>Kano</td><td>$348,015,128.50</td></tr><tr><td>PAYE Tax</td><td>Kaduna</td><td>$340,762,751.62</td></tr><tr><td>Import Duties</td><td>Lagos</td><td>$314,627,726.07</td></tr><tr><td>PAYE Tax</td><td>Oyo</td><td>$299,163,271.25</td></tr><tr><td>Import Duties</td><td>Kano</td><td>$282,087,459.73</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> CollectedUsd = $654,528,282.45. Action: Focus audit and enforcement on the biggest source-region cells.</div></div>
+<div class="step" id="q13"><div class="num">Step 13</div>
+<h4 class="q">Is revenue growing year over year?</h4>
+<details class="sql" open><summary>SQL — Revenue growth year over year</summary><pre><code>Revenue growth year over year
+SELECT Year, SUM(CollectedUsd) CollectedUsd FROM (
+  SELECT YEAR(MonthStart) Year, CollectedUsd FROM FactRevenueCollection
+) x GROUP BY Year ORDER BY Year;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>CollectedUsd</th><th>GrowthPct</th></tr></thead><tbody><tr><td>2,024.00</td><td>$4,553,432,018.15</td><td>0.00%</td></tr><tr><td>2,025.00</td><td>$4,579,914,046.41</td><td>0.58%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> CollectedUsd = $4,553,432,018.15, GrowthPct = 0.00%. Action: Grow revenue faster than expenditure to close the structural gap.</div></div>
+<div class="step" id="q14"><div class="num">Step 14</div>
+<h4 class="q">What is the tax versus non-tax revenue mix?</h4>
+<details class="sql" open><summary>SQL — Tax versus non-tax revenue share</summary><pre><code>Tax versus non-tax revenue share
+SELECT s.RevenueType, SUM(f.CollectedUsd) CollectedUsd,
+       100.0 * SUM(f.CollectedUsd) / (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) SharePct
+FROM FactRevenueCollection f JOIN DimRevenueSource s ON s.SourceID = f.SourceID
+GROUP BY s.RevenueType;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>RevenueType</th><th>CollectedUsd</th><th>SharePct</th></tr></thead><tbody><tr><td>Non-tax</td><td>$830,676,675.93</td><td>9.09%</td></tr><tr><td>Tax</td><td>$8,302,669,388.63</td><td>90.91%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> CollectedUsd = $830,676,675.93, SharePct = 9.09%. Action: Maintain a healthy tax share while strengthening non-tax collection.</div></div>
+<div class="step" id="q15"><div class="num">Step 15</div>
+<h4 class="q">How much revenue is raised per person by region?</h4>
+<details class="sql" open><summary>SQL — Revenue per capita by region</summary><pre><code>Revenue per capita by region
+WITH pop AS (SELECT RegionID, SUM(Population) Population FROM DimDemographic WHERE Year = 2025 GROUP BY RegionID)
+SELECT r.RegionName, pop.Population, SUM(f.CollectedUsd) CollectedUsd,
+       SUM(f.CollectedUsd) / NULLIF(pop.Population,0) RevenuePerCapitaUsd
+FROM FactRevenueCollection f JOIN DimRegion r ON r.RegionID = f.RegionID
+JOIN pop ON pop.RegionID = f.RegionID
+GROUP BY r.RegionName, pop.Population ORDER BY RevenuePerCapitaUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Population</th><th>CollectedUsd</th><th>RevenuePerCapitaUsd</th></tr></thead><tbody><tr><td>Delta</td><td>5,739,996.00</td><td>$811,267,610.68</td><td>$141.34</td></tr><tr><td>Kaduna</td><td>9,224,998.00</td><td>$1,295,930,466.14</td><td>$140.48</td></tr><tr><td>Kano</td><td>13,427,496.00</td><td>$1,880,971,074.76</td><td>$140.08</td></tr><tr><td>Rivers</td><td>5,227,497.00</td><td>$727,172,583.43</td><td>$139.11</td></tr><tr><td>Abuja FCT</td><td>3,689,996.00</td><td>$512,494,865.92</td><td>$138.89</td></tr><tr><td>Lagos</td><td>15,784,997.00</td><td>$2,178,920,246.10</td><td>$138.04</td></tr><tr><td>Oyo</td><td>8,404,997.00</td><td>$1,156,999,618.29</td><td>$137.66</td></tr><tr><td>Enugu</td><td>4,202,497.00</td><td>$569,589,599.24</td><td>$135.54</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Population = 5,739,996.00, CollectedUsd = $811,267,610.68, RevenuePerCapitaUsd = $141.34. Action: Compare revenue per capita with local economic activity and need.</div></div>
+<div class="step" id="q16"><div class="num">Step 16</div>
+<h4 class="q">Which regions contribute the most revenue?</h4>
+<details class="sql" open><summary>SQL — Top revenue regions</summary><pre><code>Top revenue regions
+SELECT TOP 5 r.RegionName, SUM(f.CollectedUsd) CollectedUsd
+FROM FactRevenueCollection f JOIN DimRegion r ON r.RegionID = f.RegionID
+GROUP BY r.RegionName ORDER BY CollectedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>AssessedUsd</th><th>CollectedUsd</th></tr></thead><tbody><tr><td>Lagos</td><td>$2,646,111,340.88</td><td>$2,178,920,246.10</td></tr><tr><td>Kano</td><td>$2,273,383,981.72</td><td>$1,880,971,074.76</td></tr><tr><td>Kaduna</td><td>$1,545,907,021.86</td><td>$1,295,930,466.14</td></tr><tr><td>Oyo</td><td>$1,406,084,188.70</td><td>$1,156,999,618.29</td></tr><tr><td>Delta</td><td>$984,363,650.61</td><td>$811,267,610.68</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AssessedUsd = $2,646,111,340.88, CollectedUsd = $2,178,920,246.10. Action: Recognise high-contributing regions and replicate their collection practices.</div></div>
+<h3 class="group-head" id="group-17">Expenditure & cost</h3>
+<div class="step" id="q17"><div class="num">Step 17</div>
+<h4 class="q">Which departments spend the most?</h4>
+<details class="sql" open><summary>SQL — Public expenditure by department</summary><pre><code>Public expenditure by department
+SELECT d.DepartmentName, SUM(e.AmountUsd) ExpenditureUsd
+FROM FactExpenditure e JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID
+GROUP BY d.DepartmentName ORDER BY ExpenditureUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>ExpenditureUsd</th></tr></thead><tbody><tr><td>Education</td><td>$1,982,933,115.95</td></tr><tr><td>Health</td><td>$1,757,762,518.32</td></tr><tr><td>Infrastructure</td><td>$1,439,709,728.37</td></tr><tr><td>Security &amp; Defence</td><td>$1,185,187,182.48</td></tr><tr><td>Transport</td><td>$834,038,080.03</td></tr><tr><td>Agriculture</td><td>$724,959,017.66</td></tr><tr><td>Water Resources</td><td>$562,359,082.82</td></tr><tr><td>Trade &amp; Industry</td><td>$454,579,827.31</td></tr><tr><td>Environment</td><td>$367,353,748.36</td></tr><tr><td>Finance &amp; Planning</td><td>$350,379,706.36</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $1,982,933,115.95. Action: Review the largest spending departments for efficiency and value.</div></div>
+<div class="step" id="q18"><div class="num">Step 18</div>
+<h4 class="q">What are the main expenditure categories?</h4>
+<details class="sql" open><summary>SQL — Expenditure by category</summary><pre><code>Expenditure by category
+SELECT Category, SUM(AmountUsd) ExpenditureUsd,
+       100.0 * SUM(AmountUsd) / (SELECT SUM(AmountUsd) FROM FactExpenditure) SharePct
+FROM FactExpenditure GROUP BY Category ORDER BY ExpenditureUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Category</th><th>ExpenditureUsd</th><th>SharePct</th></tr></thead><tbody><tr><td>Personnel</td><td>$3,296,358,448.21</td><td>34.13%</td></tr><tr><td>Capital Projects</td><td>$2,884,718,055.56</td><td>29.86%</td></tr><tr><td>Goods &amp; Services</td><td>$2,128,031,721.87</td><td>22.03%</td></tr><tr><td>Transfers</td><td>$867,036,070.12</td><td>8.98%</td></tr><tr><td>Debt Service</td><td>$483,117,711.90</td><td>5.00%</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/expenditure_by_category.png" alt="Expenditure by category"><figcaption>Expenditure by category</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $3,296,358,448.21, SharePct = 34.13%. Action: Balance personnel, capital and goods spending against priorities.</div></div>
+<div class="step" id="q19"><div class="num">Step 19</div>
+<h4 class="q">How is expenditure distributed across regions?</h4>
+<details class="sql" open><summary>SQL — Expenditure by region</summary><pre><code>Expenditure by region
+SELECT r.RegionName, SUM(e.AmountUsd) ExpenditureUsd
+FROM FactExpenditure e JOIN DimRegion r ON r.RegionID = e.RegionID
+GROUP BY r.RegionName ORDER BY ExpenditureUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>ExpenditureUsd</th></tr></thead><tbody><tr><td>Lagos</td><td>$2,320,794,425.28</td></tr><tr><td>Kano</td><td>$1,967,231,488.35</td></tr><tr><td>Kaduna</td><td>$1,365,896,968.81</td></tr><tr><td>Oyo</td><td>$1,244,799,070.05</td></tr><tr><td>Delta</td><td>$837,131,345.54</td></tr><tr><td>Rivers</td><td>$767,203,536.64</td></tr><tr><td>Enugu</td><td>$613,895,277.71</td></tr><tr><td>Abuja FCT</td><td>$542,309,895.28</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $2,320,794,425.28. Action: Align regional spending with regional needs and population.</div></div>
+<div class="step" id="q20"><div class="num">Step 20</div>
+<h4 class="q">How does expenditure move month to month?</h4>
+<details class="sql" open><summary>SQL — Monthly expenditure trend</summary><pre><code>Monthly expenditure trend
+SELECT MonthStart, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>ExpenditureUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>$393,456,337.36</td></tr><tr><td>2024-02</td><td>$396,687,958.58</td></tr><tr><td>2024-03</td><td>$385,333,774.97</td></tr><tr><td>2024-04</td><td>$389,980,574.68</td></tr><tr><td>2024-05</td><td>$383,100,676.60</td></tr><tr><td>2024-06</td><td>$387,590,448.74</td></tr><tr><td>2024-07</td><td>$388,797,306.64</td></tr><tr><td>2024-08</td><td>$384,779,329.38</td></tr><tr><td>2024-09</td><td>$388,782,441.84</td></tr><tr><td>2024-10</td><td>$381,412,546.98</td></tr><tr><td>2024-11</td><td>$378,449,035.74</td></tr><tr><td>2024-12</td><td>$393,045,677.27</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $393,456,337.36. Action: Use monthly spending patterns to forecast cash requirements.</div></div>
+<div class="step" id="q21"><div class="num">Step 21</div>
+<h4 class="q">Are departments overspending or underspending against release?</h4>
+<details class="sql" open><summary>SQL — Expenditure versus budget variance by department</summary><pre><code>Expenditure versus budget variance by department
+WITH rel AS (SELECT DepartmentID, SUM(ReleasedUsd) ReleasedUsd FROM FactBudget GROUP BY DepartmentID),
+ex AS (SELECT DepartmentID, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY DepartmentID)
+SELECT d.DepartmentName, rel.ReleasedUsd, ex.ExpenditureUsd, rel.ReleasedUsd - ex.ExpenditureUsd VarianceUsd,
+       100.0 * ex.ExpenditureUsd / NULLIF(rel.ReleasedUsd,0) ExecutionPct
+FROM rel JOIN ex ON ex.DepartmentID = rel.DepartmentID
+JOIN DimDepartment d ON d.DepartmentID = rel.DepartmentID ORDER BY VarianceUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Dept</th><th>ReleasedUsd</th><th>ExpenditureUsd</th><th>VarianceUsd</th><th>ExecutionPct</th></tr></thead><tbody><tr><td>Education</td><td>$2,097,755,107.84</td><td>$1,982,933,115.95</td><td>$114,821,991.89</td><td>94.53%</td></tr><tr><td>Security &amp; Defence</td><td>$1,279,242,014.97</td><td>$1,185,187,182.48</td><td>$94,054,832.49</td><td>92.65%</td></tr><tr><td>Infrastructure</td><td>$1,529,378,425.28</td><td>$1,439,709,728.37</td><td>$89,668,696.91</td><td>94.14%</td></tr><tr><td>Transport</td><td>$858,893,682.89</td><td>$834,038,080.03</td><td>$24,855,602.86</td><td>97.11%</td></tr><tr><td>Environment</td><td>$391,807,605.08</td><td>$367,353,748.36</td><td>$24,453,856.72</td><td>93.76%</td></tr><tr><td>Trade &amp; Industry</td><td>$473,566,738.09</td><td>$454,579,827.31</td><td>$18,986,910.78</td><td>95.99%</td></tr><tr><td>Agriculture</td><td>$742,635,321.81</td><td>$724,959,017.66</td><td>$17,676,304.15</td><td>97.62%</td></tr><tr><td>Finance &amp; Planning</td><td>$365,913,382.59</td><td>$350,379,706.36</td><td>$15,533,676.23</td><td>95.75%</td></tr><tr><td>Health</td><td>$1,763,920,952.39</td><td>$1,757,762,518.32</td><td>$6,158,434.07</td><td>99.65%</td></tr><tr><td>Water Resources</td><td>$567,879,308.35</td><td>$562,359,082.82</td><td>$5,520,225.53</td><td>99.03%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ReleasedUsd = $2,097,755,107.84, ExpenditureUsd = $1,982,933,115.95, VarianceUsd = $114,821,991.89. Action: Act on large positive variances; they signal weak execution capacity.</div></div>
+<div class="step" id="q22"><div class="num">Step 22</div>
+<h4 class="q">What share of spending is capital versus recurrent?</h4>
+<details class="sql" open><summary>SQL — Capital versus recurrent expenditure</summary><pre><code>Capital versus recurrent expenditure
+SELECT CASE WHEN Category = &#x27;Capital Projects&#x27; THEN &#x27;Capital&#x27; ELSE &#x27;Recurrent&#x27; END ExpenditureType,
+       SUM(AmountUsd) ExpenditureUsd,
+       100.0 * SUM(AmountUsd) / (SELECT SUM(AmountUsd) FROM FactExpenditure) SharePct
+FROM FactExpenditure GROUP BY CASE WHEN Category = &#x27;Capital Projects&#x27; THEN &#x27;Capital&#x27; ELSE &#x27;Recurrent&#x27; END;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>ExpenditureType</th><th>ExpenditureUsd</th><th>SharePct</th></tr></thead><tbody><tr><td>Capital</td><td>$2,884,718,055.56</td><td>29.86%</td></tr><tr><td>Recurrent</td><td>$6,774,543,952.10</td><td>70.14%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $2,884,718,055.56, SharePct = 29.86%. Action: Keep capital spending at a healthy share of the total to build assets.</div></div>
+<div class="step" id="q23"><div class="num">Step 23</div>
+<h4 class="q">How much is spent per person by region?</h4>
+<details class="sql" open><summary>SQL — Expenditure per capita by region</summary><pre><code>Expenditure per capita by region
+WITH pop AS (SELECT RegionID, SUM(Population) Population FROM DimDemographic WHERE Year = 2025 GROUP BY RegionID)
+SELECT r.RegionName, pop.Population, SUM(e.AmountUsd) ExpenditureUsd,
+       SUM(e.AmountUsd) / NULLIF(pop.Population,0) ExpenditurePerCapitaUsd
+FROM FactExpenditure e JOIN DimRegion r ON r.RegionID = e.RegionID
+JOIN pop ON pop.RegionID = e.RegionID
+GROUP BY r.RegionName, pop.Population ORDER BY ExpenditurePerCapitaUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Population</th><th>ExpenditureUsd</th><th>ExpenditurePerCapitaUsd</th></tr></thead><tbody><tr><td>Oyo</td><td>8,404,997.00</td><td>$1,244,799,070.05</td><td>$148.10</td></tr><tr><td>Kaduna</td><td>9,224,998.00</td><td>$1,365,896,968.81</td><td>$148.06</td></tr><tr><td>Lagos</td><td>15,784,997.00</td><td>$2,320,794,425.28</td><td>$147.03</td></tr><tr><td>Abuja FCT</td><td>3,689,996.00</td><td>$542,309,895.28</td><td>$146.97</td></tr><tr><td>Rivers</td><td>5,227,497.00</td><td>$767,203,536.64</td><td>$146.76</td></tr><tr><td>Kano</td><td>13,427,496.00</td><td>$1,967,231,488.35</td><td>$146.51</td></tr><tr><td>Enugu</td><td>4,202,497.00</td><td>$613,895,277.71</td><td>$146.08</td></tr><tr><td>Delta</td><td>5,739,996.00</td><td>$837,131,345.54</td><td>$145.84</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Population = 8,404,997.00, ExpenditureUsd = $1,244,799,070.05, ExpenditurePerCapitaUsd = $148.10. Action: Ensure per-capita spending is not systematically skewed by region.</div></div>
+<h3 class="group-head" id="group-24">Fiscal balance & execution</h3>
+<div class="step" id="q24"><div class="num">Step 24</div>
+<h4 class="q">Does revenue cover expenditure each month?</h4>
+<details class="sql" open><summary>SQL — Fiscal balance by month</summary><pre><code>Fiscal balance by month
+WITH rev AS (SELECT MonthStart, SUM(CollectedUsd) RevenueUsd FROM FactRevenueCollection GROUP BY MonthStart),
+exp AS (SELECT MonthStart, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY MonthStart)
+SELECT rev.MonthStart, rev.RevenueUsd, exp.ExpenditureUsd, rev.RevenueUsd - exp.ExpenditureUsd FiscalBalanceUsd
+FROM rev JOIN exp ON exp.MonthStart = rev.MonthStart ORDER BY rev.MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>CollectedUsd</th><th>ExpenditureUsd</th><th>FiscalBalanceUsd</th></tr></thead><tbody><tr><td>2024-01</td><td>$380,561,056.29</td><td>$393,456,337.36</td><td>$-12,895,281.07</td></tr><tr><td>2024-02</td><td>$406,203,030.92</td><td>$396,687,958.58</td><td>$9,515,072.34</td></tr><tr><td>2024-03</td><td>$455,529,923.76</td><td>$385,333,774.97</td><td>$70,196,148.79</td></tr><tr><td>2024-04</td><td>$431,375,509.68</td><td>$389,980,574.68</td><td>$41,394,935.00</td></tr><tr><td>2024-05</td><td>$410,938,066.32</td><td>$383,100,676.60</td><td>$27,837,389.72</td></tr><tr><td>2024-06</td><td>$434,949,551.35</td><td>$387,590,448.74</td><td>$47,359,102.61</td></tr><tr><td>2024-07</td><td>$367,683,071.33</td><td>$388,797,306.64</td><td>$-21,114,235.31</td></tr><tr><td>2024-08</td><td>$337,910,077.48</td><td>$384,779,329.38</td><td>$-46,869,251.90</td></tr><tr><td>2024-09</td><td>$334,928,889.32</td><td>$388,782,441.84</td><td>$-53,853,552.52</td></tr><tr><td>2024-10</td><td>$323,867,427.18</td><td>$381,412,546.98</td><td>$-57,545,119.80</td></tr><tr><td>2024-11</td><td>$315,343,115.40</td><td>$378,449,035.74</td><td>$-63,105,920.34</td></tr><tr><td>2024-12</td><td>$354,142,299.12</td><td>$393,045,677.27</td><td>$-38,903,378.15</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p><figure class="chart"><img src="outputs/charts/monthly_revenue_expenditure.png" alt="Fiscal balance by month"><figcaption>Fiscal balance by month</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> CollectedUsd = $380,561,056.29, ExpenditureUsd = $393,456,337.36, FiscalBalanceUsd = $-12,895,281.07. Action: Use surplus months to build reserves for deficit months.</div></div>
+<div class="step" id="q25"><div class="num">Step 25</div>
+<h4 class="q">Which regions run the largest fiscal deficits?</h4>
+<details class="sql" open><summary>SQL — Fiscal balance by region</summary><pre><code>Fiscal balance by region
+WITH rev AS (SELECT RegionID, SUM(CollectedUsd) RevenueUsd FROM FactRevenueCollection GROUP BY RegionID),
+exp AS (SELECT RegionID, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY RegionID)
+SELECT r.RegionName, rev.RevenueUsd, exp.ExpenditureUsd, rev.RevenueUsd - exp.ExpenditureUsd FiscalBalanceUsd
+FROM rev JOIN exp ON exp.RegionID = rev.RegionID
+JOIN DimRegion r ON r.RegionID = rev.RegionID ORDER BY FiscalBalanceUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>RevenueUsd</th><th>ExpenditureUsd</th><th>FiscalBalanceUsd</th></tr></thead><tbody><tr><td>Delta</td><td>$811,267,610.68</td><td>$837,131,345.54</td><td>$-25,863,734.86</td></tr><tr><td>Abuja FCT</td><td>$512,494,865.92</td><td>$542,309,895.28</td><td>$-29,815,029.36</td></tr><tr><td>Rivers</td><td>$727,172,583.43</td><td>$767,203,536.64</td><td>$-40,030,953.21</td></tr><tr><td>Enugu</td><td>$569,589,599.24</td><td>$613,895,277.71</td><td>$-44,305,678.47</td></tr><tr><td>Kaduna</td><td>$1,295,930,466.14</td><td>$1,365,896,968.81</td><td>$-69,966,502.67</td></tr><tr><td>Kano</td><td>$1,880,971,074.76</td><td>$1,967,231,488.35</td><td>$-86,260,413.59</td></tr><tr><td>Oyo</td><td>$1,156,999,618.29</td><td>$1,244,799,070.05</td><td>$-87,799,451.76</td></tr><tr><td>Lagos</td><td>$2,178,920,246.10</td><td>$2,320,794,425.28</td><td>$-141,874,179.18</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> RevenueUsd = $811,267,610.68, ExpenditureUsd = $837,131,345.54, FiscalBalanceUsd = $-25,863,734.86. Action: Direct transfers or grants to the regions with the largest gaps.</div></div>
+<div class="step" id="q26"><div class="num">Step 26</div>
+<h4 class="q">How is the budget executed month by month?</h4>
+<details class="sql" open><summary>SQL — Budget execution rate by month</summary><pre><code>Budget execution rate by month
+SELECT e.MonthStart, SUM(e.AmountUsd) ExpenditureUsd,
+       100.0 * SUM(e.AmountUsd) / (SELECT SUM(OriginalBudgetUsd) / 24.0 FROM FactBudget) ExecutionRatePct
+FROM FactExpenditure e GROUP BY e.MonthStart ORDER BY e.MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>ExpenditureUsd</th><th>ExecutionRatePct</th></tr></thead><tbody><tr><td>2024-01</td><td>$393,456,337.36</td><td>85.98%</td></tr><tr><td>2024-02</td><td>$396,687,958.58</td><td>86.69%</td></tr><tr><td>2024-03</td><td>$385,333,774.97</td><td>84.21%</td></tr><tr><td>2024-04</td><td>$389,980,574.68</td><td>85.22%</td></tr><tr><td>2024-05</td><td>$383,100,676.60</td><td>83.72%</td></tr><tr><td>2024-06</td><td>$387,590,448.74</td><td>84.70%</td></tr><tr><td>2024-07</td><td>$388,797,306.64</td><td>84.96%</td></tr><tr><td>2024-08</td><td>$384,779,329.38</td><td>84.09%</td></tr><tr><td>2024-09</td><td>$388,782,441.84</td><td>84.96%</td></tr><tr><td>2024-10</td><td>$381,412,546.98</td><td>83.35%</td></tr><tr><td>2024-11</td><td>$378,449,035.74</td><td>82.70%</td></tr><tr><td>2024-12</td><td>$393,045,677.27</td><td>85.89%</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> ExpenditureUsd = $393,456,337.36, ExecutionRatePct = 85.98%. Action: Keep execution near 100% of the monthly budget run-rate.</div></div>
+<h3 class="group-head" id="group-27">Demography</h3>
+<div class="step" id="q27"><div class="num">Step 27</div>
+<h4 class="q">How large is the population by region?</h4>
+<details class="sql" open><summary>SQL — Population by region (2025)</summary><pre><code>Population by region (2025)
+SELECT r.RegionName, SUM(d.Population) Population
+FROM DimDemographic d JOIN DimRegion r ON r.RegionID = d.RegionID
+WHERE d.Year = 2025 GROUP BY r.RegionName ORDER BY Population DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Population</th></tr></thead><tbody><tr><td>Lagos</td><td>15,784,997.00</td></tr><tr><td>Kano</td><td>13,427,496.00</td></tr><tr><td>Kaduna</td><td>9,224,998.00</td></tr><tr><td>Oyo</td><td>8,404,997.00</td></tr><tr><td>Delta</td><td>5,739,996.00</td></tr><tr><td>Rivers</td><td>5,227,497.00</td></tr><tr><td>Enugu</td><td>4,202,497.00</td></tr><tr><td>Abuja FCT</td><td>3,689,996.00</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/population_by_region.png" alt="Population by region (2025)"><figcaption>Population by region (2025)</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Population = 15,784,997.00. Action: Use population data to size services and allocate budgets.</div></div>
+<div class="step" id="q28"><div class="num">Step 28</div>
+<h4 class="q">What is the age structure of the population?</h4>
+<details class="sql" open><summary>SQL — Population by age band (2025)</summary><pre><code>Population by age band (2025)
+SELECT AgeBand, SUM(Population) Population, 100.0 * SUM(Population) / (SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025) SharePct
+FROM DimDemographic WHERE Year = 2025 GROUP BY AgeBand ORDER BY AgeBand;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>AgeBand</th><th>Population</th><th>SharePct</th></tr></thead><tbody><tr><td>0-14</td><td>18,396,693.00</td><td>28.00%</td></tr><tr><td>15-64</td><td>42,706,614.00</td><td>65.00%</td></tr><tr><td>65+</td><td>4,599,167.00</td><td>7.00%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Population = 18,396,693.00, SharePct = 28.00%. Action: Plan schools and clinics for the 0-14 and 65+ cohorts.</div></div>
+<div class="step" id="q29"><div class="num">Step 29</div>
+<h4 class="q">How is the population split by gender?</h4>
+<details class="sql" open><summary>SQL — Population by gender (2025)</summary><pre><code>Population by gender (2025)
+SELECT Gender, SUM(Population) Population, 100.0 * SUM(Population) / (SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025) SharePct
+FROM DimDemographic WHERE Year = 2025 GROUP BY Gender;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Gender</th><th>Population</th><th>SharePct</th></tr></thead><tbody><tr><td>Female</td><td>32,982,641.00</td><td>50.20%</td></tr><tr><td>Male</td><td>32,719,833.00</td><td>49.80%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Population = 32,982,641.00, SharePct = 50.20%. Action: Track gender balance to ensure equitable service access.</div></div>
+<div class="step" id="q30"><div class="num">Step 30</div>
+<h4 class="q">What is the dependency ratio by region?</h4>
+<details class="sql" open><summary>SQL — Dependency ratio by region</summary><pre><code>Dependency ratio by region
+SELECT r.RegionName,
+       100.0 * (SUM(CASE WHEN AgeBand IN (&#x27;0-14&#x27;,&#x27;65+&#x27;) THEN Population ELSE 0 END) /
+                NULLIF(SUM(CASE WHEN AgeBand = &#x27;15-64&#x27; THEN Population ELSE 0 END), 0)) DependencyRatioPct
+FROM DimDemographic d JOIN DimRegion r ON r.RegionID = d.RegionID
+WHERE d.Year = 2025 GROUP BY r.RegionName ORDER BY DependencyRatioPct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>DependencyRatioPct</th></tr></thead><tbody><tr><td>Lagos</td><td>53.85%</td></tr><tr><td>Abuja FCT</td><td>53.85%</td></tr><tr><td>Kano</td><td>53.85%</td></tr><tr><td>Rivers</td><td>53.85%</td></tr><tr><td>Oyo</td><td>53.85%</td></tr><tr><td>Enugu</td><td>53.85%</td></tr><tr><td>Kaduna</td><td>53.85%</td></tr><tr><td>Delta</td><td>53.85%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> DependencyRatioPct = 53.85%. Action: Direct social spending to regions with high dependency burdens.</div></div>
+<div class="step" id="q31"><div class="num">Step 31</div>
+<h4 class="q">How fast is the population growing by region?</h4>
+<details class="sql" open><summary>SQL — Population growth by region</summary><pre><code>Population growth by region
+WITH p AS (SELECT RegionID, SUM(CASE WHEN Year = 2024 THEN Population END) P2024,
+                  SUM(CASE WHEN Year = 2025 THEN Population END) P2025
+           FROM DimDemographic GROUP BY RegionID)
+SELECT r.RegionName, p.P2024 Population2024, p.P2025 Population2025,
+       100.0 * (p.P2025 - p.P2024) / NULLIF(p.P2024,0) GrowthPct
+FROM p JOIN DimRegion r ON r.RegionID = p.RegionID ORDER BY GrowthPct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Population2024</th><th>Population2025</th><th>GrowthPct</th></tr></thead><tbody><tr><td>Lagos</td><td>15,400,000.00</td><td>15,784,997.00</td><td>2.50%</td></tr><tr><td>Abuja FCT</td><td>3,600,000.00</td><td>3,689,996.00</td><td>2.50%</td></tr><tr><td>Kano</td><td>13,100,000.00</td><td>13,427,496.00</td><td>2.50%</td></tr><tr><td>Rivers</td><td>5,100,000.00</td><td>5,227,497.00</td><td>2.50%</td></tr><tr><td>Oyo</td><td>8,200,000.00</td><td>8,404,997.00</td><td>2.50%</td></tr><tr><td>Enugu</td><td>4,100,000.00</td><td>4,202,497.00</td><td>2.50%</td></tr><tr><td>Kaduna</td><td>9,000,000.00</td><td>9,224,998.00</td><td>2.50%</td></tr><tr><td>Delta</td><td>5,600,000.00</td><td>5,739,996.00</td><td>2.50%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Population2024 = 15,400,000.00, Population2025 = 15,784,997.00, GrowthPct = 2.50%. Action: Plan infrastructure ahead of the fastest-growing regions.</div></div>
+<h3 class="group-head" id="group-32">Service delivery</h3>
+<div class="step" id="q32"><div class="num">Step 32</div>
+<h4 class="q">Which public services carry the most demand?</h4>
+<details class="sql" open><summary>SQL — Service volume by service</summary><pre><code>Service volume by service
+SELECT s.ServiceName, SUM(f.Requests) Requests, SUM(f.Resolved) Resolved, SUM(f.Backlog) Backlog,
+       AVG(1.0 * f.AvgWaitDays) AvgWaitDays, AVG(f.SatisfactionScore) SatisfactionScore
+FROM FactServiceDelivery f JOIN DimService s ON s.ServiceID = f.ServiceID
+GROUP BY s.ServiceName ORDER BY Requests DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>Requests</th><th>Resolved</th><th>Backlog</th><th>AvgWaitDays</th><th>SatisfactionScore</th></tr></thead><tbody><tr><td>Primary Healthcare</td><td>707,345.00</td><td>637,949.00</td><td>98,043.00</td><td>9.74</td><td>78.15</td></tr><tr><td>Business Licensing</td><td>673,355.00</td><td>607,175.00</td><td>96,033.00</td><td>4.31</td><td>78.39</td></tr><tr><td>Public Schools</td><td>624,445.00</td><td>563,699.00</td><td>89,458.00</td><td>6.38</td><td>78.20</td></tr><tr><td>Waste Management</td><td>585,078.00</td><td>522,691.00</td><td>82,258.00</td><td>7.44</td><td>77.90</td></tr><tr><td>Social Grants</td><td>552,878.00</td><td>504,037.00</td><td>77,878.00</td><td>8.43</td><td>79.08</td></tr><tr><td>Water Supply</td><td>551,711.00</td><td>500,366.00</td><td>77,484.00</td><td>12.88</td><td>78.83</td></tr><tr><td>Public Transport</td><td>513,310.00</td><td>461,740.00</td><td>70,810.00</td><td>11.79</td><td>78.24</td></tr><tr><td>Road Maintenance</td><td>473,490.00</td><td>428,914.00</td><td>64,785.00</td><td>19.20</td><td>77.74</td></tr></tbody></table></div><figure class="chart"><img src="outputs/charts/service_volume.png" alt="Service volume by service"><figcaption>Service volume by service</figcaption></figure>
+<div class="insight"><strong>Insight.</strong> Requests = 707,345.00, Resolved = 637,949.00, Backlog = 98,043.00. Action: Prioritise capacity for the highest-demand services.</div></div>
+<div class="step" id="q33"><div class="num">Step 33</div>
+<h4 class="q">How does service demand vary by region?</h4>
+<details class="sql" open><summary>SQL — Service volume by region</summary><pre><code>Service volume by region
+SELECT r.RegionName, SUM(f.Requests) Requests, SUM(f.Resolved) Resolved, SUM(f.Backlog) Backlog,
+       AVG(f.SatisfactionScore) SatisfactionScore
+FROM FactServiceDelivery f JOIN DimRegion r ON r.RegionID = f.RegionID
+GROUP BY r.RegionName ORDER BY Requests DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Requests</th><th>Resolved</th><th>Backlog</th><th>SatisfactionScore</th></tr></thead><tbody><tr><td>Lagos</td><td>1,130,847.00</td><td>1,018,831.00</td><td>162,771.00</td><td>78.06</td></tr><tr><td>Kano</td><td>936,753.00</td><td>844,959.00</td><td>133,256.00</td><td>78.02</td></tr><tr><td>Kaduna</td><td>662,678.00</td><td>598,566.00</td><td>93,987.00</td><td>78.31</td></tr><tr><td>Oyo</td><td>593,638.00</td><td>536,058.00</td><td>81,005.00</td><td>79.00</td></tr><tr><td>Delta</td><td>415,816.00</td><td>375,301.00</td><td>56,914.00</td><td>78.67</td></tr><tr><td>Rivers</td><td>379,811.00</td><td>343,463.00</td><td>50,660.00</td><td>78.69</td></tr><tr><td>Enugu</td><td>297,017.00</td><td>269,389.00</td><td>40,875.00</td><td>77.66</td></tr><tr><td>Abuja FCT</td><td>265,052.00</td><td>240,004.00</td><td>37,281.00</td><td>78.12</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Requests = 1,130,847.00, Resolved = 1,018,831.00, Backlog = 162,771.00. Action: Shift resources toward regions generating the most requests.</div></div>
+<div class="step" id="q34"><div class="num">Step 34</div>
+<h4 class="q">Is the service backlog growing or shrinking?</h4>
+<details class="sql" open><summary>SQL — Service backlog trend</summary><pre><code>Service backlog trend
+SELECT MonthStart, SUM(Backlog) Backlog FROM FactServiceDelivery GROUP BY MonthStart ORDER BY MonthStart;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th>Backlog</th></tr></thead><tbody><tr><td>2024-01</td><td>29,968.00</td></tr><tr><td>2024-02</td><td>27,297.00</td></tr><tr><td>2024-03</td><td>29,935.00</td></tr><tr><td>2024-04</td><td>27,719.00</td></tr><tr><td>2024-05</td><td>26,769.00</td></tr><tr><td>2024-06</td><td>27,047.00</td></tr><tr><td>2024-07</td><td>29,220.00</td></tr><tr><td>2024-08</td><td>29,511.00</td></tr><tr><td>2024-09</td><td>26,499.00</td></tr><tr><td>2024-10</td><td>26,191.00</td></tr><tr><td>2024-11</td><td>25,202.00</td></tr><tr><td>2024-12</td><td>26,321.00</td></tr></tbody></table></div><p style="font-size:.82rem;color:#5b6672;">Showing 12 of 24 rows.</p>
+<div class="insight"><strong>Insight.</strong> Backlog = 29,968.00. Action: Treat a rising backlog as an early warning on capacity.</div></div>
+<div class="step" id="q35"><div class="num">Step 35</div>
+<h4 class="q">Which services make people wait longest?</h4>
+<details class="sql" open><summary>SQL — Average wait time by service</summary><pre><code>Average wait time by service
+SELECT s.ServiceName, AVG(1.0 * f.AvgWaitDays) AvgWaitDays
+FROM FactServiceDelivery f JOIN DimService s ON s.ServiceID = f.ServiceID
+GROUP BY s.ServiceName ORDER BY AvgWaitDays DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>AvgWaitDays</th></tr></thead><tbody><tr><td>Road Maintenance</td><td>19.20</td></tr><tr><td>Water Supply</td><td>12.90</td></tr><tr><td>Public Transport</td><td>11.80</td></tr><tr><td>Primary Healthcare</td><td>9.70</td></tr><tr><td>Social Grants</td><td>8.40</td></tr><tr><td>Waste Management</td><td>7.40</td></tr><tr><td>Public Schools</td><td>6.40</td></tr><tr><td>Business Licensing</td><td>4.30</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AvgWaitDays = 19.20. Action: Cut wait times in road maintenance, water and transport first.</div></div>
+<div class="step" id="q36"><div class="num">Step 36</div>
+<h4 class="q">How satisfied are citizens with each service?</h4>
+<details class="sql" open><summary>SQL — Satisfaction score by service</summary><pre><code>Satisfaction score by service
+SELECT s.ServiceName, AVG(f.SatisfactionScore) AvgSatisfaction
+FROM FactServiceDelivery f JOIN DimService s ON s.ServiceID = f.ServiceID
+GROUP BY s.ServiceName ORDER BY AvgSatisfaction DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>AvgSatisfaction</th></tr></thead><tbody><tr><td>Social Grants</td><td>79.10</td></tr><tr><td>Water Supply</td><td>78.80</td></tr><tr><td>Business Licensing</td><td>78.40</td></tr><tr><td>Public Schools</td><td>78.20</td></tr><tr><td>Public Transport</td><td>78.20</td></tr><tr><td>Primary Healthcare</td><td>78.10</td></tr><tr><td>Waste Management</td><td>77.90</td></tr><tr><td>Road Maintenance</td><td>77.70</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> AvgSatisfaction = 79.10. Action: Follow up on the lowest-scoring services, even when scores are close.</div></div>
+<div class="step" id="q37"><div class="num">Step 37</div>
+<h4 class="q">What share of service requests get resolved?</h4>
+<details class="sql" open><summary>SQL — Service resolution rate by service</summary><pre><code>Service resolution rate by service
+SELECT s.ServiceName, SUM(f.Requests) Requests, SUM(f.Resolved) Resolved,
+       100.0 * SUM(f.Resolved) / NULLIF(SUM(f.Requests),0) ResolutionRatePct
+FROM FactServiceDelivery f JOIN DimService s ON s.ServiceID = f.ServiceID
+GROUP BY s.ServiceName ORDER BY ResolutionRatePct DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>Requests</th><th>Resolved</th><th>ResolutionRatePct</th></tr></thead><tbody><tr><td>Social Grants</td><td>552,878.00</td><td>504,037.00</td><td>91.17%</td></tr><tr><td>Water Supply</td><td>551,711.00</td><td>500,366.00</td><td>90.69%</td></tr><tr><td>Road Maintenance</td><td>473,490.00</td><td>428,914.00</td><td>90.59%</td></tr><tr><td>Public Schools</td><td>624,445.00</td><td>563,699.00</td><td>90.27%</td></tr><tr><td>Primary Healthcare</td><td>707,345.00</td><td>637,949.00</td><td>90.19%</td></tr><tr><td>Business Licensing</td><td>673,355.00</td><td>607,175.00</td><td>90.17%</td></tr><tr><td>Public Transport</td><td>513,310.00</td><td>461,740.00</td><td>89.95%</td></tr><tr><td>Waste Management</td><td>585,078.00</td><td>522,691.00</td><td>89.34%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Requests = 552,878.00, Resolved = 504,037.00, ResolutionRatePct = 91.17%. Action: Push resolution rates above 90% across every service.</div></div>
+<div class="step" id="q38"><div class="num">Step 38</div>
+<h4 class="q">How much service coverage does each region get?</h4>
+<details class="sql" open><summary>SQL — Service coverage per 1,000 residents</summary><pre><code>Service coverage per 1,000 residents
+WITH pop AS (SELECT RegionID, SUM(Population) Population FROM DimDemographic WHERE Year = 2025 GROUP BY RegionID)
+SELECT r.RegionName, SUM(f.Resolved) Resolved, pop.Population,
+       1000.0 * SUM(f.Resolved) / NULLIF(pop.Population,0) CoveragePer1000
+FROM FactServiceDelivery f JOIN DimRegion r ON r.RegionID = f.RegionID
+JOIN pop ON pop.RegionID = f.RegionID
+GROUP BY r.RegionName, pop.Population ORDER BY CoveragePer1000 DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Region</th><th>Resolved</th><th>Population</th><th>CoveragePer1000</th></tr></thead><tbody><tr><td>Rivers</td><td>343,463.00</td><td>5,227,497.00</td><td>65.70</td></tr><tr><td>Delta</td><td>375,301.00</td><td>5,739,996.00</td><td>65.40</td></tr><tr><td>Abuja FCT</td><td>240,004.00</td><td>3,689,996.00</td><td>65.00</td></tr><tr><td>Kaduna</td><td>598,566.00</td><td>9,224,998.00</td><td>64.90</td></tr><tr><td>Lagos</td><td>1,018,831.00</td><td>15,784,997.00</td><td>64.50</td></tr><tr><td>Enugu</td><td>269,389.00</td><td>4,202,497.00</td><td>64.10</td></tr><tr><td>Oyo</td><td>536,058.00</td><td>8,404,997.00</td><td>63.80</td></tr><tr><td>Kano</td><td>844,959.00</td><td>13,427,496.00</td><td>62.90</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Resolved = 343,463.00, Population = 5,227,497.00, CoveragePer1000 = 65.70. Action: Close coverage gaps in the lowest-coverage regions.</div></div>
+<h3 class="group-head" id="group-39">Service efficiency</h3>
+<div class="step" id="q39"><div class="num">Step 39</div>
+<h4 class="q">What does each resolved service cost?</h4>
+<details class="sql" open><summary>SQL — Expenditure per service output</summary><pre><code>Expenditure per service output
+WITH ex AS (SELECT DepartmentID, SUM(AmountUsd) DeptExpenditureUsd FROM FactExpenditure GROUP BY DepartmentID),
+rs AS (SELECT ServiceID, SUM(Resolved) Resolved FROM FactServiceDelivery GROUP BY ServiceID)
+SELECT s.ServiceName, ex.DeptExpenditureUsd, rs.Resolved,
+       ex.DeptExpenditureUsd / NULLIF(rs.Resolved,0) CostPerResolvedUsd
+FROM DimService s JOIN ex ON ex.DepartmentID = s.DepartmentID
+JOIN rs ON rs.ServiceID = s.ServiceID ORDER BY CostPerResolvedUsd DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>DeptExpenditureUsd</th><th>Resolved</th><th>CostPerResolvedUsd</th></tr></thead><tbody><tr><td>Public Schools</td><td>$1,982,933,115.95</td><td>563,699.00</td><td>$3,517.72</td></tr><tr><td>Road Maintenance</td><td>$1,439,709,728.37</td><td>428,914.00</td><td>$3,356.64</td></tr><tr><td>Primary Healthcare</td><td>$1,757,762,518.32</td><td>637,949.00</td><td>$2,755.33</td></tr><tr><td>Public Transport</td><td>$834,038,080.03</td><td>461,740.00</td><td>$1,806.29</td></tr><tr><td>Water Supply</td><td>$562,359,082.82</td><td>500,366.00</td><td>$1,123.90</td></tr><tr><td>Business Licensing</td><td>$454,579,827.31</td><td>607,175.00</td><td>$748.68</td></tr><tr><td>Waste Management</td><td>$367,353,748.36</td><td>522,691.00</td><td>$702.81</td></tr><tr><td>Social Grants</td><td>$350,379,706.36</td><td>504,037.00</td><td>$695.15</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> DeptExpenditureUsd = $1,982,933,115.95, Resolved = 563,699.00, CostPerResolvedUsd = $3,517.72. Action: Use cost per resolved case to benchmark and renegotiate service delivery.</div></div>
+<div class="step" id="q40"><div class="num">Step 40</div>
+<h4 class="q">How expensive is revenue collection itself?</h4>
+<details class="sql" open><summary>SQL — Revenue collection cost proxy</summary><pre><code>Revenue collection cost proxy
+SELECT (SELECT SUM(AmountUsd) FROM FactExpenditure WHERE DepartmentID = 10) FinanceDepartmentCostUsd,
+       (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) RevenueCollectedUsd,
+       100.0 * (SELECT SUM(AmountUsd) FROM FactExpenditure WHERE DepartmentID = 10) /
+       NULLIF((SELECT SUM(CollectedUsd) FROM FactRevenueCollection),0) CollectionCostPct;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>FinanceDepartmentCostUsd</th><th>RevenueCollectedUsd</th><th>CollectionCostPct</th></tr></thead><tbody><tr><td>$350,379,706.36</td><td>$9,133,346,064.56</td><td>3.84%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> FinanceDepartmentCostUsd = $350,379,706.36, RevenueCollectedUsd = $9,133,346,064.56, CollectionCostPct = 3.84%. Action: Monitor collection cost and keep it low relative to revenue.</div></div>
+<div class="step" id="q41"><div class="num">Step 41</div>
+<h4 class="q">How much is spent on health and education per person?</h4>
+<details class="sql" open><summary>SQL — Health and education spend per capita</summary><pre><code>Health and education spend per capita
+SELECT SUM(CASE WHEN DepartmentID IN (1,2) THEN AmountUsd ELSE 0 END) HealthEducationSpendUsd,
+       (SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025) Population,
+       SUM(CASE WHEN DepartmentID IN (1,2) THEN AmountUsd ELSE 0 END) /
+       NULLIF((SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025),0) SpendPerCapitaUsd
+FROM FactExpenditure;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>HealthEducationSpendUsd</th><th>Population</th><th>SpendPerCapitaUsd</th></tr></thead><tbody><tr><td>$3,740,695,634.27</td><td>65,702,474.00</td><td>$56.93</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> HealthEducationSpendUsd = $3,740,695,634.27, Population = 65,702,474.00, SpendPerCapitaUsd = $56.93. Action: Protect or raise health and education spending per person.</div></div>
+<div class="step" id="q42"><div class="num">Step 42</div>
+<h4 class="q">How intense is service demand per person?</h4>
+<details class="sql" open><summary>SQL — Service demand per 1,000 residents</summary><pre><code>Service demand per 1,000 residents
+SELECT s.ServiceName, SUM(f.Requests) Requests,
+       1000.0 * SUM(f.Requests) / (SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025) RequestsPer1000
+FROM FactServiceDelivery f JOIN DimService s ON s.ServiceID = f.ServiceID
+GROUP BY s.ServiceName ORDER BY RequestsPer1000 DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>Requests</th><th>RequestsPer1000</th></tr></thead><tbody><tr><td>Primary Healthcare</td><td>707,345.00</td><td>10.77</td></tr><tr><td>Business Licensing</td><td>673,355.00</td><td>10.25</td></tr><tr><td>Public Schools</td><td>624,445.00</td><td>9.50</td></tr><tr><td>Waste Management</td><td>585,078.00</td><td>8.90</td></tr><tr><td>Social Grants</td><td>552,878.00</td><td>8.41</td></tr><tr><td>Water Supply</td><td>551,711.00</td><td>8.40</td></tr><tr><td>Public Transport</td><td>513,310.00</td><td>7.81</td></tr><tr><td>Road Maintenance</td><td>473,490.00</td><td>7.21</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Requests = 707,345.00, RequestsPer1000 = 10.77. Action: Match staffing and budgets to demand intensity by service.</div></div>
+<div class="step" id="q43"><div class="num">Step 43</div>
+<h4 class="q">How much service output does each budget dollar buy?</h4>
+<details class="sql" open><summary>SQL — Budget versus service output</summary><pre><code>Budget versus service output
+WITH ex AS (SELECT DepartmentID, SUM(AmountUsd) DeptExpenditureUsd FROM FactExpenditure GROUP BY DepartmentID),
+rs AS (SELECT ServiceID, SUM(Resolved) Resolved FROM FactServiceDelivery GROUP BY ServiceID)
+SELECT s.ServiceName, ex.DeptExpenditureUsd, rs.Resolved,
+       rs.Resolved / NULLIF(ex.DeptExpenditureUsd / 1000000.0,0) ResolvedPerMillionBudget
+FROM DimService s JOIN ex ON ex.DepartmentID = s.DepartmentID
+JOIN rs ON rs.ServiceID = s.ServiceID ORDER BY ResolvedPerMillionBudget DESC;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Service</th><th>DeptExpenditureUsd</th><th>Resolved</th><th>ResolvedPerMillionBudget</th></tr></thead><tbody><tr><td>Social Grants</td><td>$350,379,706.36</td><td>504,037.00</td><td>1,438.55</td></tr><tr><td>Waste Management</td><td>$367,353,748.36</td><td>522,691.00</td><td>1,422.85</td></tr><tr><td>Business Licensing</td><td>$454,579,827.31</td><td>607,175.00</td><td>1,335.68</td></tr><tr><td>Water Supply</td><td>$562,359,082.82</td><td>500,366.00</td><td>889.76</td></tr><tr><td>Public Transport</td><td>$834,038,080.03</td><td>461,740.00</td><td>553.62</td></tr><tr><td>Primary Healthcare</td><td>$1,757,762,518.32</td><td>637,949.00</td><td>362.93</td></tr><tr><td>Road Maintenance</td><td>$1,439,709,728.37</td><td>428,914.00</td><td>297.92</td></tr><tr><td>Public Schools</td><td>$1,982,933,115.95</td><td>563,699.00</td><td>284.28</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> DeptExpenditureUsd = $350,379,706.36, Resolved = 504,037.00, ResolvedPerMillionBudget = 1,438.55. Action: Shift budget toward services delivering the most output per dollar.</div></div>
+<h3 class="group-head" id="group-44">Data quality & controls</h3>
+<div class="step" id="q44"><div class="num">Step 44</div>
+<h4 class="q">Are there null, negative or logically invalid records?</h4>
+<details class="sql" open><summary>SQL — Data quality: null and invalid records</summary><pre><code>Data quality: null and invalid records
+SELECT
+  (SELECT COUNT(*) FROM FactRevenueCollection WHERE AssessedUsd &lt; 0 OR CollectedUsd &lt; 0) NegativeRevenue,
+  (SELECT COUNT(*) FROM FactRevenueCollection WHERE CollectedUsd &gt; AssessedUsd) CollectedAboveAssessed,
+  (SELECT COUNT(*) FROM FactExpenditure WHERE AmountUsd &lt; 0) NegativeExpenditure,
+  (SELECT COUNT(*) FROM FactServiceDelivery WHERE Resolved &gt; Requests) ResolvedAboveRequests,
+  (SELECT COUNT(*) FROM FactServiceDelivery WHERE SatisfactionScore &lt; 0 OR SatisfactionScore &gt; 100) BadSatisfaction,
+  (SELECT COUNT(*) FROM FactBudget WHERE ReleasedUsd &lt; 0) NegativeBudget;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>NegativeRevenue</th><th>CollectedAboveAssessed</th><th>NegativeExpenditure</th><th>ResolvedAboveRequests</th><th>BadSatisfaction</th><th>NegativeBudget</th></tr></thead><tbody><tr><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> NegativeRevenue = 0.00, CollectedAboveAssessed = 0.00, NegativeExpenditure = 0.00. Action: Keep DQ checks in every refresh before publishing fiscal figures.</div></div>
+<div class="step" id="q45"><div class="num">Step 45</div>
+<h4 class="q">Are there orphan foreign keys across the government tables?</h4>
+<details class="sql" open><summary>SQL — Data quality: orphan foreign keys</summary><pre><code>Data quality: orphan foreign keys
+SELECT
+  (SELECT COUNT(*) FROM FactRevenueCollection f LEFT JOIN DimRegion r ON r.RegionID = f.RegionID WHERE r.RegionID IS NULL) OrphanRevenueRegion,
+  (SELECT COUNT(*) FROM FactRevenueCollection f LEFT JOIN DimRevenueSource s ON s.SourceID = f.SourceID WHERE s.SourceID IS NULL) OrphanRevenueSource,
+  (SELECT COUNT(*) FROM FactExpenditure e LEFT JOIN DimDepartment d ON d.DepartmentID = e.DepartmentID WHERE d.DepartmentID IS NULL) OrphanExpenditureDept,
+  (SELECT COUNT(*) FROM FactExpenditure e LEFT JOIN DimRegion r ON r.RegionID = e.RegionID WHERE r.RegionID IS NULL) OrphanExpenditureRegion,
+  (SELECT COUNT(*) FROM FactServiceDelivery f LEFT JOIN DimRegion r ON r.RegionID = f.RegionID WHERE r.RegionID IS NULL) OrphanServiceRegion,
+  (SELECT COUNT(*) FROM FactBudget b LEFT JOIN DimDepartment d ON d.DepartmentID = b.DepartmentID WHERE d.DepartmentID IS NULL) OrphanBudgetDept;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>OrphanRevenueRegion</th><th>OrphanRevenueSource</th><th>OrphanExpenditureDept</th><th>OrphanExpenditureRegion</th><th>OrphanServiceRegion</th><th>OrphanBudgetDept</th></tr></thead><tbody><tr><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OrphanRevenueRegion = 0.00, OrphanRevenueSource = 0.00, OrphanExpenditureDept = 0.00. Action: Enforce referential integrity in the government data load.</div></div>
+<div class="step" id="q46"><div class="num">Step 46</div>
+<h4 class="q">Do revenue, expenditure and budget reconcile?</h4>
+<details class="sql" open><summary>SQL — Revenue and expenditure reconciliation</summary><pre><code>Revenue and expenditure reconciliation
+SELECT (SELECT SUM(OriginalBudgetUsd) FROM FactBudget) OriginalBudgetUsd,
+       (SELECT SUM(RevisedBudgetUsd) FROM FactBudget) RevisedBudgetUsd,
+       (SELECT SUM(ReleasedUsd) FROM FactBudget) ReleasedUsd,
+       (SELECT SUM(AmountUsd) FROM FactExpenditure) ExpenditureUsd,
+       (SELECT SUM(AssessedUsd) FROM FactRevenueCollection) RevenueAssessedUsd,
+       (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) RevenueCollectedUsd,
+       (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) -
+       (SELECT SUM(AmountUsd) FROM FactExpenditure) FiscalBalanceUsd;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>OriginalBudgetUsd</th><th>RevisedBudgetUsd</th><th>ReleasedUsd</th><th>ExpenditureUsd</th><th>RevenueAssessedUsd</th><th>RevenueCollectedUsd</th><th>FiscalBalanceUsd</th></tr></thead><tbody><tr><td>$10,982,400,000.00</td><td>$10,996,525,061.37</td><td>$10,070,992,539.29</td><td>$9,659,262,007.66</td><td>$11,049,172,963.83</td><td>$9,133,346,064.56</td><td>$-525,915,943.10</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> OriginalBudgetUsd = $10,982,400,000.00, RevisedBudgetUsd = $10,996,525,061.37, ReleasedUsd = $10,070,992,539.29. Action: Reconcile budget, revenue and expenditure automatically before release.</div></div>
+<div class="step" id="q47"><div class="num">Step 47</div>
+<h4 class="q">Do KPI control totals reconcile to the summary?</h4>
+<details class="sql" open><summary>SQL — KPI control totals</summary><pre><code>KPI control totals
+SELECT (SELECT COUNT(*) FROM DimRegion) Regions, (SELECT COUNT(*) FROM DimDepartment) Departments,
+       (SELECT SUM(CollectedUsd) FROM FactRevenueCollection) RevenueCollectedUsd,
+       (SELECT SUM(AmountUsd) FROM FactExpenditure) ExpenditureUsd,
+       (SELECT SUM(ReleasedUsd) FROM FactBudget) BudgetReleasedUsd,
+       (SELECT SUM(Resolved) FROM FactServiceDelivery) ServicesResolved,
+       (SELECT SUM(Population) FROM DimDemographic WHERE Year = 2025) Population,
+       (SELECT AVG(SatisfactionScore) FROM FactServiceDelivery) AvgSatisfaction;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Regions</th><th>Departments</th><th>RevenueCollectedUsd</th><th>ExpenditureUsd</th><th>BudgetReleasedUsd</th><th>ServicesResolved</th><th>Population</th><th>AvgSatisfaction</th></tr></thead><tbody><tr><td>8.00</td><td>10.00</td><td>$9,133,346,064.56</td><td>$9,659,262,007.66</td><td>$10,070,992,539.29</td><td>4,226,571.00</td><td>65,702,474.00</td><td>78.30</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> Regions = 8.00, Departments = 10.00, RevenueCollectedUsd = $9,133,346,064.56. Action: Tie report figures to control totals to prevent silent drift.</div></div>
+<div class="step" id="q48"><div class="num">Step 48</div>
+<h4 class="q">How did the fiscal position evolve by year?</h4>
+<details class="sql" open><summary>SQL — Annual fiscal summary</summary><pre><code>Annual fiscal summary
+WITH b AS (SELECT Year, SUM(OriginalBudgetUsd) BudgetUsd FROM FactBudget GROUP BY Year),
+e AS (SELECT YEAR(MonthStart) Year, SUM(AmountUsd) ExpenditureUsd FROM FactExpenditure GROUP BY YEAR(MonthStart)),
+r AS (SELECT YEAR(MonthStart) Year, SUM(CollectedUsd) RevenueUsd FROM FactRevenueCollection GROUP BY YEAR(MonthStart))
+SELECT b.Year, b.BudgetUsd, e.ExpenditureUsd, r.RevenueUsd,
+       r.RevenueUsd - e.ExpenditureUsd FiscalBalanceUsd,
+       100.0 * r.RevenueUsd / NULLIF(e.ExpenditureUsd,0) PerformancePct
+FROM b JOIN e ON e.Year = b.Year JOIN r ON r.Year = b.Year ORDER BY b.Year;</code></pre></details>
+<div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>BudgetUsd</th><th>ExpenditureUsd</th><th>RevenueUsd</th><th>FiscalBalanceUsd</th><th>PerformancePct</th></tr></thead><tbody><tr><td>2,024.00</td><td>$5,280,000,000.00</td><td>$4,651,416,108.78</td><td>$4,553,432,018.15</td><td>$-97,984,090.63</td><td>97.89%</td></tr><tr><td>2,025.00</td><td>$5,702,400,000.00</td><td>$5,007,845,898.88</td><td>$4,579,914,046.41</td><td>$-427,931,852.47</td><td>91.45%</td></tr></tbody></table></div>
+<div class="insight"><strong>Insight.</strong> BudgetUsd = $5,280,000,000.00, ExpenditureUsd = $4,651,416,108.78, RevenueUsd = $4,553,432,018.15. Action: Set a deficit-reduction path and track it annually.</div></div></section>
+<section class="pagebreak"><h2>6. Dashboards</h2>
+<p>The companion dashboard (<a href="DASHBOARD.html">DASHBOARD.html</a>) presents headline KPIs, budget execution, revenue, expenditure, population and service views on one screen. The Excel workbook (<a href="DASHBOARD.xlsx">DASHBOARD.xlsx</a>) contains the underlying tables.</p>
+<figure class="chart"><img src="outputs/charts/monthly_revenue_expenditure.png" alt="Monthly revenue and expenditure"><figcaption>Monthly revenue against expenditure.</figcaption></figure>
+<figure class="chart"><img src="outputs/charts/budget_utilisation_by_dept.png" alt="Budget utilisation by department"><figcaption>Budget utilisation by department.</figcaption></figure></section>
+<section><h2>7. Conclusions &amp; recommendations</h2>
+<ol><li><strong>Fix execution where budgets are biggest.</strong> Education holds the largest budget but spends 94.53% of release and receives only 89.56% release; Health executes 99.65%. Late release and weak absorption cost service delivery.</li>
+<li><strong>Manage the structural deficit.</strong> Revenue covers 94.6% of expenditure (−$525.9m). Grow VAT, PAYE and corporate tax collections, lift efficiency above 82.66%, and use surplus months to build reserves.</li>
+<li><strong>Cut waits in the worst services.</strong> Road Maintenance (19.2 days), Water Supply (12.9) and Public Transport (11.8) trail licensing (4.3); backlogs are a capacity signal.</li>
+<li><strong>Buy more output per dollar.</strong> Social Grants, Waste Management and Business Licensing resolve over 1,330 cases per $m versus under 300 for roads and schools — rebalance toward high-throughput services where need allows.</li>
+<li><strong>Keep the controls.</strong> Maintain zero-issue DQ checks and control-total reconciliation in every refresh.</li></ol>
+<p>All figures are synthetic/practice data and reconcile to the committed scripts.</p></section>
+<section><h2>Appendix A — Reproducibility</h2>
+<pre><code>python analysis/generate_data.py
+python analysis/government_pipeline.py
+python analysis/build_report.py
+python analysis/build_dashboard.py</code></pre>
+<p>Outputs: <code>outputs/results/q01…q48_*.csv</code>, <code>outputs/charts/*.png</code>, <code>outputs/summary.json</code>. SQL: <code>sql/01_kpi_and_trends.sql</code>, <code>sql/02_advanced_analytics.sql</code>.</p></section>
+<footer style="margin-top:3rem;padding-top:1rem;border-top:1px solid #e3ded3;color:#5b6672;font-size:.85rem;">Phase 16 — Government &amp; Public Sector Analytics · 48-step SQL audit · synthetic/practice dataset.</footer>
+</main></body></html>

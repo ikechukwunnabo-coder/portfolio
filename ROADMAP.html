@@ -1,0 +1,2654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Data Analytics Portfolio - Master Roadmap</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="data-analytics-portfolio-master-roadmap">Data Analytics Portfolio - Master Roadmap</h1>
+<p><strong>A five-phase, cross-industry analytics portfolio</strong> built to show one analyst applying one method across retail, hospitality, education and professional services.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document</strong></td>
+<td>Data Analytics Portfolio - Master Roadmap</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><strong>Owner / Author</strong></td>
+<td>Nnabo Ikechukwu Benjamin</td>
+</tr>
+<tr>
+<td><strong>Reviewers</strong></td>
+<td>Hiring manager / Data and BI lead / FP&amp;A reviewer</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Build-ready; figures reconciled to source pipelines</td>
+</tr>
+<tr>
+<td><strong>Last reviewed</strong></td>
+<td>2026-12-06</td>
+</tr>
+<tr>
+<td><strong>Currency</strong></td>
+<td>Nigerian Naira (₦)</td>
+</tr>
+<tr>
+<td><strong>Timeline</strong></td>
+<td>12 weeks (proposed)</td>
+</tr>
+<tr>
+<td><strong>Formats</strong></td>
+<td>This Markdown master, <code>ROADMAP.html</code>, <code>ROADMAP.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-to-navigate">1. How to navigate this roadmap</h2>
+<p>Use the route that matches your review job. Every route starts with the same evidence and ends with a different level of proof.</p>
+<table>
+<thead>
+<tr>
+<th>Reviewer</th>
+<th>Read first</th>
+<th>Then inspect</th>
+<th>What you are testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hiring manager</strong></td>
+<td><a href="#at-a-glance">Portfolio at a glance</a>, <a href="#phase-4">Phase 4</a>, <a href="#skills">Skills matrix</a></td>
+<td><code>index.html</code>, phase <code>README.md</code> files, case studies</td>
+<td>Business framing, communication, breadth, credibility</td>
+</tr>
+<tr>
+<td><strong>Data or BI lead</strong></td>
+<td><a href="#architecture">Architecture</a>, <a href="#phase-1">Phase 1</a>, <a href="#phase-2">Phase 2</a>, <a href="#phase-3">Phase 3</a>, <a href="#qa">QA gates</a></td>
+<td>SQL, pipelines, star schemas, DAX, build guides</td>
+<td>Technical depth, data quality, model design, reproducibility</td>
+</tr>
+<tr>
+<td><strong>FP&amp;A reviewer</strong></td>
+<td><a href="#phase-5">Phase 5</a>, <a href="#phase-5-formulas">Phase 5 formulas</a>, <a href="#phase-5-scenarios">Phase 5 scenarios</a></td>
+<td><code>finance_pipeline.py</code>, <code>Financial_Model.xlsx</code>, board memo</td>
+<td>Financial logic, assumptions, cash flow, valuation, decision quality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fast path:</strong> read <a href="#at-a-glance">the at-a-glance table</a>, then open the phase that matches the role you are hiring for. Each phase section ends with its deliverables and acceptance checks.</p>
+<p><strong>Anchor links</strong> below point to stable section IDs. They are explicit so the Markdown, HTML and PDF renderings stay aligned as the document changes.</p>
+<hr />
+<h2 id="positioning">2. Purpose and positioning</h2>
+<p>This portfolio is not a set of unrelated exercises. It is one analytical method applied four times, then packaged for a hiring conversation:</p>
+<ol>
+<li><strong>Frame</strong> the business problem and the decisions the work must support.</li>
+<li><strong>Audit</strong> the data and record its quality.</li>
+<li><strong>Clean and model</strong> it with explicit, defensible rules.</li>
+<li><strong>Analyse</strong> it against a fixed question set.</li>
+<li><strong>Visualise</strong> the result for a named audience.</li>
+<li><strong>Recommend</strong> an action and quantify the impact.</li>
+</ol>
+<p>Each phase proves a different stack while keeping the same standard: documented cleaning, reconciled totals, runnable code, a clear visual, and a recommendation that follows from the evidence.</p>
+<p><strong>Target roles:</strong> Data Analyst, Business Intelligence Analyst, Reporting Analyst, FP&amp;A Analyst, Commercial Analyst, Junior Data Scientist, Operations Analyst.</p>
+<p><strong>What makes the work credible</strong></p>
+<ul>
+<li>Every headline figure has a named source and a reproducible pipeline.</li>
+<li>Cleaning decisions are rules, not one-off edits.</li>
+<li>Reconciliation is a gate, not an afterthought.</li>
+<li>Recommendations distinguish observed evidence from assumptions.</li>
+<li>The portfolio states what is synthetic, what is estimated, and what is outside scope.</li>
+</ul>
+<hr />
+<h2 id="at-a-glance">3. Portfolio at a glance</h2>
+<p>Read the table by <strong>build order</strong>, not by phase number. Phase numbers are stable curriculum and folder labels. The build order shows what was actually delivered first.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Folder</th>
+<th>Build order</th>
+<th style="text-align: right;">Industry</th>
+<th>Core stack</th>
+<th>Signature deliverable</th>
+<th>Weeks</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><code>phase-1-sql-retail</code></td>
+<td>1</td>
+<td style="text-align: right;">Retail</td>
+<td>SQL + Python</td>
+<td>48-step SQL analytics report</td>
+<td>1-3</td>
+<td><strong>M1</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><code>phase-2-excel-hospitality</code></td>
+<td>2</td>
+<td style="text-align: right;">Hospitality</td>
+<td>Excel + Power Query</td>
+<td>Interactive pivot report and dashboard</td>
+<td>4-5</td>
+<td><strong>M2</strong></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><code>phase-3-powerbi-training</code></td>
+<td>3</td>
+<td style="text-align: right;">Education</td>
+<td>Power BI + DAX</td>
+<td>Star-schema BI dashboard</td>
+<td>6-8</td>
+<td><strong>M3</strong></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><code>phase-4-portfolio</code></td>
+<td><strong>5</strong></td>
+<td style="text-align: right;">Portfolio presentation</td>
+<td>HTML, PDF, CV, LinkedIn</td>
+<td>Presentation pack and interview narrative</td>
+<td>12</td>
+<td><strong>M5</strong></td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><code>phase-5-financial-modelling</code></td>
+<td><strong>4</strong></td>
+<td style="text-align: right;">Professional services</td>
+<td>SQL + Excel + Power BI + Python</td>
+<td>FP&amp;A model, 2026 forecast and board memo</td>
+<td>9-11</td>
+<td><strong>M4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the numbering and timing differ</strong></p>
+<ul>
+<li>Phases 1-3 are built in numeric order and end at M1, M2 and M3.</li>
+<li>Phase 5 is the fourth build. It runs in Weeks 9-11 and ends at M4.</li>
+<li>Phase 4 is the packaging phase. It is numbered before Phase 5 in the curriculum because it turns the four projects into a presentation pack, but it runs last in Week 12 and ends at M5.</li>
+<li>Folder names stay stable so links, reports and case studies do not break. When you quote a phase, use “Phase 5 (M4)” or “Phase 4 (M5)” if the sequence matters.</li>
+</ul>
+<p><strong>Signature numbers</strong></p>
+<ul>
+<li><strong>Phase 1:</strong> 8,415 completed orders; ₦11.75bn net revenue; ₦2.78bn gross profit; 48 analyses.</li>
+<li><strong>Phase 2:</strong> 1,000 clean bookings; 31.32% occupancy; ₦566.6m total revenue; ₦119,974 ADR.</li>
+<li><strong>Phase 3:</strong> 2,500 clean enrolments; 54.8% completion; 74.6% fee collection.</li>
+<li><strong>Phase 5:</strong> ₦2.663bn 2025 revenue; 32.30% gross margin; ₦385.3m EBITDA; 138 valid contracts.</li>
+<li><strong>Phase 4:</strong> portfolio hub, case studies, CV bullets, LinkedIn copy and a five-minute demo script.</li>
+</ul>
+<p><strong>Why four industries?</strong> Retail proves transactional and relational depth; hospitality proves reporting and pivot craft; education proves dimensional modelling and dashboard design; professional services proves financial modelling, scenario analysis and board communication. Together they show adaptability, not a one-trick tool list.</p>
+<hr />
+<h2 id="number-conventions">4. How to read the numbers</h2>
+<ul>
+<li><strong>Period labels matter.</strong> <code>2024</code> and <code>2025</code> mean calendar years. <code>TTM</code> means the trailing 12 months ending 2025-12-31; in this dataset that equals 2025.</li>
+<li><strong>Exact and display values.</strong> <code>summary.json</code> is the exact source. Prose may round to ₦m or one decimal place. Do not recompute a rounded number and present it as exact.</li>
+<li><strong>Negative values.</strong> A minus sign means a shortfall or an outflow. Revenue below budget is unfavourable; OPEX below budget is favourable.</li>
+<li><strong>Phase 5 scope.</strong> P&amp;L, cash, budget and variance cover Jan 2024-Dec 2025. Contract, client, service-line, segment and region tables cover the full contract life, including billings into 2026. Lifetime revenue is ₦5.03bn; the two-year P&amp;L total is ₦4.13bn. Never put both under the same “Revenue” label.</li>
+<li><strong><code>No Package</code> is a category, not a missing value.</strong> In Phase 2 it is the largest package line by revenue.</li>
+<li><strong>RevPAR convention.</strong> The Phase 2 workbook uses total revenue (room plus tour) divided by capacity nights. That is a project convention, not the hotel-industry room-only definition. Label it “Total-revenue RevPAR” when comparing externally.</li>
+<li><strong>Phase 5 <code>Revenue</code> is billings.</strong> It is invoice amount by invoice date, including unpaid and written-off invoices. <code>Collections</code> is cash received by paid date. Bad debt is a separate expense.</li>
+</ul>
+<hr />
+<h2 id="architecture">5. Architecture and repository structure</h2>
+<h3 id="51-delivery-architecture">5.1 Delivery architecture</h3>
+<pre><code>Fixed or seeded source data
+        |
+        v
+Staging tables / raw imports
+        |
+        v
+Validated clean layer
+  - duplicates resolved
+  - types and labels normalised
+  - anomalies flagged, not hidden
+        |
+        v
+Analysis layer
+  - Python pandas pipeline = executable source of truth
+  - SQL marts = parity-checked reporting layer
+  - Excel and Power BI semantic models
+        |
+        v
+Decision artefacts
+  - HTML / PDF reports
+  - interactive dashboards
+  - board memo and presentation pack
+        |
+        v
+QA gates
+  - row counts and reconciliations
+  - SQL versus Python parity
+  - Excel error scan
+  - link, contrast and responsive checks
+</code></pre>
+<h3 id="52-repository-map">5.2 Repository map</h3>
+<pre><code>portfolio/
+├── index.html                    # central hub
+├── ROADMAP.md                    # this document
+├── ROADMAP.html / ROADMAP.pdf    # presentation renderings
+├── requirements.txt              # pinned Python runtime
+├── assets/                       # shared theme, document builder, validation helpers
+├── phase-1-sql-retail/
+│   ├── sql/                      # 00 schema to 05 analyses
+│   ├── analysis/                 # Python pipeline and report builders
+│   ├── outputs/
+│   │   ├── cleaned/              # analysis-ready CSVs
+│   │   ├── results/              # one CSV per analytical question
+│   │   └── charts/               # static PNG charts
+│   ├── REPORT.html / .pdf
+│   ├── DASHBOARD.html / .xlsx
+│   └── README.md
+├── phase-2-excel-hospitality/
+│   ├── data/                     # synthetic source + data dictionary
+│   ├── excel/                    # workbook, summary and build script
+│   └── README.md
+├── phase-3-powerbi-training/
+│   ├── data/                     # synthetic star schema
+│   ├── powerbi/                  # assets, DAX library, build guide, summary
+│   └── README.md
+├── phase-4-portfolio/
+│   ├── index.html
+│   └── docs/                     # case studies, CV, LinkedIn, demo script
+└── phase-5-financial-modelling/
+    ├── data/                     # synthetic source + data dictionary
+    ├── sql/                      # 00 schema to 05 forecast and ROI
+    ├── analysis/                 # finance_pipeline.py
+    ├── excel/                    # 16-sheet model + builder
+    ├── powerbi/                  # 12-table schema, DAX, build guide
+    ├── reports/                  # board memo and market research
+    ├── outputs/                  # result tables, charts, summary
+    └── README.md
+</code></pre>
+<p><strong>External source dependency:</strong> Phase 1 reads the fixed snapshot in <code>../RetailPro_Project1_Dataset/</code>, outside this folder. A published copy must either include a checksummed copy of the six source CSVs or document the exact source path. Do not silently replace the snapshot.</p>
+<h3 id="53-naming-and-scope-governance">5.3 Naming and scope governance</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Convention</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL objects</td>
+<td><code>schema.object</code> with <code>stg_</code>, <code>cln_</code>, <code>mart_</code> or <code>vw_</code> prefixes where applicable</td>
+<td>SQL Server object names stay in <code>snake_case</code>; no spaces</td>
+</tr>
+<tr>
+<td>Python pipelines</td>
+<td><code>snake_case.py</code>; functions are verb-led (<code>load_clean</code>, <code>compute_rfm</code>)</td>
+<td>One pipeline entry point per phase</td>
+</tr>
+<tr>
+<td>Result files</td>
+<td><code>qNN_topic.csv</code></td>
+<td>One table per question; stable column names</td>
+</tr>
+<tr>
+<td>JSON summaries</td>
+<td>PascalCase keys already used by <code>summary.json</code></td>
+<td>Extend with a period suffix; never rename an existing key silently</td>
+</tr>
+<tr>
+<td>Excel sheets</td>
+<td><code>Pascal_Case</code> for multiword sheets (<code>Budget_vs_Actual</code>, <code>BreakEven_ROI</code>)</td>
+<td>Sheet names match the documented workbook map</td>
+</tr>
+<tr>
+<td>DAX measures</td>
+<td>Title Case with <code>%</code>, <code>TTM</code>, <code>MTD</code> suffixes where relevant</td>
+<td>Display folders group measures by theme</td>
+</tr>
+<tr>
+<td>Period-scoped metrics</td>
+<td><code>Revenue2024</code>, <code>Revenue2025</code>, <code>RevenueTTM</code>, <code>Forecast2026RevenueBase</code></td>
+<td>A period or scenario must be visible in the name</td>
+</tr>
+<tr>
+<td>Lifetime metrics</td>
+<td><code>Revenue (life)</code> in tables; <code>RevenueLifetime</code> if a JSON key is added later</td>
+<td>Never use bare <code>Revenue</code> for a lifetime figure</td>
+</tr>
+<tr>
+<td>Scope labels</td>
+<td>P&amp;L, cash and budget = Jan 2024-Dec 2025; forecast = 2026; AR = 2025-12-31</td>
+<td>Repeat the scope in every chart or table that could be misread</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sql-parity">5.4 SQL versus Python parity</h3>
+<p><strong>Canonical SQL dialect:</strong> Microsoft T-SQL for SQL Server 2022, compatibility level 160. The Phase 1 and Phase 5 scripts use <code>GO</code> batches, <code>TRY_CONVERT</code>, <code>BULK INSERT</code> guidance and T-SQL window functions. SQLite and DuckDB cannot execute those scripts unchanged, so they are not the canonical test engine.</p>
+<p><strong>Local test engine:</strong> SQL Server 2022 Developer or Express, or the official container:</p>
+<pre><code class="language-powershell">docker run --name portfolio-sql -e &quot;ACCEPT_EULA=Y&quot; `
+  -e &quot;MSSQL_SA_PASSWORD=&lt;local-strong-password&gt;&quot; `
+  -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest
+</code></pre>
+<p>Use <code>sqlcmd</code> to run the numbered scripts in order. Keep the password in a local environment variable or secret store; never commit it.</p>
+<p><strong>Which layer is authoritative?</strong> The Python pipeline is the executable source of truth for portfolio figures because it runs without a database and feeds the Excel, Power BI and report builders. SQL is a first-class reporting layer and must reproduce the same results. A disagreement is a defect, not a matter of preference.</p>
+<p><strong>Parity gate</strong></p>
+<ol>
+<li>Export each SQL result set to <code>phase-1-sql-retail/outputs/sql_parity/qNN_topic.csv</code> with the same grain and column names as the Python result.</li>
+<li>Match every file pair. Row counts must be exact. Numeric columns must match within ₦0.01 or 0.01 percentage points. Text and date columns must match exactly.</li>
+<li>Compare as sets, not by row order. Sort by the business key before diffing.</li>
+<li>Write a parity record to <code>outputs/validation/sql_python_parity.csv</code> with step, rows, status and mismatch detail.</li>
+<li>Fail the release if any pair is missing, has a different row count, or exceeds tolerance. Do not “fix” a mismatch by rounding the Python output after the fact.</li>
+</ol>
+<p>For Phase 5, the same rule applies to the financial marts. IRR and NPV are computed in Python and must consume the SQL mart inputs without relabelling or re-scoping them. The 16 post-ETL audit checks remain the SQL-side gate.</p>
+<hr />
+<h2 id="environment">6. Environment and reproducibility</h2>
+<h3 id="61-pinned-python-environment">6.1 Pinned Python environment</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Version</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Python</td>
+<td><strong>3.14.8</strong></td>
+<td>Pipelines, cleaning, charts</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>pandas</td>
+<td><strong>3.1.2</strong></td>
+<td>Tabular processing</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>numpy</td>
+<td><strong>2.5.5</strong></td>
+<td>Numeric operations and seeding</td>
+</tr>
+<tr>
+<td>Excel I/O</td>
+<td>openpyxl</td>
+<td><strong>3.1.5</strong></td>
+<td>Workbook build and inspection</td>
+</tr>
+<tr>
+<td>Static charts</td>
+<td>matplotlib</td>
+<td><strong>3.11.2</strong></td>
+<td>Report visuals</td>
+</tr>
+<tr>
+<td>Interactive charts</td>
+<td>plotly</td>
+<td><strong>7.2.0</strong></td>
+<td>HTML dashboards</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>Jinja2</td>
+<td><strong>3.1.6</strong></td>
+<td>Report templating</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>Markdown</td>
+<td><strong>3.11.4</strong></td>
+<td>HTML rendering</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>pypdf</td>
+<td><strong>7.0.0</strong></td>
+<td>PDF inspection and page-count checks</td>
+</tr>
+</tbody>
+</table>
+<p>The direct pins live in <code>requirements.txt</code>. Do not replace them with <code>latest</code>.</p>
+<pre><code class="language-powershell">py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+</code></pre>
+<p>For a fully resolved lock, install in a clean virtual environment and record the resolved set:</p>
+<pre><code class="language-powershell">python -m pip freeze &gt; requirements-lock.txt
+</code></pre>
+<p>Keep <code>requirements.txt</code> as the readable direct dependency set. Treat <code>requirements-lock.txt</code> as the machine-specific resolution record. Regenerate the lock only with a reviewed dependency change.</p>
+<h3 id="62-desktop-tools-and-pdf-rendering">6.2 Desktop tools and PDF rendering</h3>
+<p>Excel and Power BI are manual authoring tools. Their outputs are still reproducible, but the application build must be recorded at release time.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Release pin</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Excel</td>
+<td>Microsoft 365 Apps, Current Channel; exact build recorded in the release record</td>
+<td>Recalculate the workbook, scan for <code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, <code>#NAME?</code>, then compare key cells to <code>summary.json</code></td>
+</tr>
+<tr>
+<td>Power BI Desktop</td>
+<td>Version recorded in the release record and <code>powerbi/BUILD_GUIDE.md</code>; <code>IRR</code> support required</td>
+<td>Run the DAX validation table against <code>summary.json</code>; confirm every page relationship and filter behaves</td>
+</tr>
+<tr>
+<td>HTML to PDF</td>
+<td>Chromium-based Edge or Chrome, exact build recorded</td>
+<td>Check page count, no navigation chrome, no clipped tables, all fonts embedded</td>
+</tr>
+</tbody>
+</table>
+<p><code>Office16</code> and a generic “Power BI 2.160” note are not enough on their own. The artefact plus the recorded build is the pin.</p>
+<h3 id="63-deterministic-data-generation">6.3 Deterministic data generation</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Source</th>
+<th>Seed</th>
+<th>Generation command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fixed snapshot in <code>../RetailPro_Project1_Dataset/</code></td>
+<td>Not applicable</td>
+<td>No generator; use the fixed six CSV files</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>phase-2-excel-hospitality/data/generate_hospitality_data.py</code></td>
+<td><strong>20250101</strong></td>
+<td><code>python data/generate_hospitality_data.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>phase-3-powerbi-training/data/generate_education_data.py</code></td>
+<td><strong>2025</strong></td>
+<td><code>python data/generate_education_data.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>phase-5-financial-modelling/data/generate_finance_data.py</code></td>
+<td><strong>2026</strong></td>
+<td><code>python data/generate_finance_data.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every generator uses one fixed seed. Re-running a generator must produce the documented row counts and KPI values. If a run changes a count or a benchmark, stop and treat it as a regression.</p>
+<h3 id="64-scripted-validation">6.4 Scripted validation</h3>
+<p>Run the pipelines from the <code>portfolio/</code> root:</p>
+<pre><code class="language-powershell">python phase-1-sql-retail/analysis/retailpro_pipeline.py
+python phase-1-sql-retail/analysis/build_dashboard.py
+python phase-1-sql-retail/analysis/build_report.py
+python phase-2-excel-hospitality/excel/build_hospitality_excel.py
+python phase-3-powerbi-training/powerbi/build_powerbi_assets.py
+python phase-5-financial-modelling/analysis/finance_pipeline.py
+python phase-5-financial-modelling/excel/build_financial_model_excel.py
+python phase-5-financial-modelling/powerbi/build_powerbi_assets.py
+</code></pre>
+<p>Then run the reconciliation and parity checks in <a href="#qa">QA gates</a>. A release is not complete because a script printed “done”; it is complete when the checks below pass.</p>
+<hr />
+<h2 id="data-quality">7. Data quality and cleaning rules</h2>
+<h3 id="71-phase-1-retailpro">7.1 Phase 1 - RetailPro</h3>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Exact treatment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate <code>OrderDetailID</code></td>
+<td>Keep <strong>126</strong>; drop <strong>999999</strong></td>
+<td>22,887 → <strong>22,886</strong> order details</td>
+</tr>
+<tr>
+<td>Missing discount on <code>OrderDetailID 501</code></td>
+<td>Preserve as <strong>NULL</strong> in the cleaned source</td>
+<td>Never convert the source to zero</td>
+</tr>
+<tr>
+<td>Three blank customer cities</td>
+<td>Keep customers; relabel “Unknown City” in reports</td>
+<td>3 customers retained</td>
+</tr>
+<tr>
+<td>Gender variants (<code>F</code>, <code>female</code>, <code>M</code>)</td>
+<td>Normalise to <code>Female</code> / <code>Male</code></td>
+<td>504 female, 496 male</td>
+</tr>
+<tr>
+<td>Payment casing (<code>bank transfer</code>)</td>
+<td>Normalise to <code>Bank Transfer</code></td>
+<td>5 canonical methods</td>
+</tr>
+<tr>
+<td>Staged versus loaded rows</td>
+<td><strong>33,951</strong> staged; <strong>33,950</strong> loaded after one duplicate detail is removed</td>
+<td>Reconciliation variance 0.00</td>
+</tr>
+</tbody>
+</table>
+<p>The missing discount is NULL in the data layer. The revenue formula treats a missing discount as 0% for arithmetic, but the source record must never be rewritten as a zero-discount sale.</p>
+<h3 id="72-phase-2-ecoadventure-resort">7.2 Phase 2 - EcoAdventure Resort</h3>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Exact treatment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate bookings</td>
+<td>Sort by <code>BookingID</code>; de-duplicate on (<code>GuestID</code>, <code>RoomID</code>, <code>CheckInDate</code>, <code>CheckOutDate</code>); keep the first</td>
+<td>1,015 → <strong>1,000</strong>; 15 removed</td>
+</tr>
+<tr>
+<td>Country variants</td>
+<td>Map to a canonical country list</td>
+<td>All guests retain a country</td>
+</tr>
+<tr>
+<td>Blank segment</td>
+<td>Fill with <code>Unknown</code></td>
+<td>18 filled</td>
+</tr>
+<tr>
+<td>Padded names</td>
+<td>Trim first and last name</td>
+<td>Clean names</td>
+</tr>
+<tr>
+<td>Status casing</td>
+<td>Map to <code>Confirmed</code>, <code>Checked Out</code>, <code>Cancelled</code>, <code>No Show</code></td>
+<td>846 active bookings</td>
+</tr>
+<tr>
+<td>Mixed payment dates</td>
+<td>Parse ISO and <code>DD/MM/YYYY</code></td>
+<td>One date type</td>
+</tr>
+<tr>
+<td>Negative and flagged refunds</td>
+<td><code>IsRefund = Status = Refunded OR Amount &lt; 0</code></td>
+<td>76 refund rows identified</td>
+</tr>
+<tr>
+<td>Invalid ratings</td>
+<td>Treat ratings below 1 or above 5 as missing</td>
+<td>13 nulled</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-phase-3-northern-skills-training-centre">7.3 Phase 3 - Northern Skills Training Centre</h3>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Exact treatment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate enrolments</td>
+<td>Sort by <code>EnrollmentID</code>; de-duplicate on (<code>StudentID</code>, <code>CourseID</code>, <code>StartDate</code>); keep the first</td>
+<td>2,520 → <strong>2,500</strong>; 20 removed</td>
+</tr>
+<tr>
+<td>Campus variants</td>
+<td>Map to Lagos, Abuja, Kano, Port Harcourt, Ibadan</td>
+<td>Canonical campus</td>
+</tr>
+<tr>
+<td>Gender variants</td>
+<td><code>F</code> → <code>Female</code>; <code>M</code> → <code>Male</code></td>
+<td>Canonical gender</td>
+</tr>
+<tr>
+<td>Missing fees</td>
+<td>Keep <code>FeePaid</code> blank; do not treat as zero</td>
+<td>80 missing</td>
+</tr>
+<tr>
+<td>Invalid assessment scores</td>
+<td>Set scores below 0 or above 100 to blank</td>
+<td>20 invalid</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Recompute from valid score: <strong>Pass ≥ 50</strong>, otherwise Fail</td>
+<td>3,467 pass, 533 fail on the raw file</td>
+</tr>
+</tbody>
+</table>
+<p>Attendance and assessment rows are filtered to the surviving <code>EnrollmentID</code> values after de-duplication. A blank outcome is missing, not a fail.</p>
+<h3 id="74-phase-5-meridian-advisory-partners">7.4 Phase 5 - Meridian Advisory Partners</h3>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Exact treatment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate invoices</td>
+<td>De-duplicate on (<code>ContractID</code>, <code>InvoiceDate</code>, <code>Amount</code>, <code>Status</code>); keep first</td>
+<td>10 removed</td>
+</tr>
+<tr>
+<td>Negative invoices</td>
+<td>Remove and log as credit-note errors</td>
+<td>5 removed</td>
+</tr>
+<tr>
+<td>Clean invoices</td>
+<td>995 raw minus 15 removed</td>
+<td><strong>980</strong></td>
+</tr>
+<tr>
+<td>Zero-value contracts</td>
+<td>Flag <code>IsValid = 0</code>; exclude from profitability</td>
+<td>2 flagged</td>
+</tr>
+<tr>
+<td>Cost outliers</td>
+<td>Flag when <code>TotalDirectCost &gt; 4 × ExpectedMonthly</code>; <strong>do not delete</strong></td>
+<td>3 flagged</td>
+</tr>
+<tr>
+<td><code>ExpectedMonthly</code></td>
+<td><code>NetValue × 60% ÷ DurationMonths</code>; zero denominator handled</td>
+<td>Used only for the outlier flag</td>
+</tr>
+<tr>
+<td>Mixed invoice dates</td>
+<td>Parse with <code>format="mixed", dayfirst=True</code></td>
+<td>One date type</td>
+</tr>
+<tr>
+<td>Missing <code>PaidDate</code></td>
+<td>Treat as uncollected; derive ageing from terms</td>
+<td>Open AR retained</td>
+</tr>
+</tbody>
+</table>
+<p>The data dictionary must describe the same rule the code executes: <strong>4× expected monthly cost</strong>, not 5× contract median. The 3 flagged cost rows stay in the audit table and are excluded from margin aggregation. Do not silently drop them from the row-count reconciliation.</p>
+<hr />
+<h2 id="phase-1">8. Phase 1 - Retail | SQL analytics</h2>
+<h3 id="81-business-problem">8.1 Business problem</h3>
+<p>RetailPro Stores Ltd. is a multi-branch Nigerian retailer. Leadership suspects that headline revenue is flattered by cancelled and returned orders, that discounting is eroding margin on a small set of products, and that branch performance is uneven. The company has raw operational data but no reconciled view of completed sales, customer value or product profitability.</p>
+<h3 id="82-guiding-questions">8.2 Guiding questions</h3>
+<ol>
+<li>What are true revenue, margin and order KPIs when only completed sales are counted?</li>
+<li>How do sales trend across months, quarters and weekdays?</li>
+<li>Which products, categories, branches and regions drive performance?</li>
+<li>Who are the most valuable customers by RFM, frequency and historical value?</li>
+<li>How do payments and order statuses behave, and what return/cancel exposure exists?</li>
+<li>Does discounting pay for itself?</li>
+<li>Which SKUs are the vital few, and does the ledger reconcile?</li>
+</ol>
+<h3 id="83-dataset">8.3 Dataset</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Raw rows</th>
+<th style="text-align: right;">Loaded rows</th>
+<th>Grain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customers</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,000</td>
+<td>one row per customer</td>
+</tr>
+<tr>
+<td>Categories</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>one row per category</td>
+</tr>
+<tr>
+<td>Products</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td>one row per product</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td>one row per branch</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">10,000</td>
+<td>one row per order</td>
+</tr>
+<tr>
+<td>OrderDetails</td>
+<td style="text-align: right;">22,887</td>
+<td style="text-align: right;">22,886</td>
+<td>one row per order line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Row-count takeaway:</strong> the raw snapshot is 33,951 rows; the clean loaded set is 33,950 rows. The one-row difference is the duplicate order detail. Both numbers are valid at their layer.</p>
+<h3 id="84-analysis-set">8.4 Analysis set</h3>
+<p>The 48-step question set is fixed:</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Steps</th>
+<th>Theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPIs and trend</td>
+<td>1-4</td>
+<td>Revenue, orders, AOV, month-over-month trend</td>
+</tr>
+<tr>
+<td>Product and category</td>
+<td>5-7</td>
+<td>Top sellers, category mix, margin</td>
+</tr>
+<tr>
+<td>Branch and region</td>
+<td>8-9</td>
+<td>Branch ranking, regional contribution</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>10-14</td>
+<td>Top customers, RFM, frequency</td>
+</tr>
+<tr>
+<td>Payment and status</td>
+<td>15-16</td>
+<td>Payment mix, status breakdown</td>
+</tr>
+<tr>
+<td>Returns and cancellations</td>
+<td>17-20</td>
+<td>Exposure, rates, patterns</td>
+</tr>
+<tr>
+<td>Demographics</td>
+<td>21-22</td>
+<td>Gender and city</td>
+</tr>
+<tr>
+<td>AOV and discounting</td>
+<td>23-29</td>
+<td>Depth, burden and margin relationship</td>
+</tr>
+<tr>
+<td>Profitability</td>
+<td>30-32</td>
+<td>Product, category and branch profit</td>
+</tr>
+<tr>
+<td>Time patterns</td>
+<td>33-35</td>
+<td>Quarterly and weekday flows</td>
+</tr>
+<tr>
+<td>Payment and time</td>
+<td>36-39</td>
+<td>Payment behaviour by day</td>
+</tr>
+<tr>
+<td>Frequency and value</td>
+<td>40-42</td>
+<td>Loyalty and historical customer value</td>
+</tr>
+<tr>
+<td>Contribution and Pareto</td>
+<td>43-47</td>
+<td>Vital-few analysis</td>
+</tr>
+<tr>
+<td>Reconciliation</td>
+<td>48</td>
+<td>Ledger tie-out</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-1-formulas">8.5 Metric formulas</h3>
+<p>All revenue metrics use <strong>completed orders only</strong>: <code>OrderStatus = "Completed"</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gross revenue</td>
+<td><code>Quantity × SoldUnitPrice</code></td>
+<td>Before discount</td>
+</tr>
+<tr>
+<td>Discount amount</td>
+<td><code>Quantity × SoldUnitPrice × DiscountPct ÷ 100</code></td>
+<td>Missing <code>DiscountPct</code> uses 0% in arithmetic; source stays NULL</td>
+</tr>
+<tr>
+<td>Net revenue</td>
+<td><code>GrossRevenue − DiscountAmount</code></td>
+<td>Reporting revenue basis</td>
+</tr>
+<tr>
+<td>Cost of goods</td>
+<td><code>Quantity × CostPrice</code></td>
+<td>Product cost, not list price</td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td><code>NetRevenue − CostOfGoods</code></td>
+<td>No operating expense allocation</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td><code>GrossProfit ÷ NetRevenue × 100</code></td>
+<td>Not a company net margin</td>
+</tr>
+<tr>
+<td>AOV</td>
+<td><code>NetRevenue ÷ distinct OrderID</code></td>
+<td>Completed orders only</td>
+</tr>
+<tr>
+<td>Discount rate</td>
+<td><code>DiscountAmount ÷ GrossRevenue × 100</code></td>
+<td>3.41% overall</td>
+</tr>
+<tr>
+<td>RFM recency</td>
+<td>days from customer’s last completed order to the max <code>OrderDate</code></td>
+<td>Snapshot = max order date</td>
+</tr>
+<tr>
+<td>RFM score</td>
+<td><code>R = 6 − qcut(recency rank, 5) + 1</code>; <code>F</code> and <code>M</code> = quintile ranks</td>
+<td>Quintiles, not fixed business thresholds</td>
+</tr>
+<tr>
+<td>Historical CLV</td>
+<td>sum of each customer’s completed net revenue</td>
+<td>Descriptive, not predicted future value</td>
+</tr>
+<tr>
+<td>Pareto share</td>
+<td>cumulative revenue share after descending sort</td>
+<td>Top-decile customer share = <strong>18.32%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>RFM segment rules</strong> use the 1-5 scores, not raw thresholds:</p>
+<ul>
+<li><strong>Champions:</strong> R ≥ 4, F ≥ 4 and M ≥ 4.</li>
+<li><strong>Loyal:</strong> R ≥ 3 and F ≥ 3.</li>
+<li><strong>New / Promising:</strong> R ≥ 4 and F ≤ 2.</li>
+<li><strong>At Risk:</strong> R ≤ 2 and F ≥ 3.</li>
+<li><strong>Hibernating:</strong> R ≤ 2 and F ≤ 2.</li>
+<li><strong>Needs Attention:</strong> everyone else.</li>
+</ul>
+<p><strong>Analytical guardrails</strong></p>
+<ul>
+<li>The discount analysis is descriptive. It compares discounted and undiscounted lines, depth bands and category margin, but it does not control for basket size or category mix in a causal model. Do not claim that discounting caused a margin loss without that test.</li>
+<li>CLV in this phase is historical value, not a predictive lifetime-value model.</li>
+<li>Pareto concentration is moderate: the top 10% of customers produce 18.32% of net revenue. Do not repeat a generic “80/20” claim that the data does not support.</li>
+<li>Missing discount is preserved as NULL in the clean layer; only the calculation treats it as zero.</li>
+</ul>
+<h3 id="86-benchmarks-and-acceptance">8.6 Benchmarks and acceptance</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completed orders</td>
+<td style="text-align: right;">8,415</td>
+</tr>
+<tr>
+<td>Completed line items</td>
+<td style="text-align: right;">19,310</td>
+</tr>
+<tr>
+<td>Gross revenue</td>
+<td style="text-align: right;">₦12,161,029,417.52</td>
+</tr>
+<tr>
+<td>Discounts given</td>
+<td style="text-align: right;">₦414,262,166.24</td>
+</tr>
+<tr>
+<td>Net revenue</td>
+<td style="text-align: right;">₦11,746,767,251.28</td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td style="text-align: right;">₦2,784,574,550.09</td>
+</tr>
+<tr>
+<td>AOV</td>
+<td style="text-align: right;">₦1,395,931.94</td>
+</tr>
+<tr>
+<td>Active customers</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>Top-decile customer revenue share</td>
+<td style="text-align: right;">18.32%</td>
+</tr>
+<tr>
+<td>Ledger reconciliation variance</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Order details after de-duplication</td>
+<td style="text-align: right;">22,886</td>
+</tr>
+<tr>
+<td>Staged / loaded rows</td>
+<td style="text-align: right;">33,951 / 33,950</td>
+</tr>
+<tr>
+<td>Peak month</td>
+<td style="text-align: right;">May</td>
+</tr>
+<tr>
+<td>Lowest month</td>
+<td style="text-align: right;">November</td>
+</tr>
+</tbody>
+</table>
+<p>A Phase 1 release passes when the pipeline reproduces all 48 result tables, the reconciliation variance is zero, and the SQL exports match the Python outputs within the <a href="#sql-parity">parity gate</a>.</p>
+<h3 id="87-deliverables">8.7 Deliverables</h3>
+<ul>
+<li><code>sql/00</code> to <code>sql/05</code> - schema, staging, validation, ETL, audit and 48 analyses.</li>
+<li><code>analysis/retailpro_pipeline.py</code> - full reproducible pipeline.</li>
+<li><code>REPORT.html</code> / <code>.pdf</code> - problem, method, all 48 steps, conclusions.</li>
+<li><code>DASHBOARD.html</code> - interactive Plotly dashboard.</li>
+<li><code>DASHBOARD.xlsx</code> - workbook with native charts and all result sheets.</li>
+<li><code>README.md</code> - portfolio case study.</li>
+</ul>
+<p><strong>Skills proven:</strong> SQL joins, aggregation and window functions; data-quality auditing; ETL; KPI design; RFM; Pareto; reconciliation; Python automation; report and dashboard design.</p>
+<hr />
+<h2 id="phase-2">9. Phase 2 - Hospitality | Excel reporting</h2>
+<h3 id="91-business-problem">9.1 Business problem</h3>
+<p>EcoAdventure Resort is a boutique eco-resort offering rooms, guided tours and packages. Management tracks bookings in scattered spreadsheets and cannot answer basic questions: which packages earn most, when occupancy peaks, which guest segments return, and where cancellations and refunds hurt. The deliverable is a self-service Excel reporting pack that front-desk and finance staff can refresh monthly.</p>
+<h3 id="92-dataset">9.2 Dataset</h3>
+<p>The source is synthetic and deterministic: <code>generate_hospitality_data.py</code>, seed <strong>20250101</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Rows</th>
+<th>Grain / key fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guests</td>
+<td style="text-align: right;">600</td>
+<td>one row per guest; <code>GuestID</code>, country, segment, join date</td>
+</tr>
+<tr>
+<td>Rooms</td>
+<td style="text-align: right;">40</td>
+<td>one row per room; <code>RoomID</code>, type, nightly rate, capacity</td>
+</tr>
+<tr>
+<td>Packages</td>
+<td style="text-align: right;">12</td>
+<td>one row per package; <code>PackageID</code>, name, tour flag, price band</td>
+</tr>
+<tr>
+<td>Bookings</td>
+<td style="text-align: right;">1,015 raw; 1,000 clean</td>
+<td>one row per booking; <code>BookingID</code>, guest, room, dates, nights, status</td>
+</tr>
+<tr>
+<td>Tours</td>
+<td style="text-align: right;">800</td>
+<td>one row per guided tour booking; <code>TourID</code>, <code>BookingID</code>, fee</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td style="text-align: right;">1,015</td>
+<td>one row per payment; <code>PaymentID</code>, <code>BookingID</code>, amount, method, status</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td style="text-align: right;">700</td>
+<td>one row per feedback; <code>FeedbackID</code>, <code>BookingID</code>, rating, date</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2-formulas">9.3 Metric formulas</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Edge case / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active bookings</td>
+<td>count of bookings with status <code>Confirmed</code> or <code>Checked Out</code></td>
+<td>846 of 1,000</td>
+</tr>
+<tr>
+<td>Room nights sold</td>
+<td>sum of <code>Nights</code> on active bookings</td>
+<td>4,573</td>
+</tr>
+<tr>
+<td>Capacity nights</td>
+<td><code>40 rooms × 365 days</code></td>
+<td>14,600; no closures or overbooking modelled</td>
+</tr>
+<tr>
+<td>Occupancy rate</td>
+<td><code>RoomNightsSold ÷ CapacityNights × 100</code></td>
+<td>31.32%</td>
+</tr>
+<tr>
+<td>Room revenue</td>
+<td><code>RatePerNight × Nights</code> on active bookings</td>
+<td>₦548,643,340</td>
+</tr>
+<tr>
+<td>Tour revenue</td>
+<td>sum of tour fees attached to active bookings</td>
+<td>₦17,992,318</td>
+</tr>
+<tr>
+<td>Total revenue</td>
+<td><code>RoomRevenue + TourRevenue</code></td>
+<td>₦566,635,658</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td><code>RoomRevenue ÷ RoomNightsSold</code></td>
+<td>₦119,974.49</td>
+</tr>
+<tr>
+<td>RevPAR</td>
+<td><code>TotalRevenue ÷ CapacityNights</code></td>
+<td>₦38,810.66; project convention is total revenue</td>
+</tr>
+<tr>
+<td>Average nights</td>
+<td>mean <code>Nights</code> on active bookings</td>
+<td>5.41</td>
+</tr>
+<tr>
+<td>Cancellation rate</td>
+<td><code>(Cancelled + No Show) ÷ all clean bookings × 100</code></td>
+<td>15.4%; no-shows count as cancellations</td>
+</tr>
+<tr>
+<td>Refund rows</td>
+<td>count where <code>Status = Refunded</code> or <code>Amount &lt; 0</code></td>
+<td>76; refunds are payments, not revenue</td>
+</tr>
+<tr>
+<td>Average rating</td>
+<td>mean of valid ratings 1-5</td>
+<td>3.64; blanks and invalid values are missing, not zero</td>
+</tr>
+<tr>
+<td>Package mix</td>
+<td>package revenue ÷ active total revenue</td>
+<td><code>No Package</code> is included and is the largest line at 24.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Edge cases</strong></p>
+<ul>
+<li>A cancelled or no-show booking contributes no room nights and no revenue to the active totals.</li>
+<li>The cancellation rate is a booking-status rate, not a revenue-loss estimate. Lost revenue from cancellations is not in the current outputs.</li>
+<li>Refunds are not subtracted from total revenue because revenue is already recognised on active bookings; the refund count is a payment-control indicator.</li>
+<li>RevPAR is total-revenue RevPAR. State that label wherever it appears; a room-only RevPAR would use room revenue and is not the number shown here.</li>
+</ul>
+<h3 id="94-target-kpis-and-acceptance">9.4 Target KPIs and acceptance</h3>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th style="text-align: right;">Actual</th>
+<th style="text-align: right;">Review target</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupancy</td>
+<td style="text-align: right;">31.32%</td>
+<td style="text-align: right;">≥ 35%</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td style="text-align: right;">₦119,974.49</td>
+<td style="text-align: right;">≥ ₦115,000</td>
+<td>Above target</td>
+</tr>
+<tr>
+<td>RevPAR (total revenue)</td>
+<td style="text-align: right;">₦38,810.66</td>
+<td style="text-align: right;">≥ ₦38,000</td>
+<td>Above target</td>
+</tr>
+<tr>
+<td>Cancellation rate</td>
+<td style="text-align: right;">15.4%</td>
+<td style="text-align: right;">≤ 12%</td>
+<td>Above target</td>
+</tr>
+<tr>
+<td>Average guest rating</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">≥ 4.0</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>Refund rows</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">monitor</td>
+<td>Payment-control signal</td>
+</tr>
+<tr>
+<td><code>No Package</code> revenue share</td>
+<td style="text-align: right;">24.8%</td>
+<td style="text-align: right;">≤ 30%</td>
+<td>Within target</td>
+</tr>
+</tbody>
+</table>
+<p>The targets are review thresholds, not historical facts. Keep them labelled as management targets so the actual values remain unambiguous.</p>
+<p><strong>Release checks:</strong> 1,000 clean bookings; 846 active; 486 active guests; 4,573 room nights; 14,600 capacity nights; 18 blank segments filled; 76 refunds; 13 invalid ratings nulled; the workbook opens without repair and contains no formula errors.</p>
+<h3 id="95-deliverables">9.5 Deliverables</h3>
+<ul>
+<li><code>data/</code> - seven source CSVs, <code>DATA_DICTIONARY.md</code> and issue log.</li>
+<li><code>excel/EcoAdventure_Report.xlsx</code> - cleaned data, pivots, charts, dashboard and notes.</li>
+<li><code>excel/build_hospitality_excel.py</code> - reproducible workbook builder.</li>
+<li><code>README.md</code> - case study.</li>
+</ul>
+<p><strong>Skills proven:</strong> Excel and Power Query, data cleaning, pivot design, dashboard layout, hospitality KPIs, narrative reporting.</p>
+<hr />
+<h2 id="phase-3">10. Phase 3 - Education | Power BI dashboard</h2>
+<h3 id="101-business-problem">10.1 Business problem</h3>
+<p>Northern Skills Training Centre is a vocational provider running courses across five campuses. Leadership needs one governed view of enrolment, completion, attendance and fee collection so it can spot at-risk cohorts and improve outcomes. The report must filter by campus, term and course without ambiguous totals.</p>
+<h3 id="102-dataset">10.2 Dataset</h3>
+<p>The source is synthetic and deterministic: <code>generate_education_data.py</code>, seed <strong>2025</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Rows</th>
+<th>Grain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DimStudents</code></td>
+<td style="text-align: right;">1,200</td>
+<td>one row per student</td>
+</tr>
+<tr>
+<td><code>DimCourses</code></td>
+<td style="text-align: right;">24</td>
+<td>one row per course</td>
+</tr>
+<tr>
+<td><code>DimInstructors</code></td>
+<td style="text-align: right;">30</td>
+<td>one row per instructor</td>
+</tr>
+<tr>
+<td><code>DimDate</code></td>
+<td style="text-align: right;">365</td>
+<td>one row per day</td>
+</tr>
+<tr>
+<td><code>FactEnrollments</code></td>
+<td style="text-align: right;">2,520 raw; 2,500 clean</td>
+<td>one row per enrolment</td>
+</tr>
+<tr>
+<td><code>FactAttendance</code></td>
+<td style="text-align: right;">8,000</td>
+<td>one row per session attendance</td>
+</tr>
+<tr>
+<td><code>FactAssessments</code></td>
+<td style="text-align: right;">4,000</td>
+<td>one row per assessment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-3-formulas">10.3 Metric formulas</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Edge case / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total enrolments</td>
+<td>count of <code>FactEnrollments</code> rows</td>
+<td>2,500 after de-duplication</td>
+</tr>
+<tr>
+<td>Active students</td>
+<td>distinct <code>StudentID</code> in the clean fact</td>
+<td>1,047</td>
+</tr>
+<tr>
+<td>Completed enrolments</td>
+<td>count where <code>Status = "Completed"</code></td>
+<td>1,370</td>
+</tr>
+<tr>
+<td>Completion rate</td>
+<td><code>Completed ÷ Total enrolments × 100</code></td>
+<td>54.8%; all 2,500 in denominator</td>
+</tr>
+<tr>
+<td>Finished completion rate</td>
+<td><code>Completed ÷ (Completed + Withdrawn + Failed) × 100</code></td>
+<td>72.26%; excludes still-enrolled</td>
+</tr>
+<tr>
+<td>Withdrawal rate</td>
+<td><code>Withdrawn ÷ Total enrolments × 100</code></td>
+<td>Uses all enrolments</td>
+</tr>
+<tr>
+<td>Failure rate</td>
+<td><code>Failed ÷ Total enrolments × 100</code></td>
+<td>Uses all enrolments</td>
+</tr>
+<tr>
+<td>Attendance %</td>
+<td><code>SUM(Present) ÷ COUNT(attendance rows) × 100</code></td>
+<td>80.13%; only rows linked to clean enrolments</td>
+</tr>
+<tr>
+<td>Average score</td>
+<td>mean of valid <code>Score</code> values</td>
+<td>67.44; invalid scores are blank</td>
+</tr>
+<tr>
+<td>Pass rate</td>
+<td><code>Pass outcomes ÷ nonblank outcomes × 100</code></td>
+<td>86.66%; blank outcomes excluded</td>
+</tr>
+<tr>
+<td>Fees expected</td>
+<td><code>SUM(DimCourses[Fee])</code> for each clean enrolment</td>
+<td>₦257,350,000; missing <code>FeePaid</code> does not reduce expected</td>
+</tr>
+<tr>
+<td>Fees collected</td>
+<td><code>SUM(FactEnrollments[FeePaid])</code></td>
+<td>₦191,975,000; blanks are not zero</td>
+</tr>
+<tr>
+<td>Collection rate</td>
+<td><code>Fees collected ÷ Fees expected × 100</code></td>
+<td>74.6%</td>
+</tr>
+<tr>
+<td>Outstanding fees</td>
+<td><code>Fees expected − Fees collected</code></td>
+<td>Positive balance</td>
+</tr>
+<tr>
+<td>MoM growth</td>
+<td><code>(Current − Previous) ÷ Previous</code></td>
+<td><code>DIVIDE</code> returns blank when previous is zero or missing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Denominator rules</strong></p>
+<ul>
+<li>Completion rate and finished completion rate answer different questions. Do not use them interchangeably.</li>
+<li>Withdrawals count in the denominator of finished completion but never in the numerator.</li>
+<li>A retake with a different <code>StartDate</code> is a separate enrolment; only exact student-course-start duplicates are removed.</li>
+<li>Missing <code>FeePaid</code> stays blank. It is included in expected fees through the course fee and excluded from collected fees; it is never imputed as zero.</li>
+<li>Attendance and assessment facts are filtered to surviving enrolment IDs so deleted duplicates do not leak into outcomes.</li>
+<li>The 20 invalid assessment scores are nulled before the average score and pass rate are calculated.</li>
+</ul>
+<h3 id="104-target-kpis-and-acceptance">10.4 Target KPIs and acceptance</h3>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th style="text-align: right;">Actual</th>
+<th style="text-align: right;">Review target</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completion rate</td>
+<td style="text-align: right;">54.8%</td>
+<td style="text-align: right;">≥ 60%</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>Finished completion</td>
+<td style="text-align: right;">72.26%</td>
+<td style="text-align: right;">≥ 75%</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>Attendance</td>
+<td style="text-align: right;">80.13%</td>
+<td style="text-align: right;">≥ 85%</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>Pass rate</td>
+<td style="text-align: right;">86.66%</td>
+<td style="text-align: right;">≥ 80%</td>
+<td>Above target</td>
+</tr>
+<tr>
+<td>Fee collection</td>
+<td style="text-align: right;">74.6%</td>
+<td style="text-align: right;">≥ 85%</td>
+<td>Below target</td>
+</tr>
+<tr>
+<td>Average score</td>
+<td style="text-align: right;">67.44</td>
+<td style="text-align: right;">≥ 70</td>
+<td>Below target</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Release checks:</strong> 2,500 enrolments; 1,047 students; 24 courses; 8,000 attendance rows; 4,000 assessment rows; 20 duplicate enrolments removed; 80 missing fees retained; 20 invalid scores nulled; all relationships validate in the Power BI model.</p>
+<h3 id="phase-3-model">10.5 Dimensional model and SCD rules</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Primary / foreign keys</th>
+<th>SCD handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DimStudents</code></td>
+<td>one row per student</td>
+<td><code>StudentID</code> natural PK; target <code>StudentSK</code></td>
+<td>Type 2 on <code>Campus</code>; Type 1 for spelling or name corrections</td>
+</tr>
+<tr>
+<td><code>DimCourses</code></td>
+<td>one row per course</td>
+<td><code>CourseID</code> natural PK; target <code>CourseSK</code></td>
+<td>Type 1 for name or category corrections; Type 2 if fee or duration must be preserved at enrolment</td>
+</tr>
+<tr>
+<td><code>DimInstructors</code></td>
+<td>one row per instructor</td>
+<td><code>InstructorID</code> natural PK; target <code>InstructorSK</code></td>
+<td>Type 2 on campus or specialism transfers; Type 1 for spelling</td>
+</tr>
+<tr>
+<td><code>DimDate</code></td>
+<td>one row per day</td>
+<td><code>Date</code> PK</td>
+<td>Type 0; static calendar</td>
+</tr>
+<tr>
+<td><code>FactEnrollments</code></td>
+<td>one row per enrolment</td>
+<td><code>EnrollmentID</code> PK; <code>StudentID</code>, <code>CourseID</code>, <code>InstructorID</code>, <code>StartDate</code> FKs</td>
+<td>Stores target surrogate FKs; natural keys remain for audit</td>
+</tr>
+<tr>
+<td><code>FactAttendance</code></td>
+<td>one row per session attendance</td>
+<td><code>AttendanceID</code> PK; <code>EnrollmentID</code> FK</td>
+<td><code>SessionDate</code> is a role-playing date</td>
+</tr>
+<tr>
+<td><code>FactAssessments</code></td>
+<td>one row per assessment</td>
+<td><code>AssessmentID</code> PK; <code>EnrollmentID</code> FK</td>
+<td><code>AssessmentDate</code> is a role-playing date</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conformed dimensions:</strong> student, course, instructor and date. The date dimension plays three roles: enrolment start, session date and assessment date.</p>
+<p><strong>SCD target fields:</strong> <code>ValidFrom</code>, <code>ValidTo</code>, <code>IsCurrent</code>, <code>SourceSystem</code>, <code>LoadTimestamp</code>. Until those columns exist, the model is a Type 1 snapshot. Do not claim Type 2 history that is not stored.</p>
+<h3 id="106-deliverables">10.6 Deliverables</h3>
+<ul>
+<li><code>data/</code> - seven CSVs and <code>DATA_DICTIONARY.md</code>.</li>
+<li><code>powerbi/</code> - star schema, DAX library, build guide, theme, schema and mockup images.</li>
+<li><code>README.md</code> - case study.</li>
+</ul>
+<p><strong>Skills proven:</strong> dimensional modelling, Power Query, DAX, dashboard UX, education KPIs, drill-through and filter design.</p>
+<blockquote>
+<p><strong>Build note:</strong> the <code>.pbix</code> is authored in Power BI Desktop from the shipped model, DAX and build guide. The repository ships the data, measures and validation table so the report is reproducible without shipping a proprietary binary.</p>
+</blockquote>
+<hr />
+<h2 id="phase-4">11. Phase 4 - Portfolio presentation</h2>
+<p>Phase 4 is the packaging and interview-readiness phase. It runs last, in Week 12, and closes at <strong>M5</strong>.</p>
+<h3 id="111-deliverables">11.1 Deliverables</h3>
+<ul>
+<li><strong>GitHub repository</strong> - clean folder structure, per-phase READMEs, runnable code, screenshots.</li>
+<li><strong>Root README</strong> - portfolio overview, skills matrix, project cards and links.</li>
+<li><strong>Case studies</strong> - one-page PDFs for Phases 1-3; the Phase 5 board memo is the fourth case study.</li>
+<li><strong>CV bullets</strong> - quantified, action-verb statements drawn from real results.</li>
+<li><strong>LinkedIn profile</strong> - headline, About section and featured projects.</li>
+<li><strong>Demo script</strong> - a five-minute walkthrough for interviews.</li>
+</ul>
+<h3 id="112-acceptance">11.2 Acceptance</h3>
+<ul>
+<li>Every case-study number traces to a phase <code>summary.json</code> or report.</li>
+<li>No placeholder names, contact details or broken links remain.</li>
+<li>The demo script can be delivered in five minutes without reading from the page.</li>
+<li>Synthetic data and fictional companies are labelled as such.</li>
+</ul>
+<p><strong>Skills proven:</strong> communication, business storytelling, documentation and personal branding.</p>
+<hr />
+<h2 id="phase-5">12. Phase 5 - Professional services | Financial modelling</h2>
+<h3 id="121-business-problem">12.1 Business problem</h3>
+<p>Meridian Advisory Partners is a boutique management-consulting firm selling six service lines across Lagos, Abuja, Port Harcourt, remote and international delivery. Revenue grew 81% in 2025, but leadership cannot reconcile revenue, margin, cash and budget on one view. They cannot see which contracts destroy margin and have no defensible 2026 forecast or investment case.</p>
+<p>The deliverable is a full FP&amp;A model: cleaned finance data, monthly P&amp;L, cash flow, budget and variance, contract and client profitability, a three-scenario forecast, a break-even and investment case, and a board memo.</p>
+<h3 id="122-dataset-and-cleaning">12.2 Dataset and cleaning</h3>
+<p>The source is synthetic and deterministic: <code>generate_finance_data.py</code>, seed <strong>2026</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th style="text-align: right;">Raw rows</th>
+<th>Treatment</th>
+<th style="text-align: right;">Clean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clients</td>
+<td style="text-align: right;">64</td>
+<td>Trim; title-case industry; segment and region normalised</td>
+<td style="text-align: right;">64 (56 active)</td>
+</tr>
+<tr>
+<td>Contracts</td>
+<td style="text-align: right;">140</td>
+<td>Flag zero-value contracts</td>
+<td style="text-align: right;">138 valid</td>
+</tr>
+<tr>
+<td>Invoices</td>
+<td style="text-align: right;">995</td>
+<td>10 duplicates + 5 negatives removed</td>
+<td style="text-align: right;"><strong>980</strong></td>
+</tr>
+<tr>
+<td>Contract costs</td>
+<td style="text-align: right;">1,533</td>
+<td>3 outliers flagged, not deleted</td>
+<td style="text-align: right;">1,533</td>
+</tr>
+<tr>
+<td>OPEX</td>
+<td style="text-align: right;">144</td>
+<td>6 categories × 24 months</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td style="text-align: right;">24</td>
+<td>One row per month</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Market / competitors</td>
+<td style="text-align: right;">6 / 7</td>
+<td>Service-line and firm-level</td>
+<td style="text-align: right;">6 / 7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exact rules</strong></p>
+<ul>
+<li>Invoice duplicates: <code>(ContractID, InvoiceDate, Amount, Status)</code>, keep first. 10 removed.</li>
+<li>Negative invoice amounts: remove and log as credit-note errors. 5 removed.</li>
+<li>Cost outlier: <code>TotalDirectCost &gt; 4 × ExpectedMonthly</code>, where <code>ExpectedMonthly = NetValue × 60% ÷ DurationMonths</code>. 3 flagged; not deleted.</li>
+<li>Zero-value contracts: <code>ContractValue ≤ 0</code>; excluded from profitability. 2 flagged.</li>
+<li>Dates: parse with <code>format="mixed", dayfirst=True</code>.</li>
+<li>Written-off invoices remain in revenue and are charged to bad debt; they are not open AR.</li>
+</ul>
+<p>The 980 clean invoices and 1,533 cost rows are the reconciliation base. A release that changes either count must explain why.</p>
+<h3 id="phase-5-model">12.3 Model tables, grains and keys</h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Primary / foreign keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DimClients</code></td>
+<td>one row per client</td>
+<td><code>ClientID</code> PK</td>
+</tr>
+<tr>
+<td><code>DimContracts</code></td>
+<td>one row per contract</td>
+<td><code>ContractID</code> PK; <code>ClientID</code> FK; <code>ServiceLine</code> FK</td>
+</tr>
+<tr>
+<td><code>DimServiceLine</code></td>
+<td>one row per service line</td>
+<td><code>ServiceLine</code> PK</td>
+</tr>
+<tr>
+<td><code>DimDate</code></td>
+<td>one row per day</td>
+<td><code>Date</code> PK</td>
+</tr>
+<tr>
+<td><code>DimScenario</code></td>
+<td>one row per scenario</td>
+<td><code>ScenarioID</code> PK</td>
+</tr>
+<tr>
+<td><code>DimCompetitor</code></td>
+<td>one row per competitor</td>
+<td><code>Competitor</code> PK; <code>IsUs</code> flag</td>
+</tr>
+<tr>
+<td><code>FactInvoices</code></td>
+<td>one row per invoice</td>
+<td><code>InvoiceID</code> PK; <code>ContractID</code>, <code>ClientID</code>, <code>InvoiceDate</code> FKs</td>
+</tr>
+<tr>
+<td><code>FactContractCosts</code></td>
+<td>one row per contract-month</td>
+<td><code>CostID</code> PK; <code>ContractID</code>, <code>MonthDate</code> FKs</td>
+</tr>
+<tr>
+<td><code>FactOpex</code></td>
+<td>one row per month-category</td>
+<td><code>OpexID</code> PK; <code>MonthDate</code> FK</td>
+</tr>
+<tr>
+<td><code>FactBudget</code></td>
+<td>one row per month</td>
+<td><code>MonthDate</code> PK/FK</td>
+</tr>
+<tr>
+<td><code>FactCashFlow</code></td>
+<td>one row per month</td>
+<td><code>CashFlowID</code> PK; <code>MonthDate</code> FK</td>
+</tr>
+<tr>
+<td><code>FactForecast</code></td>
+<td>one row per scenario-month</td>
+<td><code>ForecastID</code> PK; <code>ScenarioID</code>, <code>MonthDate</code> FKs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SCD rules</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Changing attribute</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DimClients</code></td>
+<td>Industry, segment, region, account manager</td>
+<td>Type 1 by default; Type 2 on segment or region if historical segmentation is used for reporting</td>
+</tr>
+<tr>
+<td><code>DimContracts</code></td>
+<td>Contract value, end date, service line, delivery lead</td>
+<td>Type 2 when a change affects historical margin or scope; Type 1 for corrections</td>
+</tr>
+<tr>
+<td><code>DimServiceLine</code></td>
+<td>Market size or growth</td>
+<td>Type 2 by year; current table is a single-year snapshot</td>
+</tr>
+<tr>
+<td><code>DimDate</code></td>
+<td>Calendar attributes</td>
+<td>Type 0</td>
+</tr>
+<tr>
+<td><code>DimScenario</code></td>
+<td>Scenario definition</td>
+<td>Type 0; scenario keys are fixed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Current versus target:</strong> the CSV model uses natural keys. The target semantic model adds surrogate keys (<code>ClientSK</code>, <code>ContractSK</code>, <code>DateKey</code>, <code>ScenarioSK</code>) and stores them in facts. Natural keys stay for audit and joins. Until the SCD columns exist, every dimension is a Type 1 snapshot; label it that way.</p>
+<h3 id="phase-5-formulas">12.4 Financial formulas and conventions</h3>
+<p><strong>Period:</strong> Jan 2024-Dec 2025 monthly actuals; 2026 forecast. <strong>Currency:</strong> NGN. <strong>Revenue basis:</strong> accrual billings.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Exact definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>Sum of <code>FactInvoices[Amount]</code> by <code>InvoiceDate</code> month; includes unpaid and written-off invoices</td>
+</tr>
+<tr>
+<td>Collections</td>
+<td>Sum of paid invoice amounts by <code>PaidDate</code></td>
+</tr>
+<tr>
+<td>Direct cost</td>
+<td>Sum of non-outlier <code>TotalDirectCost</code> by <code>MonthDate</code></td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td><code>Revenue − DirectCost</code></td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td><code>GrossProfit ÷ Revenue</code></td>
+</tr>
+<tr>
+<td>OPEX</td>
+<td>Sum of <code>FactOpex[Actual]</code> by month</td>
+</tr>
+<tr>
+<td>Bad debt</td>
+<td>Written-off invoice amount by invoice month</td>
+</tr>
+<tr>
+<td>EBITDA</td>
+<td><code>GrossProfit − OPEX − BadDebt</code></td>
+</tr>
+<tr>
+<td>EBITDA margin</td>
+<td><code>EBITDA ÷ Revenue</code></td>
+</tr>
+<tr>
+<td>Closing cash</td>
+<td><code>OpeningCash + cumulative(Collections − DirectCostPaid − OpExPaid)</code></td>
+</tr>
+<tr>
+<td>DSO</td>
+<td>Mean of <code>max(0, PaidDate − InvoiceDate)</code> over paid invoices</td>
+</tr>
+<tr>
+<td>AR total</td>
+<td>Open invoices at 2025-12-31: invoice date on or before cutoff, unpaid or paid after cutoff, not written off</td>
+</tr>
+<tr>
+<td>AR days</td>
+<td><code>AR total ÷ (TTM revenue ÷ 365)</code></td>
+</tr>
+<tr>
+<td>Overdue</td>
+<td>Open invoices where <code>InvoiceDate + PaymentTermsDays &lt; 2025-12-31</code></td>
+</tr>
+<tr>
+<td>Low-margin contract</td>
+<td>Valid contract with gross margin <strong>below 15%</strong></td>
+</tr>
+<tr>
+<td>Top-20% client share</td>
+<td>Revenue share of the top <code>ceil(20% × client count)</code> clients by revenue</td>
+</tr>
+<tr>
+<td>Revenue budget variance</td>
+<td><code>Actual − Budget</code>; negative means below budget</td>
+</tr>
+<tr>
+<td>OPEX budget variance</td>
+<td><code>Actual − Budget</code>; negative means favourable</td>
+</tr>
+<tr>
+<td>Break-even revenue</td>
+<td><code>(TTM OPEX + TTM BadDebt) ÷ TTM gross margin</code></td>
+</tr>
+<tr>
+<td>Margin of safety</td>
+<td><code>(TTM revenue − BreakEven) ÷ TTM revenue</code></td>
+</tr>
+<tr>
+<td>Payback</td>
+<td><code>Investment ÷ Annual incremental gross profit × 12</code></td>
+</tr>
+<tr>
+<td>3-year ROI</td>
+<td><code>(3 × Annual gross profit − Investment) ÷ Investment</code></td>
+</tr>
+<tr>
+<td>NPV</td>
+<td><code>Σ CashFlow_t ÷ (1 + r)^t</code>, with <code>t = 0..3</code></td>
+</tr>
+<tr>
+<td>IRR</td>
+<td>Discount rate where NPV = 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cash-flow convention:</strong> opening cash is <strong>₦650,000,000</strong>. Collections are recognised in the month cash is received. Direct cost and OPEX are assumed paid in the month incurred; there is no payables lag, capex, tax or interest in the operating cash flow. The forecast uses a collection rate, not an explicit DSO roll-forward.</p>
+<p><strong>Revenue versus cash:</strong> an unpaid invoice increases revenue and AR, not cash. A written-off invoice remains in revenue and is charged to bad debt. Never call revenue “cash collected”.</p>
+<h3 id="phase-5-benchmarks">12.5 Benchmarks</h3>
+<p><strong>P&amp;L and cash</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Exact value</th>
+<th style="text-align: right;">Display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue 2024</td>
+<td style="text-align: right;">₦1,467,826,846</td>
+<td style="text-align: right;">₦1,467.8m</td>
+</tr>
+<tr>
+<td>Revenue 2025 / TTM</td>
+<td style="text-align: right;">₦2,663,148,406</td>
+<td style="text-align: right;">₦2,663.1m</td>
+</tr>
+<tr>
+<td>Revenue growth 2025</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">+81.4%</td>
+</tr>
+<tr>
+<td>Gross profit TTM</td>
+<td style="text-align: right;">₦860,318,105</td>
+<td style="text-align: right;">₦860.3m</td>
+</tr>
+<tr>
+<td>Gross margin TTM</td>
+<td style="text-align: right;">32.3045%</td>
+<td style="text-align: right;">32.3%</td>
+</tr>
+<tr>
+<td>EBITDA TTM</td>
+<td style="text-align: right;">₦385,292,376</td>
+<td style="text-align: right;">₦385.3m</td>
+</tr>
+<tr>
+<td>EBITDA margin TTM</td>
+<td style="text-align: right;">14.4676%</td>
+<td style="text-align: right;">14.5%</td>
+</tr>
+<tr>
+<td>OPEX TTM</td>
+<td style="text-align: right;">₦416,967,000</td>
+<td style="text-align: right;">₦417.0m</td>
+</tr>
+<tr>
+<td>Bad debt TTM</td>
+<td style="text-align: right;">₦58,058,729</td>
+<td style="text-align: right;">₦58.1m</td>
+</tr>
+<tr>
+<td>Closing cash, Dec 2025</td>
+<td style="text-align: right;">₦349,131,974</td>
+<td style="text-align: right;">₦349.1m</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Working capital and contracts</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Exact value</th>
+<th style="text-align: right;">Display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSO</td>
+<td style="text-align: right;">79.3289 days</td>
+<td style="text-align: right;">79.3 days</td>
+</tr>
+<tr>
+<td>AR total</td>
+<td style="text-align: right;">₦682,900,972</td>
+<td style="text-align: right;">₦682.9m</td>
+</tr>
+<tr>
+<td>AR days</td>
+<td style="text-align: right;">93.5956 days</td>
+<td style="text-align: right;">93.6 days</td>
+</tr>
+<tr>
+<td>Overdue AR</td>
+<td style="text-align: right;">₦487,062,836</td>
+<td style="text-align: right;">₦487.1m</td>
+</tr>
+<tr>
+<td>Valid contracts</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">138</td>
+</tr>
+<tr>
+<td>Active clients</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Average contract margin</td>
+<td style="text-align: right;">34.0748%</td>
+<td style="text-align: right;">34.1%</td>
+</tr>
+<tr>
+<td>Low-margin contracts</td>
+<td style="text-align: right;">17 of 138</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Top-20% client revenue share</td>
+<td style="text-align: right;">40.7549%</td>
+<td style="text-align: right;">40.75%</td>
+</tr>
+<tr>
+<td>Clients needed for 80% of revenue</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Budget, forecast, investment and market</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Exact value</th>
+<th style="text-align: right;">Display</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue budget variance</td>
+<td style="text-align: right;">−₦140,424,748</td>
+<td style="text-align: right;">−₦140.4m</td>
+</tr>
+<tr>
+<td>OPEX budget variance</td>
+<td style="text-align: right;">−₦10,491,000</td>
+<td style="text-align: right;">−₦10.5m</td>
+</tr>
+<tr>
+<td>Break-even revenue</td>
+<td style="text-align: right;">₦1,470,460,758.23</td>
+<td style="text-align: right;">₦1,470.5m</td>
+</tr>
+<tr>
+<td>Margin of safety</td>
+<td style="text-align: right;">44.7849%</td>
+<td style="text-align: right;">44.8%</td>
+</tr>
+<tr>
+<td>2026 base revenue</td>
+<td style="text-align: right;">₦2,970,658,241.33</td>
+<td style="text-align: right;">₦2,970.7m</td>
+</tr>
+<tr>
+<td>2026 base EBITDA</td>
+<td style="text-align: right;">₦280,723,932.65</td>
+<td style="text-align: right;">₦280.7m</td>
+</tr>
+<tr>
+<td>2026 base closing cash</td>
+<td style="text-align: right;">₦447,123,620.08</td>
+<td style="text-align: right;">₦447.1m</td>
+</tr>
+<tr>
+<td>Investment payback</td>
+<td style="text-align: right;">19.0476 months</td>
+<td style="text-align: right;">19.1 months</td>
+</tr>
+<tr>
+<td>3-year ROI</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">89%</td>
+</tr>
+<tr>
+<td>NPV at 18%</td>
+<td style="text-align: right;">₦44,375,033.47</td>
+<td style="text-align: right;">+₦44.4m</td>
+</tr>
+<tr>
+<td>IRR</td>
+<td style="text-align: right;">40.0803%</td>
+<td style="text-align: right;">40.1%</td>
+</tr>
+<tr>
+<td>TAM 2025</td>
+<td style="text-align: right;">₦44,900,000,000</td>
+<td style="text-align: right;">₦44.9bn</td>
+</tr>
+<tr>
+<td>Overall market share</td>
+<td style="text-align: right;">5.9313%</td>
+<td style="text-align: right;">5.93%</td>
+</tr>
+<tr>
+<td>Weighted market growth</td>
+<td style="text-align: right;">12.7394%</td>
+<td style="text-align: right;">12.74%</td>
+</tr>
+<tr>
+<td>HHI</td>
+<td style="text-align: right;">288.09</td>
+<td style="text-align: right;">288.09</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-5-scenarios">12.6 Forecast scenarios</h3>
+<p>The forecast uses a monthly driver model for 2026:</p>
+<ul>
+<li><strong>Starting revenue:</strong> mean of the last three months of 2025 = <strong>₦236,599,411.33</strong>.</li>
+<li><strong>Seasonality:</strong> 2025 monthly revenue divided by the 2025 mean, then renormalised to a mean of 1.</li>
+<li><strong>Direct-cost ratio:</strong> last six months of 2025 = <strong>74.6208%</strong> of revenue.</li>
+<li><strong>Bad-debt rate:</strong> last six months of 2025 = <strong>1.8488%</strong> of revenue.</li>
+<li><strong>OPEX:</strong> December 2025 OPEX = <strong>₦33,961,000</strong>, growing <strong>0.4% per month</strong>.</li>
+<li><strong>Opening cash:</strong> <strong>₦349,131,974</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Pipeline key</th>
+<th style="text-align: right;">Monthly revenue growth</th>
+<th style="text-align: right;">Collection rate</th>
+<th>Other drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base</strong></td>
+<td><code>Base</code></td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">92%</td>
+<td>Same direct-cost, bad-debt and OPEX assumptions</td>
+</tr>
+<tr>
+<td><strong>Recovery</strong></td>
+<td><code>Best</code></td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">95%</td>
+<td>Same direct-cost, bad-debt and OPEX assumptions</td>
+</tr>
+<tr>
+<td><strong>Downside</strong></td>
+<td><code>Worst</code></td>
+<td style="text-align: right;">-0.4%</td>
+<td style="text-align: right;">85%</td>
+<td>Same direct-cost, bad-debt and OPEX assumptions</td>
+</tr>
+</tbody>
+</table>
+<p><code>Recovery</code> and <code>Downside</code> are display labels for the existing <code>Best</code> and <code>Worst</code> pipeline keys. Do not rename the output columns without updating the workbook, Power BI model and summary keys. The current model does not flex the direct-cost ratio or bad-debt rate by scenario; if you change those, label the result as a sensitivity, not the base scenario.</p>
+<p><strong>Forecast check:</strong> base 2026 revenue must equal <strong>₦2,970,658,241.33</strong>, base EBITDA <strong>₦280,723,932.65</strong>, and base cash <strong>₦447,123,620.08</strong>.</p>
+<h3 id="127-break-even-and-investment-case">12.7 Break-even and investment case</h3>
+<p><strong>Break-even</strong></p>
+<ul>
+<li>TTM fixed costs = OPEX + bad debt = <strong>₦475,025,729</strong>.</li>
+<li>TTM gross margin = <strong>32.3045%</strong>.</li>
+<li>Break-even revenue = <strong>₦1,470,460,758.23</strong>.</li>
+<li>Margin of safety = <strong>44.7849%</strong>.</li>
+</ul>
+<p>This break-even treats OPEX and bad debt as fixed and direct cost as variable through the gross margin. It is an annual planning measure, not a monthly cash break-even.</p>
+<p><strong>Investment case</strong></p>
+<ul>
+<li>Investment: <strong>₦120,000,000</strong> at <code>t = 0</code>.</li>
+<li>Incremental revenue: <strong>₦180,000,000</strong> per year.</li>
+<li>Incremental gross margin: <strong>42%</strong>.</li>
+<li>Annual incremental gross profit: <strong>₦75,600,000</strong>.</li>
+<li>Payback: <strong>19.0476 months</strong>.</li>
+<li>3-year ROI: <strong>0.89</strong>.</li>
+<li>NPV at <strong>18%</strong>: <strong>+₦44,375,033.47</strong>.</li>
+<li>IRR: <strong>40.0803%</strong>.</li>
+</ul>
+<p><strong>Method:</strong> annual end-of-year cash flows, <code>Y0 = -₦120m</code>, <code>Y1-Y3 = ₦75.6m</code>. The 18% rate is the firm’s investment hurdle, not a calculated WACC. No terminal value, tax, inflation, financing cost or incremental working capital is included. If any of those are added, rerun the model and label the result as a different valuation case.</p>
+<h3 id="128-scope-governance-for-phase-5">12.8 Scope governance for Phase 5</h3>
+<ul>
+<li>P&amp;L, cash, budget and variance: <strong>Jan 2024-Dec 2025</strong>.</li>
+<li>Contract, client, service-line, segment and region tables: <strong>full contract life</strong>, including 2026 billings.</li>
+<li>Lifetime revenue: <strong>₦5.03bn</strong>. Two-year P&amp;L revenue: <strong>₦4.13bn</strong>.</li>
+<li>AR and DSO: point-in-time at <strong>2025-12-31</strong>; DSO uses paid invoices only.</li>
+<li>Forecast: <strong>2026</strong>; scenario keys are <code>Base</code>, <code>Best</code>, <code>Worst</code>.</li>
+</ul>
+<p>Every table that mixes scope must carry the label <code>Revenue (life)</code> or the period in the title. The board memo and workbook must repeat the scope note near the first relevant table.</p>
+<h3 id="129-deliverables-and-acceptance">12.9 Deliverables and acceptance</h3>
+<ul>
+<li><code>sql/00</code> to <code>sql/05</code>; <code>analysis/finance_pipeline.py</code>; 15 result tables; charts; <code>summary.json</code>.</li>
+<li><code>excel/Financial_Model.xlsx</code> - 16 sheets, 9 native charts, 0 error cells.</li>
+<li><code>powerbi/data/*.csv</code> - 12 tables; <code>DAX_LIBRARY.md</code>; <code>BUILD_GUIDE.md</code>; theme; schema and mockup.</li>
+<li><code>reports/EXECUTIVE_RECOMMENDATIONS.*</code> and <code>reports/MARKET_COMPETITOR_RESEARCH.*</code> in Markdown, HTML and PDF.</li>
+<li><code>README.md</code> - case study, scope note and reproduction steps.</li>
+</ul>
+<p><strong>Release checks:</strong> 980 clean invoices; 1,533 cost rows; 138 valid contracts; 56 active clients; 3 outliers flagged and not deleted; Excel error scan clean; key model cells match <code>summary.json</code>; Power BI validation table matches; every report number traces to the summary.</p>
+<p><strong>Skills proven:</strong> financial modelling, budgeting and variance, contract and client profitability, working capital and AR ageing, scenario forecasting, break-even, NPV/IRR/payback, market sizing, star schema, DAX, Excel dashboarding and board-level writing.</p>
+<hr />
+<h2 id="timeline">13. Build sequence and milestones</h2>
+<p>The 12-week plan follows build order. Phase 4 is the final packaging step even though it is numbered fourth.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Build focus</th>
+<th>Key output</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Phase 1 - frame, audit, model, clean</td>
+<td>Schema, staging and data-quality log</td>
+<td>Source counts reconcile</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Phase 1 - ETL and first 24 analyses</td>
+<td>Pipeline stage 1 and result tables</td>
+<td>Completed-only totals match</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Phase 1 - remaining analyses, report, dashboards</td>
+<td>REPORT, DASHBOARD, README</td>
+<td><strong>M1:</strong> 48 steps and zero variance</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Phase 2 - generate data, Power Query, pivots</td>
+<td>Clean workbook and pivots</td>
+<td>1,000 bookings; 846 active</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Phase 2 - charts, dashboard, write-up</td>
+<td>Excel report and README</td>
+<td><strong>M2:</strong> KPI and target table complete</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Phase 3 - generate data, model, Power Query</td>
+<td>Star schema and clean model</td>
+<td>2,500 enrolments; relationships valid</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Phase 3 - DAX and report pages</td>
+<td>Dashboard pages</td>
+<td>Measures match <code>summary.json</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Phase 3 - polish, screenshots, docs</td>
+<td>Power BI pack and build guide</td>
+<td><strong>M3:</strong> DAX validation passes</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Phase 5 - finance data, SQL model, audit</td>
+<td>Clean marts and result tables</td>
+<td>980 invoices; 16 audit checks pass</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Phase 5 - Excel model and Power BI pack</td>
+<td>16-sheet workbook and star schema</td>
+<td><strong>M4a:</strong> zero Excel errors</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Phase 5 - forecast, reports, QA</td>
+<td>Board memo and market report</td>
+<td><strong>M4:</strong> forecast and investment case reconcile</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Phase 4 - GitHub, README, case studies, CV, LinkedIn, demo, final QA</td>
+<td>Presentation pack</td>
+<td><strong>M5:</strong> all release gates pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Milestones</strong></p>
+<ul>
+<li><strong>M1 (end Week 3):</strong> Phase 1 fully reconciled and published.</li>
+<li><strong>M2 (end Week 5):</strong> Phase 2 Excel pack complete.</li>
+<li><strong>M3 (end Week 8):</strong> Phase 3 Power BI report complete.</li>
+<li><strong>M4 (end Week 11):</strong> Phase 5 FP&amp;A model, forecast and board memo complete.</li>
+<li><strong>M5 (end Week 12):</strong> portfolio live and presentation-ready.</li>
+</ul>
+<hr />
+<h2 id="skills">14. Skills matrix</h2>
+<p>Legend: <strong>I</strong> = introduced, <strong>A</strong> = applied, <strong>D</strong> = demonstrated at portfolio level.</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th style="text-align: center;">Phase 1</th>
+<th style="text-align: center;">Phase 2</th>
+<th style="text-align: center;">Phase 3</th>
+<th style="text-align: center;">Phase 4</th>
+<th style="text-align: center;">Phase 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data-quality auditing</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>SQL joins, windows and CTEs</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Python and pandas</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Excel, Power Query and pivots</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Dimensional modelling</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>DAX</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Data visualisation</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Dashboard UX</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Financial modelling and FP&amp;A</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Budgeting and variance</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Forecasting, NPV and IRR</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Market and competitor research</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Business storytelling</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">D</td>
+</tr>
+</tbody>
+</table>
+<p>Read the matrix as evidence, not a self-rating. Each <strong>D</strong> should have a linked artefact in the phase section.</p>
+<hr />
+<h2 id="risks">15. Risk register</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Server unavailable locally</td>
+<td>T-SQL scripts cannot be executed</td>
+<td>Use SQL Server 2022 Developer or the official container; Python remains the runnable source of truth; mark SQL parity as unverified</td>
+</tr>
+<tr>
+<td>Environment drift</td>
+<td>Results change without a code change</td>
+<td>Use <code>requirements.txt</code>; run <code>pip check</code>; regenerate a reviewed lock in a clean venv</td>
+</tr>
+<tr>
+<td>Phase 1 source snapshot missing</td>
+<td>Pipeline cannot rebuild from raw data</td>
+<td>Keep the fixed <code>RetailPro_Project1_Dataset</code> snapshot with a checksum or publish a checksummed copy</td>
+</tr>
+<tr>
+<td>Desktop application version drift</td>
+<td>Excel or Power BI output differs</td>
+<td>Record the exact Excel and Power BI builds; validate against <code>summary.json</code>; never rely on “latest”</td>
+</tr>
+<tr>
+<td>SQL versus Python divergence</td>
+<td>Two versions of the truth</td>
+<td>Run the parity gate; fail the release on row-count or tolerance mismatch</td>
+</tr>
+<tr>
+<td>Cost-outlier rule drift</td>
+<td>Cleaning does not match the data dictionary</td>
+<td>Code is canonical: <code>&gt; 4 × ExpectedMonthly</code>; update the dictionary and audit log</td>
+</tr>
+<tr>
+<td>Lifetime versus period revenue confusion</td>
+<td>Board or recruiter misreads a KPI</td>
+<td>Use <code>Revenue (life)</code>, <code>Revenue2025</code>, <code>RevenueTTM</code> and <code>Forecast2026</code> labels; repeat the scope note</td>
+</tr>
+<tr>
+<td>RevPAR definition mismatch</td>
+<td>Hospitality comparison is wrong</td>
+<td>Label total-revenue RevPAR; do not compare directly with room-only RevPAR</td>
+</tr>
+<tr>
+<td>Excel formula errors after edits</td>
+<td>Wrong board numbers</td>
+<td>Recalculate, scan for <code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, <code>#NAME?</code>; compare key cells to summary</td>
+</tr>
+<tr>
+<td>Missing fees treated as zero</td>
+<td>Overstated collection rate</td>
+<td>Keep <code>FeePaid</code> blank; include expected fee from the course; disclose missing count</td>
+</tr>
+<tr>
+<td>Forecast margin assumption</td>
+<td>Plan overstates earnings</td>
+<td>Show Base, Recovery and Downside; flag any change to direct-cost ratio as a sensitivity</td>
+</tr>
+<tr>
+<td>Scope creep across 48 steps</td>
+<td>Slipped timeline</td>
+<td>Fixed question set; time-box each block; publish the six-step method</td>
+</tr>
+<tr>
+<td>Credential exposure</td>
+<td>Security incident</td>
+<td>Never commit local credentials; keep secrets in environment variables; scan the tree before publishing</td>
+</tr>
+<tr>
+<td>Synthetic data looks unrealistic</td>
+<td>Weakens credibility</td>
+<td>Document generators, seeds and assumptions; present the portfolio as a method demonstration</td>
+</tr>
+<tr>
+<td>Phase numbering confusion</td>
+<td>Reviewer thinks Phase 4 precedes Phase 5</td>
+<td>Use the build-order table and milestone IDs; quote “Phase 5 (M4)” when sequence matters</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="glossary">16. Glossary</h2>
+<ul>
+<li><strong>ADR</strong> - Average Daily Rate; room revenue divided by room nights sold.</li>
+<li><strong>AR</strong> - Accounts receivable; open invoices at a point in time.</li>
+<li><strong>AR days</strong> - AR total divided by average daily TTM revenue.</li>
+<li><strong>AOV</strong> - Average Order Value; net revenue divided by distinct completed orders.</li>
+<li><strong>Canonical dialect</strong> - the SQL version treated as authoritative; here, T-SQL for SQL Server 2022.</li>
+<li><strong>CLV</strong> - Customer Lifetime Value; in Phase 1 it is historical net revenue, not a prediction.</li>
+<li><strong>DAX</strong> - Data Analysis Expressions; Power BI measure language.</li>
+<li><strong>DSO</strong> - Days Sales Outstanding; mean days from invoice to payment for paid invoices.</li>
+<li><strong>EBITDA</strong> - Earnings before interest, tax, depreciation and amortisation.</li>
+<li><strong>ETL</strong> - Extract, Transform, Load.</li>
+<li><strong>FP&amp;A</strong> - Financial Planning and Analysis.</li>
+<li><strong>Grain</strong> - the business meaning of one row in a table.</li>
+<li><strong>HHI</strong> - Herfindahl-Hirschman Index; sum of squared market shares × 10,000.</li>
+<li><strong>Hurdle rate</strong> - the minimum return required for an investment; the Phase 5 NPV uses 18%.</li>
+<li><strong>IRR</strong> - Internal Rate of Return; the discount rate at which NPV is zero.</li>
+<li><strong>MoS</strong> - Margin of Safety; <code>(revenue − break-even) ÷ revenue</code>.</li>
+<li><strong>NPV</strong> - Net Present Value; discounted incremental cash flows.</li>
+<li><strong>Parity</strong> - agreement between the SQL result and the Python result at the same grain.</li>
+<li><strong>Pareto</strong> - contribution concentration; the vital-few analysis.</li>
+<li><strong>RFM</strong> - Recency, Frequency, Monetary customer segmentation.</li>
+<li><strong>SCD Type 1</strong> - overwrite a changed attribute; no history.</li>
+<li><strong>SCD Type 2</strong> - add a new row with validity dates; preserve history.</li>
+<li><strong>Star schema</strong> - fact tables surrounded by conformed dimensions.</li>
+<li><strong>Surrogate key</strong> - a generated key used in the warehouse; the natural key remains the business key.</li>
+<li><strong>TAM</strong> - Total Addressable Market.</li>
+<li><strong>TTM</strong> - Trailing twelve months; here Jan-Dec 2025.</li>
+</ul>
+<hr />
+<h2 id="qa">17. Definition of done and QA gates</h2>
+<p>A deliverable is <strong>done</strong> only when all applicable gates pass. A clean script run is not enough.</p>
+<h3 id="171-data-gates">17.1 Data gates</h3>
+<ul>
+<li>Source snapshot, generator and seed are documented.</li>
+<li>Re-running a generator reproduces the documented row counts.</li>
+<li>Duplicate, negative, invalid and outlier treatments match the phase rules.</li>
+<li>Flagged rows remain auditable; nothing is silently deleted.</li>
+<li>Missing fees, ratings and discounts remain missing, not zero.</li>
+</ul>
+<h3 id="172-code-and-parity-gates">17.2 Code and parity gates</h3>
+<ul>
+<li><code>python -m pip check</code> reports no broken requirements.</li>
+<li>Every pipeline exits with code 0 from the documented entry point.</li>
+<li>SQL results and Python results match at the same grain: row counts exact; numeric tolerance ₦0.01 or 0.01 percentage points; text and dates exact.</li>
+<li>Missing or extra result files fail the release.</li>
+<li>The parity record is saved with step, row counts, status and mismatch detail.</li>
+</ul>
+<h3 id="173-reconciliation-gates">17.3 Reconciliation gates</h3>
+<ul>
+<li>Phase 1: 8,415 completed orders; 19,310 lines; net ₦11,746,767,251.28; gross ₦12,161,029,417.52; discounts ₦414,262,166.24; variance 0.00.</li>
+<li>Phase 2: 1,000 bookings; 846 active; 4,573 room nights; 31.32% occupancy; ₦566,635,658 total revenue.</li>
+<li>Phase 3: 2,500 enrolments; 54.8% completion; 80.13% attendance; 86.66% pass rate; 74.6% collection.</li>
+<li>Phase 5: 980 invoices; 138 valid contracts; ₦2,663,148,406 TTM revenue; 32.3045% gross margin; ₦385,292,376 EBITDA; ₦349,131,974 closing cash; 17 low-margin contracts.</li>
+<li>Every headline number in prose matches a value in a phase <code>summary.json</code>.</li>
+</ul>
+<h3 id="174-spreadsheet-and-semantic-model-gates">17.4 Spreadsheet and semantic-model gates</h3>
+<ul>
+<li>Excel recalculates with <strong>zero</strong> formula-error cells: <code>#REF!</code>, <code>#DIV/0!</code>, <code>#VALUE!</code>, <code>#NAME?</code>.</li>
+<li>Workbook key cells match <code>summary.json</code>.</li>
+<li>Power BI relationships validate; every page filter behaves; the DAX validation table matches <code>summary.json</code>.</li>
+<li>The <code>.pbix</code> build is described honestly; the repository does not claim to ship an automated <code>.pbix</code>.</li>
+</ul>
+<h3 id="175-presentation-gates">17.5 Presentation gates</h3>
+<ul>
+<li>Markdown, HTML and PDF render the same content and figures.</li>
+<li>Anchor links resolve; no broken relative links.</li>
+<li>Tables remain readable at narrow widths and in print.</li>
+<li>Light and dark contrast pass; charts are legible with labelled axes and units.</li>
+<li>PDF page count is stable; no navigation chrome appears in the PDF.</li>
+<li>No placeholder names, secrets, private URLs or original-data mutations remain.</li>
+</ul>
+<h3 id="176-release-commands">17.6 Release commands</h3>
+<p>Run these from <code>portfolio/</code>:</p>
+<pre><code class="language-powershell">python -m pip check
+python -m compileall -q phase-1-sql-retail phase-2-excel-hospitality phase-3-powerbi-training phase-5-financial-modelling
+python phase-1-sql-retail/analysis/retailpro_pipeline.py
+python phase-1-sql-retail/analysis/build_dashboard.py
+python phase-1-sql-retail/analysis/build_report.py
+python phase-2-excel-hospitality/excel/build_hospitality_excel.py
+python phase-3-powerbi-training/powerbi/build_powerbi_assets.py
+python phase-5-financial-modelling/analysis/finance_pipeline.py
+python phase-5-financial-modelling/excel/build_financial_model_excel.py
+python phase-5-financial-modelling/powerbi/build_powerbi_assets.py
+python assets/build_docs.py ROADMAP.md ROADMAP.html &quot;Data Analytics Portfolio - Master Roadmap&quot;
+</code></pre>
+<p>Then run the SQL parity check when a SQL Server instance is available, regenerate <code>ROADMAP.pdf</code> from <code>ROADMAP.html</code>, and complete the visual review. A release is blocked if any gate has no evidence.</p>
+<hr />
+<p><em>End of roadmap. Start with Phase 1 and build in the sequence above.</em></p>
+</main>
+</body>
+</html>

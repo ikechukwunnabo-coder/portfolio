@@ -1,0 +1,11 @@
+DepartmentID,DepartmentName,Sector,AnnualBudgetUsdM
+1,Health,Social,900
+2,Education,Social,1100
+3,Infrastructure,Economic,800
+4,Security & Defence,Administration,700
+5,Agriculture,Economic,400
+6,Transport,Economic,450
+7,Water Resources,Economic,300
+8,Environment,Social,200
+9,Trade & Industry,Economic,250
+10,Finance & Planning,Administration,180

@@ -1,0 +1,65 @@
+ClientID,ClientName,Industry,Segment,Region,AcquisitionYear,CreditTermsDays,AccountManager
+C001,Aurora Capital,Retail,Mid-Market,Lagos,2016,45,E. Ibrahim
+C002,Aurora Industries,Healthcare,SMB,Lagos,2017,45,C. Nwosu
+C003,Aurora Retail Group,Energy,Enterprise,Abuja,2023,30,B. Adeyemi
+C004,Aurora Systems,Technology,Mid-Market,Lagos,2023,30,F. Eze
+C005,Aurora Technologies,Retail,SMB,Lagos,2020,30,C. Nwosu
+C006,BlueWave Retail Group,Public Sector,Mid-Market,Abuja,2021,60,E. Ibrahim
+C007,BlueWave Technologies,Public Sector,Mid-Market,Remote,2021,30,C. Nwosu
+C008,Crestline Holdings,Public Sector,Mid-Market,Remote,2020,30,B. Adeyemi
+C009,Crestline Industries,Public Sector,Mid-Market,Lagos,2020,60,E. Ibrahim
+C010,Crestline Logistics,Retail,Mid-Market,International,2019,60,F. Eze
+C011,Crestline Retail Group,ENERGY,Enterprise,Lagos,2020,45,B. Adeyemi
+C012,Delta Corporation,Financial Services,Enterprise,International,2018,30,C. Nwosu
+C013,Delta Health,Financial Services,Enterprise,Lagos,2022,45,D. Bello
+C014,Delta Industries,Public Sector,Enterprise,Port Harcourt,2022,30,E. Ibrahim
+C015,Delta Retail Group,Energy,Mid-Market,Port Harcourt,2022,30,D. Bello
+C016,EastGate Partners,FINANCIAL SERVICES,Enterprise,International,2019,30,E. Ibrahim
+C017,EastGate Technologies,Financial Services,Mid-Market,Remote,2019,30,E. Ibrahim
+C018,Granite Capital,Energy,Mid-Market,Lagos,2019,45,C. Nwosu
+C019,Granite Technologies,PUBLIC SECTOR,SMB,Port Harcourt,2021,30,F. Eze
+C020,Harbor Energy,Energy,Mid-Market,Port Harcourt,2022,30,E. Ibrahim
+C021,Harbor Holdings,Financial Services,Mid-Market,Lagos,2016,45,F. Eze
+C022,IronBridge Bank,Technology,Mid-Market,Port Harcourt,2024,60,C. Nwosu
+C023,IronBridge Holdings,Financial Services,Enterprise,Lagos,2023,60,F. Eze
+C024,Juniper Industries,Healthcare,Mid-Market,Lagos,2024,45,F. Eze
+C025,Juniper Logistics,Financial Services,SMB,Abuja,2018,60,F. Eze
+C026,Juniper Retail Group,Financial Services,Mid-Market,Abuja,2020,30,F. Eze
+C027,Keystone Capital,Healthcare,Mid-Market,Abuja,2020,45,C. Nwosu
+C028,Keystone Corporation,Financial Services,SMB,Port Harcourt,2017,30,F. Eze
+C029,Keystone Health,Public Sector,Mid-Market,Abuja,2019,30,C. Nwosu
+C030,Keystone Partners,Retail,SMB,Remote,2016,60,F. Eze
+C031,Lighthouse Capital,PUBLIC SECTOR,SMB,Lagos,2017,30,E. Ibrahim
+C032,Lighthouse Corporation,Healthcare,Enterprise,Lagos,2020,45,A. Okafor
+C033,Lighthouse Holdings,Retail,Mid-Market,Lagos,2018,30,A. Okafor
+C034,Lighthouse Logistics,RETAIL,SMB,International,2016,30,D. Bello
+C035,Lighthouse Technologies,Healthcare,SMB,Port Harcourt,2023,30,B. Adeyemi
+C036,Meridian Capital,Retail,Mid-Market,Lagos,2017,30,E. Ibrahim
+C037,Meridian Holdings,Retail,Mid-Market,Port Harcourt,2018,45,E. Ibrahim
+C038,Orion Holdings,Public Sector,Mid-Market,International,2018,45,D. Bello
+C039,Orion Systems,Energy,Mid-Market,International,2020,30,E. Ibrahim
+C040,Pinnacle Health,Public Sector,Enterprise,Lagos,2024,30,D. Bello
+C041,Pinnacle Holdings,ENERGY,Mid-Market,Lagos,2016,30,D. Bello
+C042,Pinnacle Retail Group,Energy,SMB,International,2017,30,B. Adeyemi
+C043,Pinnacle Systems,Energy,Enterprise,International,2018,30,D. Bello
+C044,Pinnacle Technologies,Public Sector,Enterprise,Lagos,2016,45,A. Okafor
+C045,Quantum Industries,Energy,Mid-Market,Abuja,2016,30,D. Bello
+C046,Quantum Partners,Technology,Enterprise,Lagos,2024,30,E. Ibrahim
+C047,Redstone Corporation,Retail,Enterprise,Abuja,2018,30,E. Ibrahim
+C048,Redstone Health,Retail,SMB,Lagos,2021,30,A. Okafor
+C049,Redstone Holdings,Financial Services,Mid-Market,Lagos,2023,45,E. Ibrahim
+C050,Redstone Retail Group,Retail,Mid-Market,Lagos,2022,30,E. Ibrahim
+C051,Silverline Retail Group,Financial Services,Enterprise,Remote,2016,60,A. Okafor
+C052,Titan Bank,Retail,Mid-Market,Abuja,2019,60,A. Okafor
+C053,Titan Logistics,Technology,Enterprise,Lagos,2016,30,D. Bello
+C054,Titan Systems,Public Sector,SMB,Abuja,2024,30,C. Nwosu
+C055,Unity Capital,Public Sector,Mid-Market,Abuja,2020,30,C. Nwosu
+C056,Unity Health,Energy,Enterprise,Port Harcourt,2024,30,A. Okafor
+C057,Unity Holdings,Technology,SMB,Abuja,2019,30,B. Adeyemi
+C058,Unity Logistics,Retail,Mid-Market,Abuja,2021,45,D. Bello
+C059,Westfield Partners,Technology,Mid-Market,Lagos,2016,45,D. Bello
+C060,Westfield Systems,Technology,Enterprise,Abuja,2024,30,B. Adeyemi
+C061,Westfield Technologies,Healthcare,SMB,Remote,2023,45,C. Nwosu
+C062,Zenith Health,Financial Services,Mid-Market,Abuja,2020,30,C. Nwosu
+C063,Zenith Logistics,Technology,Enterprise,International,2018,45,C. Nwosu
+C064,Zenith Technologies,Retail,SMB,Lagos,2019,30,B. Adeyemi

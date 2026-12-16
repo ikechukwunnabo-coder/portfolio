@@ -1,0 +1,5 @@
+OrderStatus,Bank Transfer,Card,Cash,Mobile Wallet,Ussd,Total
+Pending,265,217,141,54,100,777
+Returned,107,87,52,24,30,300
+Cancelled,190,139,76,46,57,508
+Completed,2816,2375,1517,702,1005,8415

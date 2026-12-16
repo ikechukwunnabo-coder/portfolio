@@ -1,0 +1,4 @@
+MaintenanceType,WorkOrders,TotalCostUsd,CostSharePct
+Preventive,305,1950559.0,37.7
+Inspection,305,1658677.0,32.06
+Corrective,290,1564030.0,30.23

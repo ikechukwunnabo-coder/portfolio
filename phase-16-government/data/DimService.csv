@@ -1,0 +1,9 @@
+ServiceID,ServiceName,DepartmentID
+1,Primary Healthcare,1
+2,Public Schools,2
+3,Road Maintenance,3
+4,Water Supply,7
+5,Waste Management,8
+6,Public Transport,6
+7,Business Licensing,9
+8,Social Grants,10

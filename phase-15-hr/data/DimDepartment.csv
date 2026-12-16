@@ -1,0 +1,9 @@
+DepartmentID,DepartmentName,Division,CostCenter
+1,Engineering,Technology,CC-ENG
+2,Sales,Commercial,CC-SAL
+3,Marketing,Commercial,CC-MKT
+4,Finance,Corporate,CC-FIN
+5,Operations,Corporate,CC-OPS
+6,HR,Corporate,CC-HR
+7,Customer Success,Commercial,CC-CS
+8,IT,Technology,CC-IT

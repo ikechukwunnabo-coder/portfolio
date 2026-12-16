@@ -1,0 +1,159 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='theme-color' content='#f6f5f0'>
+<title>Phase 12 Education Dashboard</title><style>:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+body{margin:0;background:#f6f5f0;color:#1d232b;font-family:Segoe UI,Arial,sans-serif}.wrap{max-width:1200px;margin:0 auto;padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.kpi{background:#fff;border:1px solid #e3ded3;border-radius:10px;padding:14px}.label{font-size:12px;color:#5b6672}.value{font-size:28px;font-weight:700;margin-top:6px;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:16px 0}.card{background:#fff;border:1px solid #e3ded3;border-radius:10px;padding:16px} h1{margin:0 0 6px;font-family:Georgia,serif} h2{margin:0 0 10px;font-size:18px;font-family:Georgia,serif}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;border-bottom:1px solid #ece7dc;text-align:left} th{color:#5b6672}
+img{width:100%;border:1px solid #e3ded3;border-radius:8px;background:#fff}.note{color:#5b6672;font-size:13px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style><link rel='stylesheet' href='../assets/theme.css'><script src='../assets/theme.js'></script></head>
+<body><main class='wrap'><p style='color:#0d7a6f;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px'>Phase 12 · SQL / Education</p>
+<h1>Education &amp; EdTech Dashboard</h1><p class='note'>Synthetic/practice dataset. Avg score 68.13%, attendance 87.38%, fee balance $159.6k.</p>
+<div class='kpis'><div class="kpi"><div class="label">Students</div><div class="value">900</div></div><div class="kpi"><div class="label">Enrollments</div><div class="value">16,516</div></div><div class="kpi"><div class="label">Avg score</div><div class="value">68.13%</div></div><div class="kpi"><div class="label">Pass rate</div><div class="value">91.47%</div></div><div class="kpi"><div class="label">Attendance rate</div><div class="value">87.38%</div></div><div class="kpi"><div class="label">Fee collected</div><div class="value">$1.64m</div></div><div class="kpi"><div class="label">Fee balance</div><div class="value">$159.6k</div></div><div class="kpi"><div class="label">DQ issues</div><div class="value">0</div></div></div>
+<div class='grid'><div class='card'><h2>Enrolment trend</h2><img src='charts/enrolment_trend.png' alt='enrolment'></div>
+<div class='card'><h2>Attendance trend</h2><img src='charts/attendance_trend.png' alt='attendance'></div></div>
+<div class='grid'><div class='card'><h2>Average score by subject</h2><table><thead><tr><th>Subject</th><th>Avg score %</th><th>Assessments</th></tr></thead><tbody><tr><td>Mathematics</td><td>69.99340124050904</td><td>6234</td></tr><tr><td>English</td><td>69.60674160912157</td><td>6227</td></tr><tr><td>Chemistry</td><td>68.44012424289487</td><td>6439</td></tr><tr><td>Economics</td><td>67.84341234185386</td><td>6455</td></tr><tr><td>Computer Science</td><td>67.74232254669823</td><td>6335</td></tr><tr><td>Biology</td><td>67.7014677143145</td><td>6618</td></tr><tr><td>Physics</td><td>67.64620292164675</td><td>6275</td></tr><tr><td>Government</td><td>67.509997399896</td><td>6410</td></tr></tbody></table></div>
+<div class='card'><h2>Outstanding balance by program</h2><table><thead><tr><th>Program</th><th>Balance USD</th><th>Due USD</th></tr></thead><tbody><tr><td>Science</td><td>63245.0</td><td>668300</td></tr><tr><td>Business</td><td>37580.0</td><td>435950</td></tr><tr><td>Arts</td><td>30250.0</td><td>341200</td></tr><tr><td>Technology</td><td>28520.0</td><td>358850</td></tr></tbody></table></div></div>
+<div class='grid'><div class='card'><h2>Fee collection</h2><img src='charts/fee_collection.png' alt='fees'></div>
+<div class='card'><h2>Teacher effectiveness (top 10)</h2><table><thead><tr><th>Teacher</th><th>Dept</th><th>Avg score %</th></tr></thead><tbody><tr><td>TCH034</td><td>STEM</td><td>71.6351672214297</td></tr><tr><td>TCH013</td><td>STEM</td><td>71.49233019853709</td></tr><tr><td>TCH027</td><td>Social Science</td><td>71.43172572178477</td></tr><tr><td>TCH006</td><td>STEM</td><td>71.37688931706273</td></tr><tr><td>TCH020</td><td>Humanities</td><td>70.63614280947614</td></tr><tr><td>TCH040</td><td>Humanities</td><td>70.46048764837985</td></tr><tr><td>TCH019</td><td>Humanities</td><td>70.39486789554532</td></tr><tr><td>TCH005</td><td>STEM</td><td>70.08532844335778</td></tr></tbody></table></div></div>
+<p class='note'>Files: <code>REPORT.html</code>, <code>REPORT.pdf</code>, <code>sql/</code>, <code>outputs/results/</code>.</p></main></body></html>

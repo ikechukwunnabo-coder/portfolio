@@ -1,0 +1,11 @@
+DoctorName,DepartmentName,Admissions,AvgWaitMinutes
+Dr. Doctor 09,Emergency,194,102.04
+Dr. Doctor 17,Emergency,176,112.5
+Dr. Doctor 01,Emergency,171,106.13
+Dr. Doctor 15,Orthopedics,150,102.33
+Dr. Doctor 25,Emergency,148,115.07
+Dr. Doctor 07,Orthopedics,141,113.74
+Dr. Doctor 23,Orthopedics,140,115.64
+Dr. Doctor 26,General Medicine,139,117.02
+Dr. Doctor 02,General Medicine,131,116.09
+Dr. Doctor 10,General Medicine,129,104.4

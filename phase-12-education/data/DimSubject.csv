@@ -1,0 +1,11 @@
+SubjectID,SubjectCode,SubjectName,Department
+1,MTH,Mathematics,STEM
+2,ENG,English,Humanities
+3,PHY,Physics,STEM
+4,CHM,Chemistry,STEM
+5,BIO,Biology,STEM
+6,CSC,Computer Science,STEM
+7,ECO,Economics,Social Science
+8,ACC,Accounting,Social Science
+9,GOV,Government,Humanities
+10,LIT,Literature,Humanities

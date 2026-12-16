@@ -1,0 +1,4 @@
+MaintenanceType,WorkOrders,TotalCostUsd,AvgCostUsd,DowntimeHours
+Preventive,305,1950559.0,6395.28,305.0
+Inspection,305,1658677.0,5438.29,305.0
+Corrective,290,1564030.0,5393.21,1740.0

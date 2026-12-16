@@ -1,0 +1,7 @@
+TreatmentType,TreatmentCount,TotalCostUsd,AvgCostUsd
+Lab Test,1911,831478.43,435.1
+Consultation,1824,784365.41,430.02
+Medication,1796,769638.58,428.53
+Imaging,1493,651313.52,436.24
+Procedure,1515,643733.06,424.91
+Surgery,1315,565297.53,429.88

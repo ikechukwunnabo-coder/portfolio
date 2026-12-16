@@ -1,0 +1,376 @@
+{
+  "revenue": 18654375.0,
+  "expenses": 23776165.0,
+  "net_income": -5121790.0,
+  "margin_pct": -27.46,
+  "cash_in": 5375000.0,
+  "cash_out": 0.0,
+  "net_cash": 5375000.0,
+  "ar_outstanding": 1984593.75,
+  "ap_outstanding": 2976937.5,
+  "ar_overdue_count": 333,
+  "ap_overdue_count": 374,
+  "dq_issues": 0,
+  "ar_recon_diff": -1455656.25,
+  "ap_recon_diff": -14031102.5,
+  "tables": {
+    "DimDate": 731,
+    "DimAccount": 15,
+    "DimDepartment": 8,
+    "DimVendor": 50,
+    "DimCustomer": 100,
+    "FactJournalEntry": 10960,
+    "FactInvoice": 500,
+    "FactPayment": 416,
+    "FactVendorInvoice": 500,
+    "FactVendorPayment": 375,
+    "FactBankTransaction": 1000,
+    "FactBudget": 768
+  },
+  "results_index": {
+    "1": "monthly_revenue",
+    "2": "monthly_expenses",
+    "3": "monthly_net_income",
+    "4": "monthly_cash_movement",
+    "5": "revenue_by_department",
+    "6": "expense_by_department",
+    "7": "net_income_by_department",
+    "8": "revenue_by_account",
+    "9": "expense_by_account",
+    "10": "ar_aging",
+    "11": "top_customers_outstanding",
+    "12": "ap_aging",
+    "13": "top_vendors_outstanding",
+    "14": "collection_rate_by_segment",
+    "15": "vendor_payment_rate",
+    "16": "budget_vs_actual_account",
+    "17": "budget_vs_actual_department",
+    "18": "monthly_budget_vs_actual",
+    "19": "bank_recon_status",
+    "20": "unreconciled_top20",
+    "21": "cash_by_transaction_type",
+    "22": "monthly_recon_counts",
+    "23": "revenue_by_customer_segment",
+    "24": "expense_by_vendor_category",
+    "25": "quarterly_pnl",
+    "26": "running_cash_balance",
+    "27": "month_end_cash_balance",
+    "28": "top_expense_months",
+    "29": "top_revenue_customers",
+    "30": "top_expense_vendors",
+    "31": "ar_days_past_due",
+    "32": "ap_days_past_due",
+    "33": "ar_status_mix",
+    "34": "ap_status_mix",
+    "35": "customer_payment_methods",
+    "36": "vendor_payment_methods",
+    "37": "expense_ratio_by_department",
+    "38": "monthly_operating_margin",
+    "39": "budget_variance_hotspots",
+    "40": "customer_concentration",
+    "41": "vendor_concentration",
+    "42": "unreconciled_by_month",
+    "43": "pnl_summary",
+    "44": "balance_by_account_type",
+    "45": "dq_orphan_accounts",
+    "46": "dq_invalid_amounts",
+    "47": "ar_reconciliation",
+    "48": "ap_reconciliation"
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_revenue",
+      "file": "outputs\\results\\q01_monthly_revenue.csv",
+      "rows": 24
+    },
+    {
+      "step": 2,
+      "name": "monthly_expenses",
+      "file": "outputs\\results\\q02_monthly_expenses.csv",
+      "rows": 24
+    },
+    {
+      "step": 3,
+      "name": "monthly_net_income",
+      "file": "outputs\\results\\q03_monthly_net_income.csv",
+      "rows": 24
+    },
+    {
+      "step": 4,
+      "name": "monthly_cash_movement",
+      "file": "outputs\\results\\q04_monthly_cash_movement.csv",
+      "rows": 24
+    },
+    {
+      "step": 5,
+      "name": "revenue_by_department",
+      "file": "outputs\\results\\q05_revenue_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 6,
+      "name": "expense_by_department",
+      "file": "outputs\\results\\q06_expense_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 7,
+      "name": "net_income_by_department",
+      "file": "outputs\\results\\q07_net_income_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 8,
+      "name": "revenue_by_account",
+      "file": "outputs\\results\\q08_revenue_by_account.csv",
+      "rows": 2
+    },
+    {
+      "step": 9,
+      "name": "expense_by_account",
+      "file": "outputs\\results\\q09_expense_by_account.csv",
+      "rows": 6
+    },
+    {
+      "step": 10,
+      "name": "ar_aging",
+      "file": "outputs\\results\\q10_ar_aging.csv",
+      "rows": 5
+    },
+    {
+      "step": 11,
+      "name": "top_customers_outstanding",
+      "file": "outputs\\results\\q11_top_customers_outstanding.csv",
+      "rows": 15
+    },
+    {
+      "step": 12,
+      "name": "ap_aging",
+      "file": "outputs\\results\\q12_ap_aging.csv",
+      "rows": 5
+    },
+    {
+      "step": 13,
+      "name": "top_vendors_outstanding",
+      "file": "outputs\\results\\q13_top_vendors_outstanding.csv",
+      "rows": 15
+    },
+    {
+      "step": 14,
+      "name": "collection_rate_by_segment",
+      "file": "outputs\\results\\q14_collection_rate_by_segment.csv",
+      "rows": 4
+    },
+    {
+      "step": 15,
+      "name": "vendor_payment_rate",
+      "file": "outputs\\results\\q15_vendor_payment_rate.csv",
+      "rows": 4
+    },
+    {
+      "step": 16,
+      "name": "budget_vs_actual_account",
+      "file": "outputs\\results\\q16_budget_vs_actual_account.csv",
+      "rows": 6
+    },
+    {
+      "step": 17,
+      "name": "budget_vs_actual_department",
+      "file": "outputs\\results\\q17_budget_vs_actual_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 18,
+      "name": "monthly_budget_vs_actual",
+      "file": "outputs\\results\\q18_monthly_budget_vs_actual.csv",
+      "rows": 12
+    },
+    {
+      "step": 19,
+      "name": "bank_recon_status",
+      "file": "outputs\\results\\q19_bank_recon_status.csv",
+      "rows": 2
+    },
+    {
+      "step": 20,
+      "name": "unreconciled_top20",
+      "file": "outputs\\results\\q20_unreconciled_top20.csv",
+      "rows": 20
+    },
+    {
+      "step": 21,
+      "name": "cash_by_transaction_type",
+      "file": "outputs\\results\\q21_cash_by_transaction_type.csv",
+      "rows": 2
+    },
+    {
+      "step": 22,
+      "name": "monthly_recon_counts",
+      "file": "outputs\\results\\q22_monthly_recon_counts.csv",
+      "rows": 24
+    },
+    {
+      "step": 23,
+      "name": "revenue_by_customer_segment",
+      "file": "outputs\\results\\q23_revenue_by_customer_segment.csv",
+      "rows": 4
+    },
+    {
+      "step": 24,
+      "name": "expense_by_vendor_category",
+      "file": "outputs\\results\\q24_expense_by_vendor_category.csv",
+      "rows": 4
+    },
+    {
+      "step": 25,
+      "name": "quarterly_pnl",
+      "file": "outputs\\results\\q25_quarterly_pnl.csv",
+      "rows": 8
+    },
+    {
+      "step": 26,
+      "name": "running_cash_balance",
+      "file": "outputs\\results\\q26_running_cash_balance.csv",
+      "rows": 1000
+    },
+    {
+      "step": 27,
+      "name": "month_end_cash_balance",
+      "file": "outputs\\results\\q27_month_end_cash_balance.csv",
+      "rows": 24
+    },
+    {
+      "step": 28,
+      "name": "top_expense_months",
+      "file": "outputs\\results\\q28_top_expense_months.csv",
+      "rows": 10
+    },
+    {
+      "step": 29,
+      "name": "top_revenue_customers",
+      "file": "outputs\\results\\q29_top_revenue_customers.csv",
+      "rows": 10
+    },
+    {
+      "step": 30,
+      "name": "top_expense_vendors",
+      "file": "outputs\\results\\q30_top_expense_vendors.csv",
+      "rows": 10
+    },
+    {
+      "step": 31,
+      "name": "ar_days_past_due",
+      "file": "outputs\\results\\q31_ar_days_past_due.csv",
+      "rows": 5
+    },
+    {
+      "step": 32,
+      "name": "ap_days_past_due",
+      "file": "outputs\\results\\q32_ap_days_past_due.csv",
+      "rows": 5
+    },
+    {
+      "step": 33,
+      "name": "ar_status_mix",
+      "file": "outputs\\results\\q33_ar_status_mix.csv",
+      "rows": 3
+    },
+    {
+      "step": 34,
+      "name": "ap_status_mix",
+      "file": "outputs\\results\\q34_ap_status_mix.csv",
+      "rows": 3
+    },
+    {
+      "step": 35,
+      "name": "customer_payment_methods",
+      "file": "outputs\\results\\q35_customer_payment_methods.csv",
+      "rows": 3
+    },
+    {
+      "step": 36,
+      "name": "vendor_payment_methods",
+      "file": "outputs\\results\\q36_vendor_payment_methods.csv",
+      "rows": 3
+    },
+    {
+      "step": 37,
+      "name": "expense_ratio_by_department",
+      "file": "outputs\\results\\q37_expense_ratio_by_department.csv",
+      "rows": 8
+    },
+    {
+      "step": 38,
+      "name": "monthly_operating_margin",
+      "file": "outputs\\results\\q38_monthly_operating_margin.csv",
+      "rows": 24
+    },
+    {
+      "step": 39,
+      "name": "budget_variance_hotspots",
+      "file": "outputs\\results\\q39_budget_variance_hotspots.csv",
+      "rows": 15
+    },
+    {
+      "step": 40,
+      "name": "customer_concentration",
+      "file": "outputs\\results\\q40_customer_concentration.csv",
+      "rows": 10
+    },
+    {
+      "step": 41,
+      "name": "vendor_concentration",
+      "file": "outputs\\results\\q41_vendor_concentration.csv",
+      "rows": 10
+    },
+    {
+      "step": 42,
+      "name": "unreconciled_by_month",
+      "file": "outputs\\results\\q42_unreconciled_by_month.csv",
+      "rows": 24
+    },
+    {
+      "step": 43,
+      "name": "pnl_summary",
+      "file": "outputs\\results\\q43_pnl_summary.csv",
+      "rows": 1
+    },
+    {
+      "step": 44,
+      "name": "balance_by_account_type",
+      "file": "outputs\\results\\q44_balance_by_account_type.csv",
+      "rows": 4
+    },
+    {
+      "step": 45,
+      "name": "dq_orphan_accounts",
+      "file": "outputs\\results\\q45_dq_orphan_accounts.csv",
+      "rows": 1
+    },
+    {
+      "step": 46,
+      "name": "dq_invalid_amounts",
+      "file": "outputs\\results\\q46_dq_invalid_amounts.csv",
+      "rows": 1
+    },
+    {
+      "step": 47,
+      "name": "ar_reconciliation",
+      "file": "outputs\\results\\q47_ar_reconciliation.csv",
+      "rows": 1
+    },
+    {
+      "step": 48,
+      "name": "ap_reconciliation",
+      "file": "outputs\\results\\q48_ap_reconciliation.csv",
+      "rows": 1
+    }
+  ],
+  "chart_monthly_pnl": "outputs\\charts\\monthly_pnl.png",
+  "chart_cash_movement": "outputs\\charts\\cash_movement.png",
+  "chart_cash_balance": "outputs\\charts\\cash_balance.png",
+  "chart_dept_net_income": "outputs\\charts\\dept_net_income.png",
+  "chart_ar_aging": "outputs\\charts\\ar_aging.png",
+  "chart_ap_aging": "outputs\\charts\\ap_aging.png"
+}

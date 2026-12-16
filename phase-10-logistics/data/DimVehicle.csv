@@ -1,0 +1,41 @@
+VehicleID,VehicleCode,VehicleType,FuelType,CapacityKg,MakeYear
+1,TRK-001,Van,Diesel,24000,2021
+2,TRK-002,Rigid Truck,Diesel,5000,2021
+3,TRK-003,Semi Trailer,Diesel,5000,2018
+4,TRK-004,Van,Diesel,24000,2018
+5,TRK-005,Rigid Truck,Diesel,1500,2019
+6,TRK-006,Rigid Truck,Diesel,24000,2020
+7,TRK-007,Rigid Truck,Diesel,12000,2022
+8,TRK-008,Van,Diesel,24000,2017
+9,TRK-009,Van,Diesel,1500,2017
+10,TRK-010,Van,CNG,24000,2022
+11,TRK-011,Semi Trailer,Diesel,1500,2018
+12,TRK-012,Rigid Truck,Diesel,12000,2020
+13,TRK-013,Rigid Truck,Diesel,5000,2017
+14,TRK-014,Van,Diesel,5000,2022
+15,TRK-015,Rigid Truck,Diesel,5000,2021
+16,TRK-016,Semi Trailer,Diesel,5000,2018
+17,TRK-017,Semi Trailer,Diesel,24000,2023
+18,TRK-018,Van,Diesel,1500,2022
+19,TRK-019,Van,Diesel,5000,2023
+20,TRK-020,Semi Trailer,Diesel,24000,2020
+21,TRK-021,Rigid Truck,Diesel,12000,2021
+22,TRK-022,Van,CNG,24000,2017
+23,TRK-023,Van,Diesel,12000,2019
+24,TRK-024,Semi Trailer,Diesel,1500,2019
+25,TRK-025,Van,Diesel,1500,2020
+26,TRK-026,Semi Trailer,Diesel,5000,2017
+27,TRK-027,Van,Diesel,24000,2021
+28,TRK-028,Semi Trailer,Diesel,12000,2019
+29,TRK-029,Rigid Truck,Diesel,5000,2019
+30,TRK-030,Semi Trailer,Diesel,12000,2022
+31,TRK-031,Rigid Truck,Diesel,12000,2018
+32,TRK-032,Van,Diesel,12000,2023
+33,TRK-033,Rigid Truck,Diesel,24000,2022
+34,TRK-034,Van,Diesel,12000,2019
+35,TRK-035,Van,CNG,12000,2019
+36,TRK-036,Rigid Truck,CNG,5000,2021
+37,TRK-037,Van,Diesel,24000,2020
+38,TRK-038,Van,Diesel,5000,2019
+39,TRK-039,Van,Diesel,1500,2023
+40,TRK-040,Semi Trailer,Diesel,12000,2022

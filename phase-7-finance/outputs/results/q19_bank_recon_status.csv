@@ -1,0 +1,3 @@
+Status,TxnCount,Inflows,Outflows,NetAmount
+Reconciled,800,4400000.0,0.0,4400000.0
+Unreconciled,200,975000.0,0.0,975000.0

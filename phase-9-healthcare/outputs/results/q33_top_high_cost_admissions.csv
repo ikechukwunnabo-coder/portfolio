@@ -1,0 +1,16 @@
+AdmissionID,AdmissionDate,DepartmentName,InsuranceType,AdmissionType,TriageLevel,TreatmentCostUsd,TotalBillUsd,LengthOfStayDays
+1976,2024-10-01,Surgery,HMO,Urgent,Critical,3124.96,4514.77,13
+1664,2024-08-19,Surgery,Private,Elective,Critical,2789.63,3982.55,12
+1121,2024-06-05,Maternity,Public,Elective,Critical,2711.09,3202.98,12
+1475,2024-07-23,Cardiology,Self-pay,Emergency,Critical,2709.09,3974.07,11
+377,2024-02-22,Pediatrics,HMO,Elective,Critical,2664.02,4094.29,11
+1581,2024-08-06,Surgery,Private,Emergency,Critical,2654.32,3345.53,11
+1182,2024-06-13,Maternity,Public,Emergency,Critical,2618.49,3985.54,12
+1961,2024-09-29,Cardiology,HMO,Elective,Critical,2607.83,3425.6,10
+601,2024-03-25,Surgery,Private,Emergency,Critical,2556.91,3369.09,10
+3191,2025-03-15,Surgery,HMO,Urgent,Critical,2544.02,3836.41,9
+2427,2024-12-02,Surgery,Public,Elective,Critical,2517.49,3709.77,8
+631,2024-03-29,Emergency,Self-pay,Emergency,Critical,2504.07,3106.39,11
+2071,2024-10-15,Surgery,Public,Emergency,High,2472.86,3634.15,9
+2730,2025-01-12,Surgery,Public,Emergency,Critical,2469.99,3186.59,9
+2254,2024-11-09,Surgery,Private,Emergency,Critical,2455.83,3031.66,9

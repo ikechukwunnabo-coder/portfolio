@@ -1,0 +1,9 @@
+Check,IssueCount
+Listings with invalid prices,0
+Sales with invalid prices,0
+Sales closing before contract,0
+Contracts before listings,0
+Sold listings without days on market,0
+Negative transaction costs,0
+Duplicate listing IDs,0
+Duplicate sale IDs,0

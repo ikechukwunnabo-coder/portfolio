@@ -1,0 +1,586 @@
+{
+  "phase": 15,
+  "title": "Human Resources & Workforce Analytics",
+  "steps": 48,
+  "results": [
+    {
+      "step": 1,
+      "key": "headcount_by_month",
+      "title": "Headcount by month",
+      "rows": 24,
+      "cols": [
+        "Month",
+        "Active"
+      ]
+    },
+    {
+      "step": 2,
+      "key": "headcount_by_department",
+      "title": "Headcount by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "AvgHeadcount"
+      ]
+    },
+    {
+      "step": 3,
+      "key": "monthly_hires",
+      "title": "Monthly hires trend",
+      "rows": 23,
+      "cols": [
+        "HireYm",
+        "Hires"
+      ]
+    },
+    {
+      "step": 4,
+      "key": "monthly_attrition",
+      "title": "Monthly attrition (exits)",
+      "rows": 24,
+      "cols": [
+        "ExitYm",
+        "Exits"
+      ]
+    },
+    {
+      "step": 5,
+      "key": "attrition_rate_by_month",
+      "title": "Attrition rate by month",
+      "rows": 24,
+      "cols": [
+        "ExitYm",
+        "Exits",
+        "HeadcountStart",
+        "AttritionRatePct"
+      ]
+    },
+    {
+      "step": 6,
+      "key": "attrition_by_department",
+      "title": "Attrition rate by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "Exits",
+        "AvgHeadcount",
+        "AttritionRatePct"
+      ]
+    },
+    {
+      "step": 7,
+      "key": "attrition_by_tenure",
+      "title": "Attrition by tenure band",
+      "rows": 4,
+      "cols": [
+        "TenureBand",
+        "Exits",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 8,
+      "key": "attrition_by_reason",
+      "title": "Attrition by exit reason",
+      "rows": 7,
+      "cols": [
+        "ExitReason",
+        "Exits",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 9,
+      "key": "regrettable_attrition",
+      "title": "Regrettable attrition share",
+      "rows": 1,
+      "cols": [
+        "Exits",
+        "RegrettableExits",
+        "RegrettableSharePct"
+      ]
+    },
+    {
+      "step": 10,
+      "key": "average_tenure",
+      "title": "Average tenure (active employees)",
+      "rows": 1,
+      "cols": [
+        "ActiveEmployees",
+        "AvgTenureYears",
+        "MedianTenureYears"
+      ]
+    },
+    {
+      "step": 11,
+      "key": "tenure_by_department",
+      "title": "Average tenure by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "AvgTenureYears"
+      ]
+    },
+    {
+      "step": 12,
+      "key": "applications_by_source",
+      "title": "Applications by source",
+      "rows": 6,
+      "cols": [
+        "Source",
+        "Applications",
+        "Hires",
+        "HireRatePct"
+      ]
+    },
+    {
+      "step": 13,
+      "key": "recruitment_funnel",
+      "title": "Recruitment funnel",
+      "rows": 5,
+      "cols": [
+        "Stage",
+        "Count",
+        "ConversionFromPreviousPct"
+      ]
+    },
+    {
+      "step": 14,
+      "key": "time_to_hire_overall",
+      "title": "Time to hire (overall)",
+      "rows": 1,
+      "cols": [
+        "Hires",
+        "AvgDays",
+        "MedianDays",
+        "MinDays",
+        "MaxDays"
+      ]
+    },
+    {
+      "step": 15,
+      "key": "time_to_hire_by_department",
+      "title": "Time to hire by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "AvgTimeToHireDays"
+      ]
+    },
+    {
+      "step": 16,
+      "key": "offer_acceptance_rate",
+      "title": "Offer acceptance rate",
+      "rows": 1,
+      "cols": [
+        "Offers",
+        "Hires",
+        "OfferAcceptancePct"
+      ]
+    },
+    {
+      "step": 17,
+      "key": "cost_per_hire_by_department",
+      "title": "Cost per hire by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "Hires",
+        "CostPerHire"
+      ]
+    },
+    {
+      "step": 18,
+      "key": "recruitment_performance_by_source",
+      "title": "Recruitment performance by source",
+      "rows": 6,
+      "cols": [
+        "Source",
+        "Applications",
+        "Offers",
+        "Hires",
+        "AvgTimeToHire",
+        "AvgCostPerHire",
+        "HireRatePct"
+      ]
+    },
+    {
+      "step": 19,
+      "key": "monthly_applications",
+      "title": "Monthly applications trend",
+      "rows": 25,
+      "cols": [
+        "APYm",
+        "Applications"
+      ]
+    },
+    {
+      "step": 20,
+      "key": "monthly_hires_by_department",
+      "title": "Monthly hires by department",
+      "rows": 146,
+      "cols": [
+        "HireYm",
+        "Dept",
+        "Hires"
+      ]
+    },
+    {
+      "step": 21,
+      "key": "attendance_trend",
+      "title": "Attendance rate by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "AttendanceRatePct",
+        "AbsenceRatePct"
+      ]
+    },
+    {
+      "step": 22,
+      "key": "attendance_by_department",
+      "title": "Attendance rate by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "WorkingDays",
+        "PresentDays",
+        "AbsentDays",
+        "LateArrivals",
+        "AttendanceRatePct"
+      ]
+    },
+    {
+      "step": 23,
+      "key": "absence_rate_by_month",
+      "title": "Absence rate by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "AbsenceRatePct",
+        "LateRatePct"
+      ]
+    },
+    {
+      "step": 24,
+      "key": "late_arrival_by_department",
+      "title": "Late arrival rate by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "LateArrivals",
+        "PresentDays",
+        "LateRatePct"
+      ]
+    },
+    {
+      "step": 25,
+      "key": "leave_utilization",
+      "title": "Leave utilization by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "LeaveDays",
+        "WorkingDays",
+        "LeaveUtilizationPct"
+      ]
+    },
+    {
+      "step": 26,
+      "key": "productivity_by_month",
+      "title": "Output value by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "OutputUnits",
+        "OutputValueUsd",
+        "BillableHours"
+      ]
+    },
+    {
+      "step": 27,
+      "key": "productivity_by_department",
+      "title": "Output value by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "OutputUnits",
+        "OutputValueUsd",
+        "EmployeeMonths",
+        "OutputValuePerEmployeeMonth"
+      ]
+    },
+    {
+      "step": 28,
+      "key": "revenue_per_payroll_by_department",
+      "title": "Output value per payroll dollar by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "OutputValueUsd",
+        "PayrollCostUsd",
+        "RevenuePerPayrollDollar"
+      ]
+    },
+    {
+      "step": 29,
+      "key": "output_per_working_day",
+      "title": "Output value per working day by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "OutputValueUsd",
+        "PresentDays",
+        "OutputValuePerWorkingDay"
+      ]
+    },
+    {
+      "step": 30,
+      "key": "payroll_cost_by_month",
+      "title": "Payroll cost by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "BasePayUsd",
+        "BenefitsUsd",
+        "OvertimePayUsd",
+        "TrainingCostUsd",
+        "TotalCostUsd"
+      ]
+    },
+    {
+      "step": 31,
+      "key": "payroll_by_department",
+      "title": "Payroll cost by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "BasePayUsd",
+        "BenefitsUsd",
+        "OvertimePayUsd",
+        "TrainingCostUsd",
+        "TotalCostUsd",
+        "EmployeeMonths"
+      ]
+    },
+    {
+      "step": 32,
+      "key": "cost_per_employee_by_department",
+      "title": "Average monthly cost per employee by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "EmployeeMonths",
+        "AvgMonthlyCostPerEmployee"
+      ]
+    },
+    {
+      "step": 33,
+      "key": "overtime_share",
+      "title": "Overtime share of payroll by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "OvertimePayUsd",
+        "TotalCostUsd",
+        "OvertimeSharePct"
+      ]
+    },
+    {
+      "step": 34,
+      "key": "benefits_share",
+      "title": "Benefits share of payroll by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "BenefitsUsd",
+        "TotalCostUsd",
+        "BenefitsSharePct"
+      ]
+    },
+    {
+      "step": 35,
+      "key": "training_investment",
+      "title": "Training investment by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "TrainingCostUsd"
+      ]
+    },
+    {
+      "step": 36,
+      "key": "output_vs_payroll_trend",
+      "title": "Output value versus payroll cost by month",
+      "rows": 24,
+      "cols": [
+        "MonthStart",
+        "OutputValueUsd",
+        "TotalCostUsd",
+        "OutputPerPayrollDollar"
+      ]
+    },
+    {
+      "step": 37,
+      "key": "salary_band_distribution",
+      "title": "Salary band distribution",
+      "rows": 4,
+      "cols": [
+        "SalaryBand",
+        "Employees",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 38,
+      "key": "gender_distribution",
+      "title": "Gender diversity (overall)",
+      "rows": 3,
+      "cols": [
+        "Gender",
+        "Employees",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 39,
+      "key": "gender_by_department",
+      "title": "Female representation by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "FemaleSharePct"
+      ]
+    },
+    {
+      "step": 40,
+      "key": "age_band_distribution",
+      "title": "Age band distribution",
+      "rows": 4,
+      "cols": [
+        "AgeBand",
+        "Employees",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 41,
+      "key": "employment_type_mix",
+      "title": "Employment type mix",
+      "rows": 3,
+      "cols": [
+        "EmploymentType",
+        "Employees",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 42,
+      "key": "performance_distribution",
+      "title": "Performance rating distribution",
+      "rows": 5,
+      "cols": [
+        "PerformanceRating",
+        "Employees",
+        "SharePct"
+      ]
+    },
+    {
+      "step": 43,
+      "key": "attrition_by_performance",
+      "title": "Attrition by performance rating",
+      "rows": 5,
+      "cols": [
+        "PerformanceRating",
+        "Exits",
+        "Headcount",
+        "ExitRatePct"
+      ]
+    },
+    {
+      "step": 44,
+      "key": "output_per_employee",
+      "title": "Output value per employee by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "EmployeeMonths",
+        "OutputValuePerEmployee"
+      ]
+    },
+    {
+      "step": 45,
+      "key": "workforce_cost_profile",
+      "title": "Workforce cost profile by department",
+      "rows": 8,
+      "cols": [
+        "Dept",
+        "Employees",
+        "AvgSalary",
+        "AvgRating"
+      ]
+    },
+    {
+      "step": 46,
+      "key": "dq_null_invalid",
+      "title": "Data quality: null and invalid records",
+      "rows": 1,
+      "cols": [
+        "NegativeSalary",
+        "BadAttendance",
+        "NegativeOutput",
+        "MissingExitReason",
+        "HireAfterExit"
+      ]
+    },
+    {
+      "step": 47,
+      "key": "dq_orphans",
+      "title": "Data quality: orphan foreign keys",
+      "rows": 1,
+      "cols": [
+        "OrphanEmployeeDept",
+        "OrphanEmployeePosition",
+        "OrphanAttendanceEmployee",
+        "OrphanPayrollEmployee",
+        "OrphanApplicationDept"
+      ]
+    },
+    {
+      "step": 48,
+      "key": "kpi_control_totals",
+      "title": "KPI control totals",
+      "rows": 1,
+      "cols": [
+        "Employees",
+        "ActiveEmployees",
+        "Hires",
+        "Exits",
+        "Applications",
+        "RecruitmentHires",
+        "PayrollCostUsd",
+        "OutputValueUsd",
+        "AvgTimeToHireDays"
+      ]
+    }
+  ],
+  "summary": {
+    "employees": 700,
+    "active_headcount": 514,
+    "avg_headcount": 463,
+    "hires_total": 338,
+    "exits_total": 186,
+    "attrition_rate_pct": 40.18,
+    "avg_tenure_years": 2.14,
+    "applications": 3000,
+    "recruitment_hires": 338,
+    "time_to_hire_days": 43.5,
+    "offer_acceptance_pct": 60.68,
+    "attendance_rate_pct": 90.8,
+    "payroll_cost_usd": 80749007.1,
+    "output_value_usd": 266315243.8,
+    "output_per_payroll": 3.3,
+    "cost_per_hire": 2152.29,
+    "dq_issues": 0
+  }
+}

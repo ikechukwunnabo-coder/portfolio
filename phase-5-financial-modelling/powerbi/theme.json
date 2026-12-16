@@ -1,0 +1,68 @@
+{
+  "name": "Meridian Advisory Partners",
+  "dataColors": [
+    "#0D7A6F",
+    "#B26A1F",
+    "#2F4858",
+    "#7D5BA6",
+    "#8A9A5B",
+    "#C98B5E",
+    "#B23B3B",
+    "#5B6672"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D232B",
+  "tableAccent": "#0D7A6F",
+  "good": "#2F7D4F",
+  "neutral": "#B26A1F",
+  "bad": "#B23B3B",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#1D232B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1D232B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5B6672"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1D232B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3DED3"
+              }
+            },
+            "radius": 6
+          }
+        ]
+      }
+    }
+  }
+}

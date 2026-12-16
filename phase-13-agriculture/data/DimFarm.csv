@@ -1,0 +1,31 @@
+FarmID,FarmCode,FarmName,Region,Zone,Hectares,FarmType
+1,FRM001,Kaduna Farm 1,Kaduna,North-West,48.6,Cooperative
+2,FRM002,Kano Farm 1,Kano,North-West,94.8,Commercial
+3,FRM003,Benue Farm 1,Benue,North-Central,76.8,Smallholder
+4,FRM004,Oyo Farm 1,Oyo,South-West,164.8,Commercial
+5,FRM005,Ogun Farm 1,Ogun,South-West,124.4,Commercial
+6,FRM006,Edo Farm 1,Edo,South-South,174.7,Smallholder
+7,FRM007,Cross River Farm 1,Cross River,South-South,121.7,Smallholder
+8,FRM008,Niger Farm 1,Niger,North-Central,102.4,Smallholder
+9,FRM009,Kaduna Farm 2,Kaduna,North-West,91.7,Commercial
+10,FRM010,Kano Farm 2,Kano,North-West,64.5,Commercial
+11,FRM011,Benue Farm 2,Benue,North-Central,104.1,Cooperative
+12,FRM012,Oyo Farm 2,Oyo,South-West,126.1,Commercial
+13,FRM013,Ogun Farm 2,Ogun,South-West,91.6,Commercial
+14,FRM014,Edo Farm 2,Edo,South-South,51.3,Cooperative
+15,FRM015,Cross River Farm 2,Cross River,South-South,89.7,Commercial
+16,FRM016,Niger Farm 2,Niger,North-Central,53.5,Smallholder
+17,FRM017,Kaduna Farm 3,Kaduna,North-West,147.6,Cooperative
+18,FRM018,Kano Farm 3,Kano,North-West,75.2,Smallholder
+19,FRM019,Benue Farm 3,Benue,North-Central,110.1,Cooperative
+20,FRM020,Oyo Farm 3,Oyo,South-West,164.1,Commercial
+21,FRM021,Ogun Farm 3,Ogun,South-West,131.4,Commercial
+22,FRM022,Edo Farm 3,Edo,South-South,61.8,Smallholder
+23,FRM023,Cross River Farm 3,Cross River,South-South,56.5,Cooperative
+24,FRM024,Niger Farm 3,Niger,North-Central,112.8,Commercial
+25,FRM025,Kaduna Farm 4,Kaduna,North-West,137.0,Cooperative
+26,FRM026,Kano Farm 4,Kano,North-West,119.4,Commercial
+27,FRM027,Benue Farm 4,Benue,North-Central,87.2,Cooperative
+28,FRM028,Oyo Farm 4,Oyo,South-West,95.2,Cooperative
+29,FRM029,Ogun Farm 4,Ogun,South-West,112.3,Cooperative
+30,FRM030,Edo Farm 4,Edo,South-South,20.3,Smallholder

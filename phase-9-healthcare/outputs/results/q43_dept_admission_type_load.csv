@@ -1,0 +1,25 @@
+DepartmentName,AdmissionType,Admissions,AvgWaitMinutes
+Emergency,Emergency,280,124.76
+Emergency,Elective,264,92.29
+General Medicine,Emergency,236,130.49
+Surgery,Emergency,204,128.12
+Orthopedics,Emergency,180,132.08
+Pediatrics,Emergency,180,134.83
+General Medicine,Elective,178,96.18
+Cardiology,Emergency,170,134.86
+Pediatrics,Elective,161,88.98
+Orthopedics,Elective,158,88.01
+Surgery,Elective,157,91.08
+Emergency,Urgent,145,106.73
+Oncology,Emergency,130,123.11
+Maternity,Elective,126,88.29
+Maternity,Emergency,126,123.09
+Cardiology,Elective,109,94.04
+General Medicine,Urgent,109,99.97
+Surgery,Urgent,106,108.54
+Oncology,Elective,104,91.21
+Orthopedics,Urgent,93,106.41
+Cardiology,Urgent,77,113.01
+Pediatrics,Urgent,77,108.14
+Maternity,Urgent,73,106.01
+Oncology,Urgent,57,115.12

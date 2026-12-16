@@ -1,0 +1,384 @@
+{
+  "revenue": 182119439.4,
+  "gross_profit": 164315817.49,
+  "margin_pct": 90.22,
+  "sales": 360,
+  "listings": 600,
+  "active_listings": 120,
+  "withdrawn_listings": 120,
+  "avg_sale_price": 505887.33,
+  "avg_dom": 66.5,
+  "avg_sale_to_list_pct": 99.5,
+  "dq_issues": 0,
+  "dq_checks": 8,
+  "top_city": {
+    "City": "Austin",
+    "Sales": 121,
+    "Revenue": 59801133.55,
+    "AvgSalePrice": 494224.24421487603,
+    "GrossProfit": 53955750.8
+  },
+  "top_neighborhood": {
+    "City": "Austin",
+    "Neighborhood": "Downtown",
+    "Sales": 32,
+    "Revenue": 16226756.16,
+    "AvgSalePrice": 507086.13,
+    "GrossProfit": 14643689.290000001
+  },
+  "top_agent": {
+    "AgentName": "Agent 17",
+    "ClosedSales": 30,
+    "Revenue": 19518908.3,
+    "GrossProfit": 17622962.0,
+    "AvgSalePrice": 650630.2766666667,
+    "AvgDOM": 75.0
+  },
+  "stale_listing_count": 120,
+  "results_index": {
+    "1": "monthly_revenue_trend",
+    "2": "monthly_profit_trend",
+    "3": "rolling_3mo_revenue",
+    "4": "yoy_monthly_performance",
+    "5": "avg_price_by_property_type",
+    "6": "revenue_by_city",
+    "7": "revenue_by_neighborhood",
+    "8": "agent_performance",
+    "9": "agent_ranking",
+    "10": "agent_sale_to_list",
+    "11": "sale_to_list_by_property_type",
+    "12": "sale_to_list_by_city",
+    "13": "dom_by_property_type",
+    "14": "dom_by_city",
+    "15": "dom_by_agent",
+    "16": "price_band_distribution",
+    "17": "listing_status_funnel",
+    "18": "listing_source_conversion",
+    "19": "monthly_listing_volume",
+    "20": "monthly_close_volume",
+    "21": "active_inventory_snapshot",
+    "22": "stale_active_listings",
+    "23": "withdrawn_listing_analysis",
+    "24": "seasonality_close_month",
+    "25": "monthly_avg_price_dom",
+    "26": "quarterly_performance",
+    "27": "weekday_close_pattern",
+    "28": "season_performance",
+    "29": "listing_source_performance",
+    "30": "property_age_band",
+    "31": "bedroom_performance",
+    "32": "bathroom_performance",
+    "33": "pool_impact",
+    "34": "garage_performance",
+    "35": "property_size_band",
+    "36": "transaction_cost_breakdown",
+    "37": "profit_by_city",
+    "38": "profit_by_neighborhood",
+    "39": "profit_by_agent",
+    "40": "margin_band_distribution",
+    "41": "high_cost_rate_deals",
+    "42": "margin_by_type_city",
+    "43": "neighborhood_revenue_pareto",
+    "44": "property_type_profit_pareto",
+    "45": "top_10_profitable_sales",
+    "46": "data_quality_checks",
+    "47": "audit_reconciliation",
+    "48": "profit_ledger_reconciliation"
+  },
+  "results": [
+    {
+      "step": 1,
+      "name": "monthly_revenue_trend",
+      "file": "outputs\\results\\q01_monthly_revenue_trend.csv",
+      "rows": 14
+    },
+    {
+      "step": 2,
+      "name": "monthly_profit_trend",
+      "file": "outputs\\results\\q02_monthly_profit_trend.csv",
+      "rows": 14
+    },
+    {
+      "step": 3,
+      "name": "rolling_3mo_revenue",
+      "file": "outputs\\results\\q03_rolling_3mo_revenue.csv",
+      "rows": 14
+    },
+    {
+      "step": 4,
+      "name": "yoy_monthly_performance",
+      "file": "outputs\\results\\q04_yoy_monthly_performance.csv",
+      "rows": 14
+    },
+    {
+      "step": 5,
+      "name": "avg_price_by_property_type",
+      "file": "outputs\\results\\q05_avg_price_by_property_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 6,
+      "name": "revenue_by_city",
+      "file": "outputs\\results\\q06_revenue_by_city.csv",
+      "rows": 8
+    },
+    {
+      "step": 7,
+      "name": "revenue_by_neighborhood",
+      "file": "outputs\\results\\q07_revenue_by_neighborhood.csv",
+      "rows": 12
+    },
+    {
+      "step": 8,
+      "name": "agent_performance",
+      "file": "outputs\\results\\q08_agent_performance.csv",
+      "rows": 12
+    },
+    {
+      "step": 9,
+      "name": "agent_ranking",
+      "file": "outputs\\results\\q09_agent_ranking.csv",
+      "rows": 12
+    },
+    {
+      "step": 10,
+      "name": "agent_sale_to_list",
+      "file": "outputs\\results\\q10_agent_sale_to_list.csv",
+      "rows": 12
+    },
+    {
+      "step": 11,
+      "name": "sale_to_list_by_property_type",
+      "file": "outputs\\results\\q11_sale_to_list_by_property_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 12,
+      "name": "sale_to_list_by_city",
+      "file": "outputs\\results\\q12_sale_to_list_by_city.csv",
+      "rows": 8
+    },
+    {
+      "step": 13,
+      "name": "dom_by_property_type",
+      "file": "outputs\\results\\q13_dom_by_property_type.csv",
+      "rows": 3
+    },
+    {
+      "step": 14,
+      "name": "dom_by_city",
+      "file": "outputs\\results\\q14_dom_by_city.csv",
+      "rows": 8
+    },
+    {
+      "step": 15,
+      "name": "dom_by_agent",
+      "file": "outputs\\results\\q15_dom_by_agent.csv",
+      "rows": 12
+    },
+    {
+      "step": 16,
+      "name": "price_band_distribution",
+      "file": "outputs\\results\\q16_price_band_distribution.csv",
+      "rows": 3
+    },
+    {
+      "step": 17,
+      "name": "listing_status_funnel",
+      "file": "outputs\\results\\q17_listing_status_funnel.csv",
+      "rows": 3
+    },
+    {
+      "step": 18,
+      "name": "listing_source_conversion",
+      "file": "outputs\\results\\q18_listing_source_conversion.csv",
+      "rows": 3
+    },
+    {
+      "step": 19,
+      "name": "monthly_listing_volume",
+      "file": "outputs\\results\\q19_monthly_listing_volume.csv",
+      "rows": 20
+    },
+    {
+      "step": 20,
+      "name": "monthly_close_volume",
+      "file": "outputs\\results\\q20_monthly_close_volume.csv",
+      "rows": 14
+    },
+    {
+      "step": 21,
+      "name": "active_inventory_snapshot",
+      "file": "outputs\\results\\q21_active_inventory_snapshot.csv",
+      "rows": 8
+    },
+    {
+      "step": 22,
+      "name": "stale_active_listings",
+      "file": "outputs\\results\\q22_stale_active_listings.csv",
+      "rows": 20
+    },
+    {
+      "step": 23,
+      "name": "withdrawn_listing_analysis",
+      "file": "outputs\\results\\q23_withdrawn_listing_analysis.csv",
+      "rows": 8
+    },
+    {
+      "step": 24,
+      "name": "seasonality_close_month",
+      "file": "outputs\\results\\q24_seasonality_close_month.csv",
+      "rows": 9
+    },
+    {
+      "step": 25,
+      "name": "monthly_avg_price_dom",
+      "file": "outputs\\results\\q25_monthly_avg_price_dom.csv",
+      "rows": 14
+    },
+    {
+      "step": 26,
+      "name": "quarterly_performance",
+      "file": "outputs\\results\\q26_quarterly_performance.csv",
+      "rows": 8
+    },
+    {
+      "step": 27,
+      "name": "weekday_close_pattern",
+      "file": "outputs\\results\\q27_weekday_close_pattern.csv",
+      "rows": 7
+    },
+    {
+      "step": 28,
+      "name": "season_performance",
+      "file": "outputs\\results\\q28_season_performance.csv",
+      "rows": 4
+    },
+    {
+      "step": 29,
+      "name": "listing_source_performance",
+      "file": "outputs\\results\\q29_listing_source_performance.csv",
+      "rows": 3
+    },
+    {
+      "step": 30,
+      "name": "property_age_band",
+      "file": "outputs\\results\\q30_property_age_band.csv",
+      "rows": 3
+    },
+    {
+      "step": 31,
+      "name": "bedroom_performance",
+      "file": "outputs\\results\\q31_bedroom_performance.csv",
+      "rows": 3
+    },
+    {
+      "step": 32,
+      "name": "bathroom_performance",
+      "file": "outputs\\results\\q32_bathroom_performance.csv",
+      "rows": 4
+    },
+    {
+      "step": 33,
+      "name": "pool_impact",
+      "file": "outputs\\results\\q33_pool_impact.csv",
+      "rows": 2
+    },
+    {
+      "step": 34,
+      "name": "garage_performance",
+      "file": "outputs\\results\\q34_garage_performance.csv",
+      "rows": 3
+    },
+    {
+      "step": 35,
+      "name": "property_size_band",
+      "file": "outputs\\results\\q35_property_size_band.csv",
+      "rows": 3
+    },
+    {
+      "step": 36,
+      "name": "transaction_cost_breakdown",
+      "file": "outputs\\results\\q36_transaction_cost_breakdown.csv",
+      "rows": 4
+    },
+    {
+      "step": 37,
+      "name": "profit_by_city",
+      "file": "outputs\\results\\q37_profit_by_city.csv",
+      "rows": 8
+    },
+    {
+      "step": 38,
+      "name": "profit_by_neighborhood",
+      "file": "outputs\\results\\q38_profit_by_neighborhood.csv",
+      "rows": 12
+    },
+    {
+      "step": 39,
+      "name": "profit_by_agent",
+      "file": "outputs\\results\\q39_profit_by_agent.csv",
+      "rows": 12
+    },
+    {
+      "step": 40,
+      "name": "margin_band_distribution",
+      "file": "outputs\\results\\q40_margin_band_distribution.csv",
+      "rows": 2
+    },
+    {
+      "step": 41,
+      "name": "high_cost_rate_deals",
+      "file": "outputs\\results\\q41_high_cost_rate_deals.csv",
+      "rows": 10
+    },
+    {
+      "step": 42,
+      "name": "margin_by_type_city",
+      "file": "outputs\\results\\q42_margin_by_type_city.csv",
+      "rows": 24
+    },
+    {
+      "step": 43,
+      "name": "neighborhood_revenue_pareto",
+      "file": "outputs\\results\\q43_neighborhood_revenue_pareto.csv",
+      "rows": 12
+    },
+    {
+      "step": 44,
+      "name": "property_type_profit_pareto",
+      "file": "outputs\\results\\q44_property_type_profit_pareto.csv",
+      "rows": 3
+    },
+    {
+      "step": 45,
+      "name": "top_10_profitable_sales",
+      "file": "outputs\\results\\q45_top_10_profitable_sales.csv",
+      "rows": 10
+    },
+    {
+      "step": 46,
+      "name": "data_quality_checks",
+      "file": "outputs\\results\\q46_data_quality_checks.csv",
+      "rows": 8
+    },
+    {
+      "step": 47,
+      "name": "audit_reconciliation",
+      "file": "outputs\\results\\q47_audit_reconciliation.csv",
+      "rows": 8
+    },
+    {
+      "step": 48,
+      "name": "profit_ledger_reconciliation",
+      "file": "outputs\\results\\q48_profit_ledger_reconciliation.csv",
+      "rows": 1
+    }
+  ],
+  "chart_monthly_revenue_profit": "outputs\\charts\\monthly_revenue_profit.png",
+  "chart_rolling_revenue": "outputs\\charts\\rolling_revenue.png",
+  "chart_yoy_revenue": "outputs\\charts\\yoy_revenue.png",
+  "chart_pareto_neighborhood": "outputs\\charts\\pareto_neighborhood.png",
+  "chart_profit_by_city": "outputs\\charts\\profit_by_city.png",
+  "chart_avg_price_property_type": "outputs\\charts\\avg_price_property_type.png"
+}

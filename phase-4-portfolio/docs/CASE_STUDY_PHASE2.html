@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f0">
+<title>Case Study - EcoAdventure Hospitality</title>
+<style>
+:root {
+  --paper: #faf8f4;
+  --ink: #1d232b;
+  --muted: #5b6672;
+  --accent: #0d7a6f;
+  --accent-2: #b26a1f;
+  --line: #e3ded3;
+  --soft: #f1ede4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 3rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.6rem;
+  color: var(--accent);
+}
+
+h4 { font-size: 1rem; margin: 1.4rem 0 0.4rem; }
+
+p { margin: 0.7rem 0; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(13,122,111,.3); }
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.8rem 1.1rem;
+  background: var(--soft);
+  border-left: 4px solid var(--accent-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.86em;
+  background: #ece7dc;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+}
+
+pre {
+  background: #1d232b;
+  color: #f3efe6;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--soft);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr:nth-child(even) { background: rgba(0,0,0,0.015); }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin: 0.3rem 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5rem 0;
+}
+
+strong { color: var(--ink); }
+
+blockquote p { margin: 0; }
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  h1 { font-size: 2rem; }
+  h2 { page-break-after: avoid; }
+  h3 { page-break-after: avoid; }
+  table, pre, blockquote, figure { page-break-inside: avoid; }
+  a { color: var(--ink); border: none; }
+  pre { background: #f4f1ea; color: #1d232b; border: 1px solid #ddd; }
+}
+
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/theme.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1 id="case-study-ecoadventure-resort-revenue-occupancy">Case Study — EcoAdventure Resort Revenue &amp; Occupancy</h1>
+<p><strong>Industry:</strong> Hospitality · <strong>Stack:</strong> Microsoft Excel, Power Query-style cleaning, pivots, native charts
+<strong>Scope:</strong> 1,015 bookings, 600 guests, 40 rooms, 12 packages, 7 source files</p>
+<hr />
+<h2 id="the-problem">The problem</h2>
+<p>EcoAdventure's front desk and finance teams tracked bookings in scattered spreadsheets. They
+could not say which room types, packages and source markets earn most, when occupancy peaks,
+who returns, or how much revenue leaks through cancellations and refunds. They needed a
+self-service Excel pack they could refresh each month.</p>
+<h2 id="the-approach">The approach</h2>
+<ol>
+<li><strong>Generate a realistic dataset</strong> with deliberate messiness — duplicate bookings, inconsistent
+   country spellings, blank guest segments, padded names, mixed status casing, two payment-date
+   formats, lower-case payment methods, refund sign issues and invalid ratings.</li>
+<li><strong>Clean in Excel/Power Query:</strong> trim and title-case names; normalise countries; fill 18 blank
+   segments as <code>Unknown</code>; standardise status; parse both date formats.</li>
+<li><strong>De-duplicate</strong> bookings on (GuestID, RoomID, CheckIn, CheckOut): <strong>1,015 → 1,000</strong>.</li>
+<li><strong>Fix measures:</strong> identify <strong>76 refund rows</strong>, null <strong>13 invalid ratings</strong> (0/6/out-of-range)
+   so averages are not distorted.</li>
+<li><strong>Summarise &amp; visualise:</strong> pivot-style tables by month, room type, package, country and segment;
+   a one-page dashboard with six native Excel charts.</li>
+</ol>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active bookings</td>
+<td>846</td>
+</tr>
+<tr>
+<td>Guests</td>
+<td>486</td>
+</tr>
+<tr>
+<td>Room-nights sold</td>
+<td>4,573 / 14,600 capacity</td>
+</tr>
+<tr>
+<td><strong>Occupancy</strong></td>
+<td><strong>31.32%</strong></td>
+</tr>
+<tr>
+<td>Room revenue</td>
+<td>₦548.64m</td>
+</tr>
+<tr>
+<td>Tour revenue</td>
+<td>₦17.99m</td>
+</tr>
+<tr>
+<td><strong>Total revenue</strong></td>
+<td><strong>₦566.64m</strong></td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>₦119,974</td>
+</tr>
+<tr>
+<td>RevPAR</td>
+<td>₦38,811</td>
+</tr>
+<tr>
+<td>Average stay</td>
+<td>5.41 nights</td>
+</tr>
+<tr>
+<td>Cancellation / no-show</td>
+<td>15.4%</td>
+</tr>
+<tr>
+<td>Average rating</td>
+<td>3.64 / 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings</strong></p>
+<ul>
+<li><strong>Top source market:</strong> United States (₦85.8m, 107 bookings), then France (₦71.7m) and Nigeria (₦64.1m).</li>
+<li><strong>Top room type:</strong> Villas — ₦186.7m over 130 bookings at a ₦261,831 ADR.</li>
+<li><strong>Top package:</strong> Corporate Offsite (₦48.3m), then Wellness Retreat (₦47.0m).</li>
+<li><strong>Top segment:</strong> Leisure — ₦222.0m over 351 bookings.</li>
+<li><strong>Risk:</strong> 15.4% cancellation/no-show and 76 refunds point to deposit and confirmation gaps.</li>
+</ul>
+<h2 id="impact">Impact</h2>
+<p>The workbook gives the resort a single refreshable source for occupancy, ADR/RevPAR, market mix
+and experience scores — and a prioritised list of revenue-protection actions (deposits, corporate
+packages, villa pricing).</p>
+<h2 id="skills-demonstrated">Skills demonstrated</h2>
+<p>Excel data cleaning · deduplication · date and category normalisation · pivot-table design ·
+native charts · dashboard layout · hospitality KPIs (occupancy, ADR, RevPAR) · narrative reporting.</p>
+<p>→ Workbook: <code>phase-2-excel-hospitality/excel/EcoAdventure_Report.xlsx</code></p>
+</main>
+</body>
+</html>

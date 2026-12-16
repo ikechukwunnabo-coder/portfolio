@@ -1,0 +1,901 @@
+StudentID,StudentCode,StudentName,Gender,Age,City,Program,EnrollmentStatus,JoinDate
+1,STU00001,Halima Eze,Female,28,Port Harcourt,Science,Active,2024-05-08
+2,STU00002,Ibrahim Adewale,Female,17,Lagos,Science,Active,2024-08-04
+3,STU00003,Kunle Aliyu,Male,23,Port Harcourt,Technology,Active,2023-12-09
+4,STU00004,Chinedu Eze,Male,17,Port Harcourt,Technology,Active,2023-11-01
+5,STU00005,Halima Ibrahim,Female,22,Port Harcourt,Technology,Active,2024-07-28
+6,STU00006,Halima Ogunleye,Female,16,Port Harcourt,Arts,Active,2024-06-04
+7,STU00007,Femi Balogun,Male,21,Lagos,Business,Graduated,2024-12-27
+8,STU00008,Femi Abdullahi,Female,22,Ibadan,Science,Active,2024-09-27
+9,STU00009,Tunde Abdullahi,Female,26,Port Harcourt,Business,Active,2023-12-26
+10,STU00010,Kunle Abdullahi,Male,23,Abuja,Business,Active,2024-03-25
+11,STU00011,Fatima Aliyu,Male,27,Abuja,Science,Active,2024-04-14
+12,STU00012,Halima Eze,Male,26,Enugu,Science,Active,2023-10-23
+13,STU00013,Seyi Balogun,Female,26,Abuja,Science,Graduated,2024-02-03
+14,STU00014,Hassan Balogun,Female,19,Port Harcourt,Science,Active,2023-11-16
+15,STU00015,Femi Okafor,Female,18,Enugu,Business,Active,2023-09-27
+16,STU00016,Yusuf Ibrahim,Male,20,Enugu,Technology,Active,2024-05-10
+17,STU00017,Uche Okafor,Female,18,Enugu,Science,Active,2023-12-28
+18,STU00018,Kunle Nwosu,Female,16,Lagos,Business,Active,2024-03-05
+19,STU00019,Chinedu Abdullahi,Female,16,Port Harcourt,Science,Active,2024-12-06
+20,STU00020,Yusuf Ogunleye,Female,28,Abuja,Arts,Active,2024-10-06
+21,STU00021,Zainab Eze,Male,17,Enugu,Business,Active,2024-05-26
+22,STU00022,Yusuf Nwosu,Male,21,Ibadan,Science,Active,2024-07-16
+23,STU00023,Amaka Nwosu,Female,21,Ibadan,Business,Active,2023-12-26
+24,STU00024,Femi Ibrahim,Female,20,Lagos,Science,Graduated,2024-08-08
+25,STU00025,Emeka Ogunleye,Male,22,Ibadan,Business,Active,2024-02-12
+26,STU00026,Bola Aliyu,Female,26,Port Harcourt,Arts,Active,2024-05-24
+27,STU00027,Ibrahim Eze,Female,18,Port Harcourt,Technology,Active,2024-08-13
+28,STU00028,Halima Aliyu,Male,17,Ibadan,Science,Graduated,2024-08-28
+29,STU00029,Femi Balogun,Male,28,Lagos,Business,Active,2024-10-05
+30,STU00030,Halima Eze,Male,28,Lagos,Business,Active,2024-01-05
+31,STU00031,Uche Aliyu,Female,18,Lagos,Business,Active,2024-06-09
+32,STU00032,Emeka Okeke,Male,25,Enugu,Business,Active,2024-10-04
+33,STU00033,Fatima Ogunleye,Male,17,Ibadan,Science,Active,2023-10-29
+34,STU00034,Femi Nwosu,Male,26,Abuja,Science,Active,2024-08-01
+35,STU00035,Yusuf Eze,Male,19,Ibadan,Science,Active,2024-03-01
+36,STU00036,Halima Balogun,Female,28,Port Harcourt,Business,Active,2024-04-06
+37,STU00037,Ibrahim Okeke,Male,28,Abuja,Business,Active,2024-09-25
+38,STU00038,Emeka Ogunleye,Female,25,Enugu,Science,Active,2024-12-19
+39,STU00039,Ifeoma Aliyu,Female,17,Port Harcourt,Arts,Active,2024-06-21
+40,STU00040,Chinedu Nwosu,Male,26,Port Harcourt,Business,Active,2024-01-26
+41,STU00041,Ada Ibrahim,Male,27,Ibadan,Science,Withdrawn,2024-09-25
+42,STU00042,Ada Abdullahi,Male,19,Ibadan,Science,Withdrawn,2024-10-23
+43,STU00043,Ada Aliyu,Female,24,Ibadan,Technology,Active,2023-10-16
+44,STU00044,Kemi Adewale,Female,17,Enugu,Science,Graduated,2024-09-23
+45,STU00045,Tunde Aliyu,Male,16,Lagos,Science,Active,2023-09-03
+46,STU00046,Halima Abdullahi,Male,19,Abuja,Science,Active,2024-10-29
+47,STU00047,Halima Ogunleye,Female,26,Enugu,Technology,Active,2024-08-15
+48,STU00048,Bola Adewale,Female,17,Ibadan,Arts,Active,2024-05-10
+49,STU00049,Chinedu Abdullahi,Female,18,Enugu,Science,Active,2024-09-02
+50,STU00050,Chinedu Eze,Male,28,Ibadan,Science,Active,2024-07-02
+51,STU00051,Ada Okafor,Female,27,Port Harcourt,Science,Active,2024-08-20
+52,STU00052,Bisi Balogun,Female,28,Port Harcourt,Arts,Active,2024-04-17
+53,STU00053,Ifeoma Okeke,Female,17,Abuja,Science,Active,2024-12-17
+54,STU00054,Uche Aliyu,Female,24,Port Harcourt,Science,Active,2024-12-14
+55,STU00055,Emeka Nwosu,Male,22,Lagos,Science,Active,2023-10-30
+56,STU00056,Chinedu Ibrahim,Male,21,Ibadan,Arts,Active,2024-07-02
+57,STU00057,Ibrahim Nwosu,Male,18,Enugu,Science,Active,2024-06-21
+58,STU00058,Tunde Nwosu,Female,22,Lagos,Business,Active,2023-12-22
+59,STU00059,Hassan Eze,Male,24,Port Harcourt,Science,Active,2024-07-23
+60,STU00060,Ngozi Okeke,Female,21,Port Harcourt,Business,Active,2024-07-10
+61,STU00061,Yusuf Eze,Male,27,Lagos,Business,Active,2024-12-04
+62,STU00062,Tunde Eze,Female,20,Port Harcourt,Business,Active,2024-10-23
+63,STU00063,Chinedu Okafor,Male,26,Enugu,Science,Active,2023-09-28
+64,STU00064,Bola Balogun,Male,20,Lagos,Science,Active,2024-09-06
+65,STU00065,Femi Abdullahi,Female,20,Ibadan,Arts,Active,2023-11-16
+66,STU00066,Uche Ibrahim,Male,28,Lagos,Arts,Active,2025-01-10
+67,STU00067,Bisi Aliyu,Female,25,Ibadan,Arts,Active,2024-03-12
+68,STU00068,Emeka Adewale,Male,22,Port Harcourt,Science,Active,2023-11-21
+69,STU00069,Kunle Ogunleye,Male,23,Abuja,Technology,Active,2024-10-24
+70,STU00070,Uche Nwosu,Male,21,Abuja,Arts,Active,2023-10-11
+71,STU00071,Bola Nwosu,Male,17,Abuja,Technology,Active,2023-11-30
+72,STU00072,Zainab Adewale,Female,19,Lagos,Business,Active,2024-05-03
+73,STU00073,Ada Okafor,Female,19,Enugu,Arts,Active,2024-10-26
+74,STU00074,Amaka Aliyu,Male,25,Ibadan,Business,Active,2023-09-30
+75,STU00075,Ifeoma Ibrahim,Male,26,Abuja,Arts,Active,2024-04-29
+76,STU00076,Seyi Okeke,Female,27,Abuja,Technology,Active,2024-06-20
+77,STU00077,Hassan Nwosu,Male,22,Port Harcourt,Business,Graduated,2023-10-23
+78,STU00078,Zainab Aliyu,Female,18,Lagos,Science,Active,2024-02-17
+79,STU00079,Zainab Ogunleye,Male,21,Port Harcourt,Business,Active,2024-02-01
+80,STU00080,Amaka Adewale,Female,25,Port Harcourt,Technology,Active,2024-07-13
+81,STU00081,Ifeoma Nwosu,Male,25,Ibadan,Arts,Withdrawn,2024-11-25
+82,STU00082,Zainab Eze,Female,27,Lagos,Arts,Active,2023-10-28
+83,STU00083,Zainab Okeke,Male,24,Port Harcourt,Technology,Active,2024-12-28
+84,STU00084,Yusuf Eze,Male,25,Ibadan,Science,Active,2024-02-21
+85,STU00085,Uche Eze,Male,22,Enugu,Business,Withdrawn,2025-01-05
+86,STU00086,Kemi Nwosu,Female,26,Ibadan,Business,Active,2023-10-13
+87,STU00087,Tunde Ogunleye,Female,26,Abuja,Business,Active,2023-09-19
+88,STU00088,Seyi Balogun,Male,24,Ibadan,Arts,Active,2024-08-22
+89,STU00089,Femi Eze,Female,26,Abuja,Science,Active,2023-09-25
+90,STU00090,Kemi Abdullahi,Female,16,Enugu,Arts,Active,2024-05-15
+91,STU00091,Bisi Nwosu,Male,27,Ibadan,Science,Active,2024-08-01
+92,STU00092,Uche Ibrahim,Male,27,Enugu,Business,Active,2024-01-28
+93,STU00093,Fatima Adewale,Male,27,Enugu,Science,Active,2023-12-03
+94,STU00094,Amaka Eze,Female,26,Port Harcourt,Science,Active,2025-01-12
+95,STU00095,Uche Balogun,Female,23,Lagos,Arts,Active,2025-01-11
+96,STU00096,Chinedu Ibrahim,Female,27,Abuja,Science,Active,2024-05-06
+97,STU00097,Chinedu Okafor,Female,18,Port Harcourt,Business,Active,2023-09-09
+98,STU00098,Ifeoma Ibrahim,Female,21,Enugu,Arts,Active,2024-12-23
+99,STU00099,Halima Adewale,Female,27,Abuja,Science,Graduated,2023-12-27
+100,STU00100,Ngozi Okeke,Male,25,Abuja,Arts,Active,2024-06-22
+101,STU00101,Ifeoma Adewale,Female,20,Lagos,Technology,Active,2023-11-17
+102,STU00102,Chinedu Okeke,Female,26,Port Harcourt,Business,Active,2024-09-26
+103,STU00103,Kunle Ogunleye,Male,24,Abuja,Technology,Active,2024-10-12
+104,STU00104,Bola Balogun,Female,23,Abuja,Arts,Graduated,2023-10-21
+105,STU00105,Bisi Okeke,Male,21,Lagos,Technology,Active,2023-09-18
+106,STU00106,Tunde Okafor,Female,19,Port Harcourt,Business,Active,2023-10-03
+107,STU00107,Bisi Ibrahim,Female,16,Enugu,Business,Active,2023-10-26
+108,STU00108,Ifeoma Aliyu,Female,18,Enugu,Business,Active,2024-01-30
+109,STU00109,Ibrahim Okafor,Female,17,Port Harcourt,Science,Active,2024-11-05
+110,STU00110,Tunde Nwosu,Female,20,Port Harcourt,Arts,Active,2024-04-03
+111,STU00111,Uche Adewale,Female,20,Port Harcourt,Business,Active,2023-12-31
+112,STU00112,Ngozi Adewale,Male,20,Abuja,Science,Active,2024-12-09
+113,STU00113,Ifeoma Eze,Female,17,Ibadan,Science,Graduated,2023-09-24
+114,STU00114,Chinedu Okafor,Male,18,Enugu,Science,Active,2023-09-16
+115,STU00115,Bola Adewale,Female,23,Abuja,Technology,Active,2024-06-22
+116,STU00116,Tunde Abdullahi,Male,24,Port Harcourt,Arts,Active,2023-11-21
+117,STU00117,Tunde Adewale,Female,27,Port Harcourt,Arts,Withdrawn,2024-04-15
+118,STU00118,Chinedu Ibrahim,Male,26,Lagos,Arts,Active,2024-02-07
+119,STU00119,Tunde Adewale,Male,21,Ibadan,Science,Active,2024-02-06
+120,STU00120,Femi Ibrahim,Female,16,Ibadan,Arts,Active,2023-11-22
+121,STU00121,Ngozi Eze,Male,20,Lagos,Business,Active,2024-11-19
+122,STU00122,Bisi Balogun,Male,25,Lagos,Business,Withdrawn,2023-11-26
+123,STU00123,Tunde Okafor,Male,16,Port Harcourt,Business,Active,2025-01-09
+124,STU00124,Hassan Abdullahi,Female,27,Port Harcourt,Arts,Active,2024-05-26
+125,STU00125,Femi Okafor,Female,23,Lagos,Arts,Active,2024-01-26
+126,STU00126,Ibrahim Okafor,Female,23,Lagos,Technology,Active,2023-12-25
+127,STU00127,Zainab Aliyu,Female,23,Port Harcourt,Arts,Active,2024-03-17
+128,STU00128,Bisi Okeke,Female,25,Ibadan,Business,Active,2025-01-04
+129,STU00129,Kunle Okafor,Female,26,Abuja,Business,Active,2024-05-18
+130,STU00130,Bisi Abdullahi,Male,21,Lagos,Science,Withdrawn,2024-08-07
+131,STU00131,Tunde Balogun,Male,18,Enugu,Technology,Active,2024-11-03
+132,STU00132,Ngozi Nwosu,Male,25,Ibadan,Business,Active,2024-11-13
+133,STU00133,Chinedu Eze,Male,25,Port Harcourt,Business,Active,2024-09-26
+134,STU00134,Bisi Ogunleye,Male,27,Enugu,Science,Active,2024-10-04
+135,STU00135,Amaka Eze,Female,16,Abuja,Business,Active,2025-01-02
+136,STU00136,Kunle Abdullahi,Male,21,Ibadan,Arts,Active,2024-02-07
+137,STU00137,Seyi Nwosu,Female,23,Port Harcourt,Business,Active,2024-12-11
+138,STU00138,Ngozi Ibrahim,Female,21,Ibadan,Science,Active,2023-11-05
+139,STU00139,Ada Ibrahim,Female,28,Ibadan,Science,Active,2023-12-31
+140,STU00140,Hassan Abdullahi,Female,19,Port Harcourt,Science,Active,2023-12-11
+141,STU00141,Chinedu Nwosu,Female,19,Lagos,Business,Graduated,2023-09-23
+142,STU00142,Kemi Aliyu,Male,22,Enugu,Science,Active,2023-10-26
+143,STU00143,Ngozi Eze,Female,27,Ibadan,Technology,Withdrawn,2024-11-24
+144,STU00144,Seyi Ogunleye,Male,16,Port Harcourt,Science,Active,2023-11-08
+145,STU00145,Amaka Okafor,Male,26,Ibadan,Business,Active,2024-07-05
+146,STU00146,Chinedu Adewale,Female,18,Lagos,Business,Active,2024-10-30
+147,STU00147,Femi Adewale,Male,20,Enugu,Arts,Active,2024-03-21
+148,STU00148,Ada Adewale,Male,28,Port Harcourt,Technology,Active,2023-10-31
+149,STU00149,Seyi Adewale,Female,27,Ibadan,Business,Active,2023-11-29
+150,STU00150,Ibrahim Adewale,Male,25,Lagos,Technology,Active,2024-10-30
+151,STU00151,Uche Okeke,Male,19,Abuja,Science,Graduated,2024-01-01
+152,STU00152,Chinedu Abdullahi,Female,26,Abuja,Business,Active,2024-05-16
+153,STU00153,Seyi Okeke,Male,21,Abuja,Science,Graduated,2023-11-05
+154,STU00154,Chinedu Nwosu,Male,28,Lagos,Business,Active,2023-11-21
+155,STU00155,Ibrahim Adewale,Male,16,Abuja,Technology,Active,2023-10-30
+156,STU00156,Kunle Aliyu,Female,22,Enugu,Business,Active,2024-03-19
+157,STU00157,Yusuf Ogunleye,Female,26,Enugu,Business,Active,2024-09-05
+158,STU00158,Yusuf Ogunleye,Male,20,Port Harcourt,Science,Active,2023-09-26
+159,STU00159,Emeka Aliyu,Female,25,Ibadan,Science,Graduated,2024-10-01
+160,STU00160,Uche Nwosu,Female,24,Ibadan,Technology,Active,2023-09-02
+161,STU00161,Ifeoma Okafor,Female,21,Ibadan,Science,Active,2023-11-04
+162,STU00162,Bola Ibrahim,Female,27,Ibadan,Arts,Active,2024-02-07
+163,STU00163,Ngozi Aliyu,Male,23,Lagos,Technology,Active,2024-04-24
+164,STU00164,Hassan Balogun,Female,24,Enugu,Science,Active,2024-10-28
+165,STU00165,Tunde Abdullahi,Male,25,Abuja,Business,Active,2025-01-08
+166,STU00166,Ibrahim Ibrahim,Female,28,Ibadan,Arts,Active,2024-03-02
+167,STU00167,Ifeoma Okeke,Female,25,Port Harcourt,Technology,Active,2024-05-12
+168,STU00168,Ibrahim Aliyu,Female,20,Ibadan,Business,Active,2024-03-23
+169,STU00169,Yusuf Okafor,Female,24,Lagos,Arts,Active,2024-07-24
+170,STU00170,Ifeoma Ibrahim,Male,18,Lagos,Technology,Active,2024-09-24
+171,STU00171,Kunle Aliyu,Female,17,Enugu,Science,Active,2024-01-16
+172,STU00172,Tunde Aliyu,Male,27,Ibadan,Business,Active,2023-12-11
+173,STU00173,Bisi Ogunleye,Male,23,Ibadan,Arts,Active,2024-01-06
+174,STU00174,Femi Ogunleye,Male,21,Port Harcourt,Science,Active,2024-08-08
+175,STU00175,Femi Abdullahi,Male,23,Abuja,Technology,Active,2024-04-09
+176,STU00176,Ngozi Ibrahim,Male,23,Ibadan,Arts,Active,2024-05-02
+177,STU00177,Yusuf Adewale,Female,27,Enugu,Technology,Withdrawn,2024-12-05
+178,STU00178,Ada Eze,Male,25,Abuja,Business,Active,2024-09-16
+179,STU00179,Emeka Adewale,Male,24,Ibadan,Science,Active,2024-01-23
+180,STU00180,Seyi Nwosu,Female,18,Ibadan,Technology,Active,2024-10-13
+181,STU00181,Seyi Okafor,Female,20,Port Harcourt,Technology,Active,2024-10-03
+182,STU00182,Emeka Eze,Male,17,Lagos,Technology,Active,2024-03-14
+183,STU00183,Kunle Balogun,Female,21,Port Harcourt,Technology,Withdrawn,2024-07-06
+184,STU00184,Zainab Okafor,Male,17,Port Harcourt,Science,Active,2024-09-30
+185,STU00185,Kemi Aliyu,Female,17,Ibadan,Science,Active,2024-10-21
+186,STU00186,Uche Okeke,Female,22,Abuja,Arts,Withdrawn,2024-08-09
+187,STU00187,Ada Ogunleye,Female,22,Lagos,Arts,Withdrawn,2023-10-18
+188,STU00188,Ngozi Ibrahim,Female,21,Lagos,Science,Active,2024-03-31
+189,STU00189,Bisi Ibrahim,Female,26,Ibadan,Technology,Active,2024-10-21
+190,STU00190,Seyi Ibrahim,Female,25,Ibadan,Business,Active,2024-10-05
+191,STU00191,Tunde Balogun,Male,27,Enugu,Science,Active,2023-10-19
+192,STU00192,Tunde Okafor,Male,16,Abuja,Business,Active,2023-09-01
+193,STU00193,Chinedu Okafor,Female,24,Ibadan,Science,Active,2024-10-16
+194,STU00194,Chinedu Abdullahi,Female,26,Port Harcourt,Technology,Active,2024-05-27
+195,STU00195,Amaka Ibrahim,Male,25,Port Harcourt,Arts,Active,2024-01-07
+196,STU00196,Uche Eze,Male,22,Abuja,Science,Active,2024-03-02
+197,STU00197,Zainab Eze,Male,17,Ibadan,Science,Active,2023-10-13
+198,STU00198,Ada Abdullahi,Female,21,Ibadan,Science,Active,2025-01-08
+199,STU00199,Ibrahim Nwosu,Male,21,Lagos,Technology,Active,2024-11-11
+200,STU00200,Bola Balogun,Male,18,Port Harcourt,Science,Active,2024-07-25
+201,STU00201,Ada Okeke,Male,23,Abuja,Arts,Active,2024-10-19
+202,STU00202,Uche Okafor,Male,23,Abuja,Science,Active,2024-05-01
+203,STU00203,Tunde Eze,Female,26,Abuja,Business,Active,2024-06-07
+204,STU00204,Fatima Okeke,Female,20,Port Harcourt,Arts,Active,2024-06-09
+205,STU00205,Seyi Okafor,Female,18,Port Harcourt,Arts,Active,2024-11-21
+206,STU00206,Yusuf Abdullahi,Female,22,Enugu,Technology,Active,2024-04-26
+207,STU00207,Ngozi Adewale,Female,23,Port Harcourt,Arts,Active,2023-12-07
+208,STU00208,Ifeoma Okafor,Female,18,Lagos,Science,Active,2024-03-30
+209,STU00209,Emeka Abdullahi,Female,20,Abuja,Science,Active,2024-02-28
+210,STU00210,Ngozi Adewale,Male,23,Port Harcourt,Technology,Graduated,2023-12-12
+211,STU00211,Emeka Okafor,Male,17,Lagos,Arts,Active,2023-10-28
+212,STU00212,Ibrahim Abdullahi,Male,25,Lagos,Business,Withdrawn,2024-10-14
+213,STU00213,Amaka Okafor,Female,21,Lagos,Technology,Active,2024-02-09
+214,STU00214,Kunle Abdullahi,Male,18,Enugu,Business,Active,2025-01-02
+215,STU00215,Tunde Ogunleye,Male,20,Enugu,Business,Active,2024-03-17
+216,STU00216,Emeka Ibrahim,Female,18,Enugu,Technology,Active,2023-10-22
+217,STU00217,Hassan Ibrahim,Male,21,Port Harcourt,Arts,Graduated,2024-04-03
+218,STU00218,Yusuf Ogunleye,Male,21,Ibadan,Business,Active,2024-02-12
+219,STU00219,Seyi Nwosu,Female,24,Abuja,Science,Active,2024-06-04
+220,STU00220,Chinedu Ibrahim,Male,17,Abuja,Arts,Active,2023-11-23
+221,STU00221,Ifeoma Adewale,Male,23,Ibadan,Science,Active,2024-09-12
+222,STU00222,Halima Ogunleye,Female,23,Lagos,Science,Graduated,2024-07-31
+223,STU00223,Yusuf Ibrahim,Female,28,Enugu,Science,Active,2024-06-16
+224,STU00224,Kunle Aliyu,Male,23,Lagos,Arts,Active,2023-09-14
+225,STU00225,Kemi Nwosu,Female,22,Port Harcourt,Arts,Active,2023-09-03
+226,STU00226,Ifeoma Abdullahi,Male,20,Enugu,Science,Active,2024-06-09
+227,STU00227,Amaka Eze,Female,22,Abuja,Technology,Withdrawn,2024-05-26
+228,STU00228,Bisi Abdullahi,Male,18,Enugu,Technology,Active,2024-06-24
+229,STU00229,Fatima Balogun,Female,26,Port Harcourt,Business,Withdrawn,2024-04-28
+230,STU00230,Femi Aliyu,Male,21,Enugu,Business,Active,2024-03-03
+231,STU00231,Ifeoma Eze,Female,26,Lagos,Science,Active,2024-01-21
+232,STU00232,Chinedu Okafor,Male,22,Port Harcourt,Arts,Active,2024-04-19
+233,STU00233,Zainab Aliyu,Female,20,Ibadan,Science,Active,2024-07-06
+234,STU00234,Halima Okeke,Male,18,Port Harcourt,Science,Active,2023-11-09
+235,STU00235,Ibrahim Okafor,Male,28,Lagos,Technology,Withdrawn,2024-03-21
+236,STU00236,Kemi Okafor,Male,24,Enugu,Arts,Active,2024-11-09
+237,STU00237,Fatima Nwosu,Female,16,Abuja,Technology,Graduated,2024-05-25
+238,STU00238,Emeka Okafor,Female,25,Port Harcourt,Technology,Active,2024-01-29
+239,STU00239,Ngozi Ogunleye,Male,26,Enugu,Science,Active,2023-10-29
+240,STU00240,Kunle Balogun,Male,22,Lagos,Business,Active,2024-12-01
+241,STU00241,Bisi Nwosu,Male,16,Lagos,Science,Active,2024-12-28
+242,STU00242,Uche Adewale,Female,28,Lagos,Technology,Active,2023-10-18
+243,STU00243,Uche Abdullahi,Female,28,Ibadan,Technology,Active,2024-10-26
+244,STU00244,Kunle Eze,Female,23,Abuja,Technology,Withdrawn,2024-05-29
+245,STU00245,Amaka Eze,Male,22,Port Harcourt,Business,Active,2024-04-16
+246,STU00246,Ibrahim Ibrahim,Female,17,Ibadan,Arts,Active,2023-10-09
+247,STU00247,Ibrahim Ogunleye,Male,23,Lagos,Science,Active,2023-09-18
+248,STU00248,Tunde Ogunleye,Male,18,Abuja,Technology,Withdrawn,2024-05-15
+249,STU00249,Ada Adewale,Male,16,Abuja,Science,Active,2023-11-16
+250,STU00250,Fatima Okeke,Female,27,Abuja,Arts,Active,2024-05-26
+251,STU00251,Uche Abdullahi,Male,24,Ibadan,Technology,Active,2024-11-06
+252,STU00252,Fatima Okafor,Female,18,Port Harcourt,Technology,Active,2024-04-06
+253,STU00253,Ngozi Eze,Female,23,Port Harcourt,Science,Active,2023-12-01
+254,STU00254,Ibrahim Aliyu,Female,21,Enugu,Arts,Active,2023-12-24
+255,STU00255,Femi Ogunleye,Male,18,Enugu,Business,Active,2023-10-24
+256,STU00256,Ada Okeke,Male,21,Abuja,Business,Active,2025-01-10
+257,STU00257,Kunle Nwosu,Male,16,Ibadan,Science,Active,2024-06-23
+258,STU00258,Zainab Okafor,Male,28,Lagos,Technology,Active,2024-04-22
+259,STU00259,Femi Okafor,Male,26,Ibadan,Arts,Active,2024-07-21
+260,STU00260,Bola Aliyu,Female,27,Ibadan,Science,Active,2024-07-12
+261,STU00261,Bisi Aliyu,Male,28,Ibadan,Business,Active,2024-03-04
+262,STU00262,Seyi Okeke,Female,25,Port Harcourt,Science,Active,2024-04-17
+263,STU00263,Ngozi Balogun,Female,18,Abuja,Arts,Active,2024-07-10
+264,STU00264,Femi Adewale,Male,17,Lagos,Science,Active,2024-12-22
+265,STU00265,Seyi Adewale,Female,22,Lagos,Arts,Active,2024-11-15
+266,STU00266,Yusuf Balogun,Male,20,Ibadan,Science,Active,2024-04-27
+267,STU00267,Kemi Ibrahim,Female,17,Ibadan,Arts,Active,2024-06-02
+268,STU00268,Amaka Nwosu,Female,26,Port Harcourt,Technology,Active,2024-09-08
+269,STU00269,Amaka Abdullahi,Female,19,Abuja,Science,Active,2024-02-28
+270,STU00270,Ngozi Ibrahim,Male,19,Enugu,Science,Active,2024-09-10
+271,STU00271,Seyi Balogun,Female,21,Ibadan,Business,Active,2024-01-30
+272,STU00272,Uche Eze,Female,28,Abuja,Arts,Active,2024-05-06
+273,STU00273,Zainab Ogunleye,Female,23,Port Harcourt,Technology,Active,2024-11-18
+274,STU00274,Seyi Nwosu,Male,17,Ibadan,Business,Active,2023-09-08
+275,STU00275,Bola Nwosu,Female,23,Ibadan,Technology,Active,2024-06-03
+276,STU00276,Femi Adewale,Female,26,Lagos,Technology,Active,2024-10-28
+277,STU00277,Fatima Abdullahi,Female,20,Lagos,Science,Active,2024-03-19
+278,STU00278,Zainab Ogunleye,Female,20,Enugu,Science,Active,2024-06-05
+279,STU00279,Kemi Balogun,Male,16,Ibadan,Business,Active,2024-12-18
+280,STU00280,Ada Aliyu,Male,18,Ibadan,Technology,Active,2023-11-27
+281,STU00281,Kunle Ogunleye,Male,17,Abuja,Technology,Active,2024-08-04
+282,STU00282,Halima Adewale,Female,28,Port Harcourt,Business,Active,2024-01-11
+283,STU00283,Emeka Adewale,Male,26,Ibadan,Business,Active,2024-09-20
+284,STU00284,Yusuf Adewale,Male,16,Port Harcourt,Technology,Active,2024-06-12
+285,STU00285,Kemi Adewale,Male,22,Ibadan,Science,Active,2024-10-09
+286,STU00286,Ngozi Eze,Female,20,Abuja,Science,Active,2023-12-04
+287,STU00287,Amaka Nwosu,Male,27,Port Harcourt,Arts,Withdrawn,2024-07-18
+288,STU00288,Ibrahim Nwosu,Male,21,Abuja,Science,Active,2024-12-05
+289,STU00289,Chinedu Eze,Male,17,Port Harcourt,Science,Active,2024-04-22
+290,STU00290,Amaka Nwosu,Female,19,Lagos,Technology,Active,2024-10-03
+291,STU00291,Zainab Adewale,Male,19,Lagos,Science,Graduated,2024-01-06
+292,STU00292,Uche Nwosu,Male,18,Port Harcourt,Business,Active,2024-10-28
+293,STU00293,Chinedu Balogun,Male,24,Port Harcourt,Science,Graduated,2024-09-26
+294,STU00294,Zainab Abdullahi,Female,27,Lagos,Science,Active,2023-12-23
+295,STU00295,Uche Ibrahim,Female,24,Port Harcourt,Science,Active,2024-09-14
+296,STU00296,Ibrahim Ogunleye,Female,25,Enugu,Technology,Active,2024-04-08
+297,STU00297,Halima Eze,Female,26,Lagos,Science,Active,2024-09-09
+298,STU00298,Halima Adewale,Female,22,Ibadan,Business,Active,2024-05-10
+299,STU00299,Yusuf Eze,Male,27,Ibadan,Arts,Active,2024-01-02
+300,STU00300,Tunde Okeke,Male,18,Abuja,Technology,Active,2024-10-02
+301,STU00301,Yusuf Ogunleye,Female,28,Abuja,Arts,Active,2024-02-24
+302,STU00302,Chinedu Ogunleye,Female,17,Port Harcourt,Technology,Active,2024-03-25
+303,STU00303,Uche Eze,Male,20,Ibadan,Technology,Active,2025-01-02
+304,STU00304,Kemi Eze,Female,20,Abuja,Arts,Active,2024-06-30
+305,STU00305,Kunle Okafor,Female,18,Enugu,Business,Active,2024-08-21
+306,STU00306,Bola Okafor,Female,20,Enugu,Science,Active,2024-11-06
+307,STU00307,Amaka Ogunleye,Male,16,Abuja,Science,Active,2024-09-09
+308,STU00308,Kemi Eze,Male,27,Abuja,Business,Active,2023-12-17
+309,STU00309,Bisi Adewale,Male,18,Port Harcourt,Technology,Active,2023-09-14
+310,STU00310,Fatima Aliyu,Female,25,Enugu,Business,Active,2024-05-23
+311,STU00311,Chinedu Aliyu,Female,18,Lagos,Technology,Active,2024-11-18
+312,STU00312,Halima Okeke,Female,17,Abuja,Technology,Graduated,2024-12-30
+313,STU00313,Yusuf Ibrahim,Male,18,Abuja,Science,Active,2023-12-15
+314,STU00314,Seyi Okafor,Female,28,Lagos,Science,Active,2023-10-08
+315,STU00315,Femi Okeke,Female,26,Lagos,Technology,Active,2024-07-12
+316,STU00316,Amaka Okeke,Male,25,Port Harcourt,Science,Active,2024-04-11
+317,STU00317,Chinedu Balogun,Female,26,Ibadan,Science,Active,2024-01-09
+318,STU00318,Bisi Abdullahi,Male,20,Enugu,Technology,Active,2024-08-09
+319,STU00319,Ifeoma Eze,Female,19,Ibadan,Arts,Graduated,2023-12-18
+320,STU00320,Fatima Adewale,Male,23,Abuja,Business,Active,2024-01-23
+321,STU00321,Amaka Aliyu,Female,24,Enugu,Arts,Active,2023-11-07
+322,STU00322,Hassan Aliyu,Male,16,Ibadan,Business,Active,2024-04-11
+323,STU00323,Halima Adewale,Female,21,Enugu,Science,Active,2024-09-06
+324,STU00324,Bola Okeke,Female,25,Enugu,Business,Active,2024-04-24
+325,STU00325,Femi Ogunleye,Male,22,Enugu,Arts,Active,2024-05-22
+326,STU00326,Fatima Okafor,Female,22,Ibadan,Technology,Active,2024-04-28
+327,STU00327,Hassan Nwosu,Male,28,Port Harcourt,Science,Active,2024-04-13
+328,STU00328,Fatima Okafor,Male,16,Ibadan,Arts,Active,2024-04-03
+329,STU00329,Femi Okafor,Female,23,Enugu,Technology,Active,2023-11-17
+330,STU00330,Amaka Aliyu,Female,20,Abuja,Business,Active,2024-07-17
+331,STU00331,Ibrahim Adewale,Female,27,Enugu,Arts,Active,2024-05-08
+332,STU00332,Seyi Ogunleye,Male,18,Ibadan,Science,Active,2024-01-22
+333,STU00333,Zainab Okeke,Male,28,Lagos,Business,Active,2025-01-08
+334,STU00334,Femi Abdullahi,Female,28,Abuja,Business,Active,2023-12-11
+335,STU00335,Kemi Ibrahim,Male,21,Abuja,Technology,Graduated,2025-01-05
+336,STU00336,Hassan Eze,Male,19,Lagos,Business,Active,2024-02-08
+337,STU00337,Ibrahim Okeke,Male,24,Port Harcourt,Arts,Active,2024-03-23
+338,STU00338,Amaka Ibrahim,Male,17,Port Harcourt,Technology,Active,2023-12-04
+339,STU00339,Chinedu Adewale,Female,25,Enugu,Science,Active,2024-06-03
+340,STU00340,Fatima Balogun,Female,24,Enugu,Science,Active,2024-01-16
+341,STU00341,Kunle Okeke,Male,16,Lagos,Science,Active,2024-10-29
+342,STU00342,Kemi Nwosu,Male,21,Abuja,Technology,Active,2023-10-06
+343,STU00343,Fatima Okafor,Male,18,Port Harcourt,Business,Active,2024-11-25
+344,STU00344,Ifeoma Adewale,Male,24,Lagos,Business,Graduated,2024-08-28
+345,STU00345,Ifeoma Nwosu,Male,19,Enugu,Business,Active,2024-04-26
+346,STU00346,Femi Okafor,Female,20,Port Harcourt,Science,Active,2024-08-21
+347,STU00347,Uche Aliyu,Female,23,Ibadan,Technology,Active,2024-09-23
+348,STU00348,Ada Balogun,Male,22,Ibadan,Science,Active,2024-06-28
+349,STU00349,Ifeoma Adewale,Male,21,Lagos,Science,Active,2024-03-25
+350,STU00350,Hassan Ogunleye,Female,18,Ibadan,Science,Graduated,2024-12-08
+351,STU00351,Uche Ogunleye,Male,16,Enugu,Technology,Graduated,2024-09-16
+352,STU00352,Kemi Ogunleye,Female,23,Ibadan,Technology,Active,2023-10-10
+353,STU00353,Kunle Aliyu,Female,21,Ibadan,Science,Active,2024-06-12
+354,STU00354,Femi Okafor,Male,25,Lagos,Business,Active,2024-10-29
+355,STU00355,Uche Ibrahim,Male,28,Lagos,Business,Active,2024-09-01
+356,STU00356,Seyi Adewale,Male,22,Port Harcourt,Arts,Active,2024-12-15
+357,STU00357,Kunle Abdullahi,Male,20,Lagos,Science,Active,2024-10-30
+358,STU00358,Bola Ogunleye,Female,19,Lagos,Technology,Active,2024-08-12
+359,STU00359,Bola Okafor,Male,24,Enugu,Science,Active,2024-02-17
+360,STU00360,Bisi Eze,Female,19,Port Harcourt,Technology,Active,2024-02-15
+361,STU00361,Ngozi Abdullahi,Female,21,Enugu,Arts,Active,2024-12-20
+362,STU00362,Seyi Abdullahi,Male,22,Abuja,Science,Active,2023-11-10
+363,STU00363,Fatima Okafor,Male,19,Port Harcourt,Business,Active,2023-11-09
+364,STU00364,Uche Okeke,Female,19,Port Harcourt,Arts,Active,2023-09-17
+365,STU00365,Ngozi Aliyu,Male,17,Port Harcourt,Science,Active,2023-09-07
+366,STU00366,Ngozi Ibrahim,Male,26,Lagos,Business,Active,2024-03-07
+367,STU00367,Fatima Okafor,Male,22,Ibadan,Business,Active,2024-02-20
+368,STU00368,Chinedu Eze,Male,28,Abuja,Arts,Active,2023-09-12
+369,STU00369,Kunle Adewale,Male,26,Port Harcourt,Technology,Withdrawn,2024-07-13
+370,STU00370,Femi Okafor,Female,21,Enugu,Science,Active,2024-05-31
+371,STU00371,Chinedu Ogunleye,Female,16,Lagos,Technology,Active,2024-04-14
+372,STU00372,Ada Nwosu,Female,28,Abuja,Science,Active,2024-04-25
+373,STU00373,Femi Ogunleye,Male,19,Ibadan,Science,Active,2024-05-10
+374,STU00374,Ada Ogunleye,Male,22,Enugu,Science,Active,2024-12-29
+375,STU00375,Femi Abdullahi,Female,21,Lagos,Technology,Active,2024-01-18
+376,STU00376,Ngozi Okeke,Male,28,Abuja,Science,Active,2023-12-03
+377,STU00377,Amaka Ibrahim,Male,18,Ibadan,Science,Active,2024-08-06
+378,STU00378,Seyi Adewale,Male,20,Port Harcourt,Arts,Active,2024-02-22
+379,STU00379,Emeka Ibrahim,Female,27,Lagos,Science,Graduated,2024-06-12
+380,STU00380,Amaka Ibrahim,Male,16,Port Harcourt,Science,Active,2024-05-05
+381,STU00381,Emeka Eze,Female,17,Abuja,Technology,Active,2024-10-08
+382,STU00382,Ibrahim Eze,Female,25,Ibadan,Science,Active,2025-01-09
+383,STU00383,Fatima Okeke,Male,22,Ibadan,Arts,Active,2023-11-28
+384,STU00384,Chinedu Ogunleye,Male,19,Abuja,Science,Active,2023-09-20
+385,STU00385,Ngozi Adewale,Male,16,Abuja,Science,Active,2024-01-18
+386,STU00386,Amaka Ibrahim,Male,20,Abuja,Science,Active,2024-02-11
+387,STU00387,Kemi Adewale,Female,25,Port Harcourt,Technology,Active,2025-01-08
+388,STU00388,Bisi Okeke,Male,20,Lagos,Arts,Active,2024-09-21
+389,STU00389,Bola Abdullahi,Female,21,Lagos,Technology,Active,2024-09-18
+390,STU00390,Chinedu Ogunleye,Female,17,Enugu,Arts,Active,2025-01-10
+391,STU00391,Tunde Aliyu,Female,16,Ibadan,Arts,Active,2024-09-20
+392,STU00392,Uche Abdullahi,Female,17,Ibadan,Business,Active,2024-01-16
+393,STU00393,Emeka Nwosu,Female,19,Enugu,Business,Active,2024-03-15
+394,STU00394,Ibrahim Adewale,Male,27,Enugu,Science,Active,2024-03-31
+395,STU00395,Chinedu Nwosu,Female,19,Abuja,Science,Active,2024-05-09
+396,STU00396,Zainab Okeke,Male,21,Port Harcourt,Science,Withdrawn,2024-10-16
+397,STU00397,Ada Eze,Female,28,Port Harcourt,Science,Active,2024-10-24
+398,STU00398,Hassan Balogun,Female,26,Abuja,Science,Graduated,2024-06-19
+399,STU00399,Kunle Balogun,Female,23,Abuja,Science,Active,2024-08-26
+400,STU00400,Ibrahim Abdullahi,Female,16,Port Harcourt,Science,Active,2024-05-14
+401,STU00401,Seyi Balogun,Female,28,Abuja,Science,Active,2024-11-21
+402,STU00402,Fatima Okeke,Female,25,Port Harcourt,Science,Active,2024-04-09
+403,STU00403,Femi Ogunleye,Male,21,Abuja,Business,Graduated,2024-11-10
+404,STU00404,Kunle Okafor,Male,17,Port Harcourt,Technology,Active,2024-12-08
+405,STU00405,Ngozi Ibrahim,Male,21,Ibadan,Science,Active,2024-03-27
+406,STU00406,Ifeoma Adewale,Female,25,Ibadan,Science,Active,2023-10-04
+407,STU00407,Fatima Ibrahim,Male,24,Port Harcourt,Technology,Active,2023-10-18
+408,STU00408,Amaka Abdullahi,Female,17,Enugu,Business,Active,2024-02-08
+409,STU00409,Bola Adewale,Male,16,Port Harcourt,Science,Active,2024-03-03
+410,STU00410,Ibrahim Balogun,Male,19,Abuja,Business,Active,2024-07-10
+411,STU00411,Emeka Okeke,Male,26,Lagos,Business,Withdrawn,2024-03-08
+412,STU00412,Tunde Okeke,Female,27,Enugu,Science,Active,2024-10-01
+413,STU00413,Halima Aliyu,Male,28,Enugu,Science,Active,2024-04-17
+414,STU00414,Ada Balogun,Male,25,Lagos,Arts,Active,2024-05-11
+415,STU00415,Hassan Aliyu,Male,23,Port Harcourt,Technology,Active,2024-09-12
+416,STU00416,Ada Okafor,Female,23,Ibadan,Technology,Active,2023-12-18
+417,STU00417,Bola Nwosu,Female,18,Enugu,Arts,Active,2024-02-17
+418,STU00418,Emeka Okafor,Female,27,Ibadan,Science,Active,2024-09-17
+419,STU00419,Ibrahim Ogunleye,Female,25,Port Harcourt,Science,Active,2024-07-02
+420,STU00420,Emeka Okafor,Female,25,Ibadan,Science,Active,2023-09-22
+421,STU00421,Halima Ogunleye,Female,25,Abuja,Business,Active,2024-04-23
+422,STU00422,Chinedu Ibrahim,Male,22,Port Harcourt,Business,Active,2024-04-03
+423,STU00423,Zainab Ogunleye,Male,17,Abuja,Science,Active,2024-03-11
+424,STU00424,Fatima Adewale,Female,18,Lagos,Business,Graduated,2024-09-17
+425,STU00425,Yusuf Okafor,Male,16,Lagos,Science,Active,2024-03-20
+426,STU00426,Seyi Ogunleye,Female,18,Lagos,Business,Active,2023-12-09
+427,STU00427,Yusuf Okeke,Female,20,Abuja,Science,Active,2024-10-18
+428,STU00428,Chinedu Aliyu,Female,27,Enugu,Business,Active,2024-03-03
+429,STU00429,Ngozi Balogun,Male,16,Port Harcourt,Science,Active,2024-08-29
+430,STU00430,Ada Okafor,Male,27,Ibadan,Science,Active,2024-10-22
+431,STU00431,Ifeoma Okafor,Male,27,Ibadan,Business,Active,2023-12-27
+432,STU00432,Tunde Eze,Male,22,Lagos,Technology,Active,2024-05-08
+433,STU00433,Hassan Abdullahi,Male,16,Abuja,Technology,Active,2024-04-26
+434,STU00434,Kunle Aliyu,Male,19,Enugu,Business,Active,2024-03-28
+435,STU00435,Tunde Nwosu,Female,20,Ibadan,Science,Active,2024-01-31
+436,STU00436,Ada Balogun,Male,27,Abuja,Science,Active,2024-06-28
+437,STU00437,Halima Abdullahi,Female,19,Port Harcourt,Science,Active,2023-11-15
+438,STU00438,Tunde Eze,Female,28,Abuja,Arts,Active,2023-09-23
+439,STU00439,Yusuf Okeke,Female,25,Enugu,Science,Active,2024-02-27
+440,STU00440,Ibrahim Ogunleye,Male,19,Abuja,Science,Active,2023-12-04
+441,STU00441,Zainab Okeke,Female,26,Ibadan,Technology,Active,2024-09-11
+442,STU00442,Kemi Adewale,Male,23,Ibadan,Science,Graduated,2024-01-27
+443,STU00443,Uche Aliyu,Male,28,Port Harcourt,Business,Active,2024-03-27
+444,STU00444,Ngozi Balogun,Female,19,Enugu,Science,Graduated,2024-05-21
+445,STU00445,Bisi Balogun,Female,18,Ibadan,Science,Graduated,2024-09-17
+446,STU00446,Kunle Eze,Female,16,Lagos,Arts,Active,2024-08-11
+447,STU00447,Chinedu Abdullahi,Male,25,Enugu,Science,Active,2024-06-20
+448,STU00448,Ibrahim Ogunleye,Female,23,Lagos,Business,Active,2024-07-29
+449,STU00449,Seyi Ogunleye,Female,18,Lagos,Business,Active,2023-12-11
+450,STU00450,Yusuf Okeke,Female,16,Port Harcourt,Business,Active,2024-03-21
+451,STU00451,Ngozi Aliyu,Male,25,Lagos,Arts,Active,2024-07-17
+452,STU00452,Kunle Okeke,Female,23,Ibadan,Science,Active,2023-10-21
+453,STU00453,Halima Abdullahi,Male,24,Abuja,Business,Active,2023-10-16
+454,STU00454,Ada Eze,Male,26,Abuja,Business,Active,2024-06-23
+455,STU00455,Femi Nwosu,Male,27,Lagos,Business,Active,2024-08-27
+456,STU00456,Ngozi Okafor,Male,17,Abuja,Business,Graduated,2023-12-06
+457,STU00457,Seyi Okeke,Male,19,Enugu,Science,Active,2023-10-23
+458,STU00458,Ifeoma Ibrahim,Male,26,Enugu,Science,Active,2024-10-06
+459,STU00459,Kunle Ogunleye,Female,21,Lagos,Technology,Active,2023-09-26
+460,STU00460,Zainab Okeke,Male,23,Ibadan,Technology,Active,2023-12-15
+461,STU00461,Ibrahim Okafor,Male,24,Ibadan,Technology,Active,2024-12-19
+462,STU00462,Yusuf Okafor,Male,28,Ibadan,Business,Active,2024-12-12
+463,STU00463,Ifeoma Nwosu,Male,21,Enugu,Science,Active,2023-10-30
+464,STU00464,Ngozi Abdullahi,Female,17,Lagos,Business,Active,2023-12-23
+465,STU00465,Seyi Balogun,Female,23,Enugu,Arts,Graduated,2024-03-03
+466,STU00466,Amaka Balogun,Male,27,Lagos,Technology,Active,2024-11-25
+467,STU00467,Uche Aliyu,Male,24,Port Harcourt,Science,Graduated,2024-08-11
+468,STU00468,Kunle Okeke,Female,26,Lagos,Science,Active,2024-03-07
+469,STU00469,Ngozi Okeke,Female,21,Port Harcourt,Science,Active,2024-02-17
+470,STU00470,Ifeoma Ibrahim,Female,28,Port Harcourt,Science,Active,2023-11-26
+471,STU00471,Hassan Okeke,Female,22,Lagos,Technology,Active,2024-07-18
+472,STU00472,Uche Aliyu,Male,16,Abuja,Business,Active,2024-01-10
+473,STU00473,Yusuf Aliyu,Male,24,Lagos,Business,Active,2024-09-08
+474,STU00474,Ngozi Ibrahim,Female,16,Ibadan,Arts,Withdrawn,2023-10-20
+475,STU00475,Seyi Okafor,Male,23,Ibadan,Technology,Active,2024-09-10
+476,STU00476,Ibrahim Aliyu,Female,25,Enugu,Science,Graduated,2024-11-03
+477,STU00477,Seyi Okafor,Female,26,Abuja,Science,Active,2023-10-09
+478,STU00478,Zainab Nwosu,Male,20,Abuja,Business,Active,2023-11-22
+479,STU00479,Ifeoma Eze,Male,27,Ibadan,Science,Active,2024-07-23
+480,STU00480,Femi Ogunleye,Female,17,Abuja,Technology,Graduated,2024-03-22
+481,STU00481,Amaka Nwosu,Male,24,Port Harcourt,Arts,Active,2024-04-16
+482,STU00482,Fatima Balogun,Female,23,Enugu,Arts,Active,2023-12-26
+483,STU00483,Ngozi Abdullahi,Male,26,Port Harcourt,Arts,Active,2024-05-04
+484,STU00484,Fatima Nwosu,Female,18,Abuja,Technology,Graduated,2024-11-04
+485,STU00485,Seyi Abdullahi,Male,28,Abuja,Technology,Active,2023-12-24
+486,STU00486,Fatima Nwosu,Male,23,Abuja,Science,Active,2024-02-19
+487,STU00487,Halima Okafor,Male,22,Enugu,Arts,Active,2024-11-17
+488,STU00488,Ibrahim Nwosu,Female,22,Ibadan,Technology,Active,2023-12-14
+489,STU00489,Femi Eze,Male,25,Enugu,Technology,Active,2024-06-14
+490,STU00490,Yusuf Abdullahi,Female,25,Enugu,Arts,Active,2024-10-04
+491,STU00491,Chinedu Ogunleye,Female,21,Abuja,Arts,Active,2024-10-11
+492,STU00492,Kunle Ogunleye,Female,21,Port Harcourt,Science,Active,2024-06-09
+493,STU00493,Ngozi Abdullahi,Male,21,Enugu,Science,Active,2024-03-16
+494,STU00494,Hassan Abdullahi,Female,27,Ibadan,Business,Active,2023-10-06
+495,STU00495,Ngozi Aliyu,Male,21,Abuja,Business,Active,2024-03-18
+496,STU00496,Kemi Okeke,Female,22,Ibadan,Arts,Active,2024-10-13
+497,STU00497,Emeka Abdullahi,Male,27,Abuja,Business,Active,2023-11-16
+498,STU00498,Bisi Eze,Female,19,Ibadan,Science,Active,2024-08-01
+499,STU00499,Ibrahim Ogunleye,Female,20,Lagos,Technology,Active,2024-11-11
+500,STU00500,Ibrahim Balogun,Male,26,Port Harcourt,Business,Active,2023-09-17
+501,STU00501,Ifeoma Aliyu,Male,22,Lagos,Technology,Active,2024-03-12
+502,STU00502,Ada Nwosu,Male,27,Abuja,Science,Active,2023-12-24
+503,STU00503,Yusuf Ogunleye,Female,19,Abuja,Science,Active,2024-01-03
+504,STU00504,Halima Adewale,Female,22,Port Harcourt,Science,Active,2025-01-08
+505,STU00505,Uche Okeke,Male,26,Abuja,Business,Active,2024-02-25
+506,STU00506,Tunde Eze,Male,26,Abuja,Business,Active,2023-11-08
+507,STU00507,Ifeoma Okafor,Male,19,Lagos,Science,Active,2024-06-04
+508,STU00508,Hassan Nwosu,Male,18,Lagos,Arts,Active,2024-05-22
+509,STU00509,Halima Okafor,Female,26,Port Harcourt,Arts,Active,2023-11-27
+510,STU00510,Bola Eze,Female,18,Ibadan,Business,Active,2023-12-03
+511,STU00511,Kunle Adewale,Female,25,Port Harcourt,Science,Active,2024-10-23
+512,STU00512,Amaka Eze,Male,27,Port Harcourt,Arts,Active,2024-08-15
+513,STU00513,Amaka Aliyu,Male,27,Ibadan,Science,Active,2023-10-21
+514,STU00514,Hassan Ogunleye,Male,21,Lagos,Technology,Withdrawn,2024-08-03
+515,STU00515,Tunde Balogun,Female,26,Abuja,Science,Active,2024-11-17
+516,STU00516,Zainab Ibrahim,Male,24,Port Harcourt,Science,Active,2024-05-15
+517,STU00517,Bola Balogun,Male,17,Lagos,Business,Active,2024-07-15
+518,STU00518,Bisi Aliyu,Female,24,Ibadan,Technology,Active,2024-05-27
+519,STU00519,Uche Abdullahi,Male,16,Port Harcourt,Technology,Active,2024-09-04
+520,STU00520,Chinedu Okeke,Male,24,Enugu,Arts,Active,2024-02-24
+521,STU00521,Ngozi Ogunleye,Female,22,Ibadan,Business,Active,2023-10-01
+522,STU00522,Tunde Adewale,Male,20,Port Harcourt,Science,Active,2024-08-31
+523,STU00523,Ada Okafor,Female,27,Abuja,Science,Active,2024-08-12
+524,STU00524,Bola Okeke,Male,19,Ibadan,Business,Graduated,2024-06-25
+525,STU00525,Bisi Adewale,Male,24,Ibadan,Technology,Withdrawn,2023-09-28
+526,STU00526,Kunle Eze,Female,22,Abuja,Technology,Active,2023-12-19
+527,STU00527,Fatima Adewale,Male,21,Port Harcourt,Technology,Active,2024-04-19
+528,STU00528,Seyi Aliyu,Male,24,Port Harcourt,Business,Active,2024-01-14
+529,STU00529,Ibrahim Eze,Female,21,Port Harcourt,Science,Active,2024-04-07
+530,STU00530,Seyi Okeke,Male,19,Port Harcourt,Arts,Active,2023-10-03
+531,STU00531,Zainab Ibrahim,Female,21,Abuja,Science,Active,2024-10-12
+532,STU00532,Tunde Ogunleye,Female,24,Enugu,Arts,Active,2024-04-03
+533,STU00533,Halima Nwosu,Male,22,Abuja,Science,Active,2024-02-06
+534,STU00534,Yusuf Balogun,Male,21,Ibadan,Technology,Active,2024-06-05
+535,STU00535,Bisi Aliyu,Male,21,Lagos,Science,Active,2023-09-11
+536,STU00536,Ifeoma Adewale,Female,19,Lagos,Business,Active,2024-03-19
+537,STU00537,Fatima Balogun,Female,17,Abuja,Science,Active,2024-06-01
+538,STU00538,Ngozi Adewale,Female,16,Port Harcourt,Science,Active,2024-12-14
+539,STU00539,Ibrahim Balogun,Male,28,Port Harcourt,Arts,Withdrawn,2024-07-05
+540,STU00540,Femi Okafor,Female,28,Port Harcourt,Arts,Active,2023-12-12
+541,STU00541,Fatima Ibrahim,Female,28,Abuja,Technology,Active,2023-11-14
+542,STU00542,Emeka Aliyu,Female,28,Port Harcourt,Technology,Active,2023-09-29
+543,STU00543,Zainab Eze,Male,17,Port Harcourt,Arts,Active,2024-05-24
+544,STU00544,Ngozi Balogun,Male,19,Abuja,Science,Active,2024-11-01
+545,STU00545,Bisi Ogunleye,Male,16,Enugu,Arts,Active,2023-11-20
+546,STU00546,Ibrahim Okeke,Female,24,Port Harcourt,Business,Active,2024-06-21
+547,STU00547,Uche Okeke,Male,18,Enugu,Technology,Active,2024-06-08
+548,STU00548,Bisi Nwosu,Male,20,Ibadan,Science,Active,2023-10-13
+549,STU00549,Ibrahim Ogunleye,Male,18,Lagos,Science,Active,2024-10-12
+550,STU00550,Femi Nwosu,Female,20,Port Harcourt,Technology,Active,2024-10-04
+551,STU00551,Kunle Balogun,Female,26,Lagos,Technology,Active,2023-11-13
+552,STU00552,Ibrahim Ibrahim,Male,18,Port Harcourt,Science,Graduated,2023-09-06
+553,STU00553,Fatima Eze,Male,28,Enugu,Business,Active,2023-10-21
+554,STU00554,Kunle Okeke,Female,20,Enugu,Business,Active,2024-01-20
+555,STU00555,Tunde Nwosu,Female,24,Abuja,Technology,Active,2023-11-04
+556,STU00556,Amaka Abdullahi,Female,24,Ibadan,Arts,Active,2024-08-21
+557,STU00557,Ibrahim Aliyu,Male,19,Ibadan,Arts,Active,2023-10-20
+558,STU00558,Femi Adewale,Female,16,Enugu,Science,Active,2024-06-01
+559,STU00559,Zainab Eze,Male,26,Lagos,Business,Active,2024-02-02
+560,STU00560,Ada Nwosu,Male,24,Lagos,Technology,Active,2023-12-15
+561,STU00561,Zainab Abdullahi,Male,23,Port Harcourt,Arts,Active,2024-01-01
+562,STU00562,Seyi Eze,Male,23,Port Harcourt,Science,Active,2023-10-26
+563,STU00563,Tunde Adewale,Female,27,Port Harcourt,Arts,Active,2024-09-16
+564,STU00564,Ifeoma Eze,Male,28,Abuja,Science,Active,2023-10-16
+565,STU00565,Seyi Ibrahim,Female,25,Port Harcourt,Business,Active,2024-04-25
+566,STU00566,Amaka Balogun,Female,19,Enugu,Arts,Active,2024-11-03
+567,STU00567,Bola Eze,Female,16,Abuja,Science,Withdrawn,2024-01-05
+568,STU00568,Fatima Eze,Male,24,Enugu,Science,Active,2023-09-03
+569,STU00569,Ifeoma Ibrahim,Female,28,Ibadan,Business,Active,2024-09-17
+570,STU00570,Kemi Ogunleye,Female,21,Abuja,Technology,Active,2024-07-18
+571,STU00571,Kemi Abdullahi,Female,17,Enugu,Arts,Active,2024-07-21
+572,STU00572,Ifeoma Nwosu,Female,24,Lagos,Science,Active,2023-11-15
+573,STU00573,Kemi Okeke,Male,21,Lagos,Technology,Active,2024-01-01
+574,STU00574,Chinedu Nwosu,Male,21,Ibadan,Arts,Active,2023-11-30
+575,STU00575,Ngozi Okafor,Male,28,Lagos,Arts,Active,2024-10-12
+576,STU00576,Ada Ogunleye,Male,20,Lagos,Arts,Active,2024-07-02
+577,STU00577,Kemi Adewale,Female,17,Abuja,Arts,Active,2024-07-26
+578,STU00578,Uche Ibrahim,Male,18,Port Harcourt,Business,Graduated,2024-04-14
+579,STU00579,Seyi Abdullahi,Female,27,Lagos,Technology,Active,2024-10-30
+580,STU00580,Kunle Okafor,Female,17,Abuja,Science,Active,2024-03-14
+581,STU00581,Kunle Ogunleye,Female,18,Lagos,Arts,Active,2024-12-23
+582,STU00582,Chinedu Aliyu,Male,20,Ibadan,Science,Graduated,2024-07-20
+583,STU00583,Tunde Ibrahim,Male,19,Abuja,Arts,Active,2024-08-21
+584,STU00584,Bola Aliyu,Female,18,Ibadan,Science,Active,2024-08-02
+585,STU00585,Emeka Balogun,Male,20,Enugu,Business,Active,2024-02-13
+586,STU00586,Emeka Balogun,Female,23,Abuja,Arts,Graduated,2023-11-04
+587,STU00587,Fatima Nwosu,Female,27,Port Harcourt,Science,Active,2023-10-20
+588,STU00588,Uche Eze,Male,26,Port Harcourt,Arts,Active,2023-09-29
+589,STU00589,Ada Ibrahim,Male,18,Port Harcourt,Science,Active,2025-01-11
+590,STU00590,Amaka Aliyu,Female,25,Lagos,Technology,Active,2024-08-21
+591,STU00591,Ngozi Okafor,Female,23,Abuja,Science,Active,2024-02-24
+592,STU00592,Bola Ibrahim,Female,16,Enugu,Technology,Active,2023-09-29
+593,STU00593,Bisi Ogunleye,Female,28,Enugu,Arts,Active,2023-11-11
+594,STU00594,Chinedu Aliyu,Female,17,Lagos,Science,Active,2023-12-04
+595,STU00595,Tunde Ogunleye,Male,24,Lagos,Technology,Active,2024-08-21
+596,STU00596,Ngozi Okafor,Female,27,Ibadan,Science,Active,2024-03-01
+597,STU00597,Zainab Ogunleye,Male,19,Enugu,Science,Active,2024-05-03
+598,STU00598,Halima Okafor,Male,25,Lagos,Science,Active,2024-11-06
+599,STU00599,Tunde Balogun,Male,16,Abuja,Arts,Active,2024-06-03
+600,STU00600,Bisi Ibrahim,Female,23,Port Harcourt,Science,Graduated,2023-10-18
+601,STU00601,Uche Eze,Female,27,Enugu,Arts,Graduated,2024-12-02
+602,STU00602,Yusuf Nwosu,Female,16,Abuja,Science,Active,2023-10-02
+603,STU00603,Zainab Ibrahim,Female,25,Enugu,Business,Active,2024-09-30
+604,STU00604,Ifeoma Eze,Female,20,Ibadan,Science,Active,2023-09-07
+605,STU00605,Yusuf Adewale,Male,26,Lagos,Arts,Active,2024-09-14
+606,STU00606,Bisi Abdullahi,Male,24,Port Harcourt,Arts,Active,2023-12-07
+607,STU00607,Ibrahim Nwosu,Female,17,Lagos,Science,Active,2024-05-17
+608,STU00608,Ada Balogun,Female,28,Abuja,Business,Active,2024-01-21
+609,STU00609,Emeka Abdullahi,Male,23,Ibadan,Science,Active,2024-12-03
+610,STU00610,Ifeoma Okeke,Female,20,Abuja,Technology,Active,2024-10-05
+611,STU00611,Fatima Ogunleye,Male,23,Port Harcourt,Business,Active,2024-01-14
+612,STU00612,Tunde Abdullahi,Female,17,Enugu,Business,Active,2024-02-02
+613,STU00613,Ada Okafor,Female,25,Abuja,Business,Active,2023-10-06
+614,STU00614,Chinedu Adewale,Female,18,Enugu,Technology,Active,2024-09-16
+615,STU00615,Kunle Ogunleye,Female,23,Lagos,Arts,Active,2024-07-17
+616,STU00616,Hassan Abdullahi,Female,22,Port Harcourt,Science,Active,2024-05-24
+617,STU00617,Zainab Aliyu,Female,16,Lagos,Science,Active,2024-01-16
+618,STU00618,Yusuf Aliyu,Female,24,Lagos,Science,Active,2024-03-29
+619,STU00619,Bola Ibrahim,Male,25,Ibadan,Business,Active,2024-06-16
+620,STU00620,Ada Ogunleye,Female,25,Enugu,Business,Active,2024-05-06
+621,STU00621,Fatima Ogunleye,Female,20,Port Harcourt,Technology,Active,2024-01-06
+622,STU00622,Ngozi Okafor,Male,16,Abuja,Business,Active,2023-09-13
+623,STU00623,Fatima Ogunleye,Male,28,Port Harcourt,Arts,Active,2024-05-31
+624,STU00624,Bola Okafor,Female,25,Enugu,Science,Active,2023-10-21
+625,STU00625,Ngozi Okafor,Male,21,Ibadan,Technology,Active,2024-08-19
+626,STU00626,Kemi Abdullahi,Male,21,Lagos,Business,Active,2024-10-29
+627,STU00627,Chinedu Ogunleye,Female,19,Ibadan,Science,Active,2023-09-14
+628,STU00628,Ibrahim Ibrahim,Female,22,Port Harcourt,Science,Active,2024-11-15
+629,STU00629,Ibrahim Ibrahim,Male,26,Abuja,Science,Active,2023-11-18
+630,STU00630,Bola Aliyu,Male,26,Lagos,Arts,Active,2024-06-21
+631,STU00631,Ifeoma Okafor,Male,17,Enugu,Science,Active,2023-09-20
+632,STU00632,Tunde Ibrahim,Male,23,Enugu,Arts,Active,2024-04-28
+633,STU00633,Ifeoma Ibrahim,Female,20,Abuja,Business,Active,2024-06-19
+634,STU00634,Emeka Ibrahim,Male,25,Abuja,Science,Active,2024-07-20
+635,STU00635,Ada Abdullahi,Male,16,Enugu,Science,Active,2024-11-01
+636,STU00636,Femi Nwosu,Male,16,Ibadan,Business,Graduated,2024-12-01
+637,STU00637,Ada Adewale,Female,27,Port Harcourt,Business,Active,2024-12-05
+638,STU00638,Hassan Aliyu,Male,23,Enugu,Business,Active,2024-12-16
+639,STU00639,Ifeoma Balogun,Female,25,Abuja,Science,Active,2024-12-31
+640,STU00640,Ifeoma Ogunleye,Male,16,Ibadan,Arts,Active,2023-10-26
+641,STU00641,Ifeoma Okafor,Male,26,Port Harcourt,Technology,Active,2024-05-19
+642,STU00642,Yusuf Abdullahi,Female,22,Abuja,Business,Active,2024-01-04
+643,STU00643,Bisi Aliyu,Male,17,Port Harcourt,Science,Active,2024-05-13
+644,STU00644,Zainab Adewale,Female,24,Lagos,Science,Active,2024-09-28
+645,STU00645,Tunde Abdullahi,Female,20,Abuja,Business,Active,2024-07-26
+646,STU00646,Seyi Okeke,Male,17,Enugu,Technology,Active,2024-11-13
+647,STU00647,Femi Okeke,Female,23,Enugu,Science,Active,2025-01-05
+648,STU00648,Ibrahim Okeke,Male,20,Port Harcourt,Science,Active,2024-02-09
+649,STU00649,Ngozi Adewale,Male,18,Lagos,Business,Active,2023-09-21
+650,STU00650,Fatima Ibrahim,Female,24,Ibadan,Science,Active,2024-09-13
+651,STU00651,Ada Aliyu,Male,23,Ibadan,Science,Withdrawn,2023-09-01
+652,STU00652,Zainab Eze,Female,28,Lagos,Science,Active,2024-11-25
+653,STU00653,Tunde Nwosu,Female,26,Abuja,Science,Active,2023-09-04
+654,STU00654,Chinedu Eze,Female,24,Abuja,Science,Withdrawn,2024-01-29
+655,STU00655,Yusuf Nwosu,Male,21,Ibadan,Business,Active,2024-06-03
+656,STU00656,Emeka Nwosu,Male,26,Port Harcourt,Technology,Active,2024-11-28
+657,STU00657,Tunde Nwosu,Female,25,Lagos,Business,Active,2024-10-24
+658,STU00658,Ibrahim Eze,Female,24,Abuja,Science,Active,2024-09-08
+659,STU00659,Tunde Okeke,Male,16,Enugu,Arts,Active,2024-11-01
+660,STU00660,Hassan Abdullahi,Female,25,Ibadan,Business,Active,2024-09-14
+661,STU00661,Kunle Nwosu,Male,23,Abuja,Arts,Active,2023-09-01
+662,STU00662,Ada Okeke,Male,22,Port Harcourt,Arts,Active,2024-10-09
+663,STU00663,Uche Ogunleye,Male,25,Lagos,Technology,Graduated,2025-01-06
+664,STU00664,Ifeoma Eze,Male,23,Enugu,Business,Active,2023-11-26
+665,STU00665,Uche Okeke,Male,27,Enugu,Business,Active,2023-10-25
+666,STU00666,Halima Nwosu,Male,17,Enugu,Technology,Active,2023-11-16
+667,STU00667,Bola Okafor,Male,16,Lagos,Science,Active,2024-04-24
+668,STU00668,Tunde Eze,Male,18,Ibadan,Science,Active,2024-06-23
+669,STU00669,Ngozi Abdullahi,Male,23,Port Harcourt,Science,Active,2024-11-16
+670,STU00670,Emeka Nwosu,Female,22,Enugu,Science,Active,2025-01-11
+671,STU00671,Bola Abdullahi,Male,23,Abuja,Business,Active,2024-02-20
+672,STU00672,Ada Eze,Male,22,Port Harcourt,Arts,Active,2024-12-06
+673,STU00673,Uche Eze,Male,22,Lagos,Science,Withdrawn,2024-11-26
+674,STU00674,Ngozi Abdullahi,Male,27,Lagos,Technology,Active,2024-04-29
+675,STU00675,Ibrahim Eze,Male,17,Abuja,Business,Active,2024-02-01
+676,STU00676,Hassan Ibrahim,Female,26,Port Harcourt,Arts,Active,2024-01-07
+677,STU00677,Ada Eze,Male,26,Ibadan,Arts,Graduated,2024-03-19
+678,STU00678,Ifeoma Abdullahi,Male,21,Lagos,Arts,Active,2024-04-30
+679,STU00679,Amaka Abdullahi,Female,20,Abuja,Science,Active,2024-10-07
+680,STU00680,Bola Ogunleye,Male,27,Ibadan,Technology,Active,2024-11-15
+681,STU00681,Emeka Adewale,Female,17,Lagos,Science,Graduated,2024-05-08
+682,STU00682,Bisi Okafor,Male,17,Abuja,Science,Active,2024-01-02
+683,STU00683,Seyi Aliyu,Female,20,Port Harcourt,Technology,Active,2024-07-04
+684,STU00684,Hassan Aliyu,Female,20,Abuja,Science,Withdrawn,2023-11-19
+685,STU00685,Uche Aliyu,Female,19,Ibadan,Technology,Active,2024-04-13
+686,STU00686,Ngozi Okeke,Male,27,Abuja,Arts,Active,2024-08-02
+687,STU00687,Kemi Balogun,Male,28,Port Harcourt,Business,Active,2024-06-26
+688,STU00688,Ngozi Okafor,Male,26,Lagos,Technology,Active,2023-12-18
+689,STU00689,Zainab Adewale,Male,16,Lagos,Science,Active,2024-10-12
+690,STU00690,Emeka Eze,Female,20,Abuja,Science,Active,2024-03-13
+691,STU00691,Bisi Adewale,Male,18,Enugu,Science,Active,2024-02-02
+692,STU00692,Ifeoma Okafor,Male,18,Enugu,Technology,Active,2024-03-27
+693,STU00693,Kemi Adewale,Male,27,Port Harcourt,Arts,Active,2024-11-19
+694,STU00694,Tunde Nwosu,Female,18,Abuja,Business,Active,2023-11-04
+695,STU00695,Ifeoma Ibrahim,Male,23,Ibadan,Science,Active,2024-01-27
+696,STU00696,Bisi Abdullahi,Female,20,Enugu,Science,Active,2024-06-12
+697,STU00697,Chinedu Eze,Female,18,Enugu,Business,Active,2024-03-31
+698,STU00698,Bisi Okafor,Male,20,Abuja,Arts,Active,2024-12-20
+699,STU00699,Emeka Okafor,Female,23,Ibadan,Business,Active,2023-10-17
+700,STU00700,Halima Nwosu,Female,19,Port Harcourt,Science,Active,2023-09-24
+701,STU00701,Femi Abdullahi,Female,19,Port Harcourt,Arts,Active,2024-06-14
+702,STU00702,Chinedu Balogun,Male,20,Abuja,Business,Active,2024-08-01
+703,STU00703,Femi Abdullahi,Female,25,Enugu,Arts,Active,2025-01-09
+704,STU00704,Ifeoma Abdullahi,Female,25,Port Harcourt,Technology,Active,2024-10-05
+705,STU00705,Ibrahim Aliyu,Male,22,Ibadan,Business,Active,2024-10-30
+706,STU00706,Bisi Eze,Male,28,Ibadan,Arts,Active,2024-01-03
+707,STU00707,Uche Ogunleye,Female,27,Port Harcourt,Business,Active,2024-06-13
+708,STU00708,Femi Ogunleye,Female,19,Port Harcourt,Arts,Active,2024-08-28
+709,STU00709,Zainab Adewale,Female,18,Lagos,Business,Active,2024-11-02
+710,STU00710,Fatima Eze,Female,19,Enugu,Science,Active,2024-11-12
+711,STU00711,Ifeoma Okafor,Male,22,Ibadan,Arts,Active,2024-04-13
+712,STU00712,Seyi Ibrahim,Female,19,Abuja,Technology,Active,2024-01-18
+713,STU00713,Ibrahim Ogunleye,Female,20,Port Harcourt,Science,Active,2023-10-15
+714,STU00714,Amaka Eze,Male,22,Abuja,Arts,Active,2024-02-16
+715,STU00715,Emeka Ogunleye,Female,28,Port Harcourt,Technology,Active,2024-08-06
+716,STU00716,Seyi Nwosu,Female,25,Ibadan,Arts,Withdrawn,2023-10-10
+717,STU00717,Emeka Okafor,Female,26,Abuja,Science,Active,2024-12-10
+718,STU00718,Emeka Ogunleye,Female,28,Port Harcourt,Science,Active,2023-11-03
+719,STU00719,Ada Adewale,Male,20,Lagos,Science,Active,2023-09-12
+720,STU00720,Fatima Aliyu,Male,24,Port Harcourt,Business,Active,2024-09-24
+721,STU00721,Fatima Okafor,Female,18,Lagos,Science,Active,2024-02-04
+722,STU00722,Chinedu Balogun,Female,24,Ibadan,Technology,Active,2024-07-11
+723,STU00723,Kunle Okeke,Male,17,Enugu,Science,Active,2024-06-09
+724,STU00724,Ngozi Ibrahim,Male,21,Lagos,Arts,Active,2024-01-18
+725,STU00725,Zainab Eze,Female,24,Lagos,Science,Active,2024-05-27
+726,STU00726,Seyi Okeke,Female,19,Lagos,Technology,Active,2024-02-11
+727,STU00727,Zainab Nwosu,Female,24,Ibadan,Business,Active,2024-03-25
+728,STU00728,Chinedu Nwosu,Male,24,Enugu,Arts,Active,2023-09-20
+729,STU00729,Seyi Aliyu,Male,24,Port Harcourt,Arts,Graduated,2024-07-23
+730,STU00730,Ifeoma Okeke,Female,25,Ibadan,Science,Active,2024-08-18
+731,STU00731,Uche Nwosu,Male,19,Enugu,Business,Active,2024-03-02
+732,STU00732,Tunde Adewale,Female,26,Lagos,Arts,Active,2024-04-06
+733,STU00733,Ada Nwosu,Male,16,Enugu,Science,Graduated,2024-08-03
+734,STU00734,Hassan Ibrahim,Female,23,Lagos,Arts,Active,2024-01-07
+735,STU00735,Fatima Ibrahim,Male,18,Lagos,Science,Withdrawn,2023-10-26
+736,STU00736,Zainab Nwosu,Female,16,Lagos,Science,Active,2024-12-20
+737,STU00737,Seyi Eze,Male,27,Port Harcourt,Business,Withdrawn,2024-08-22
+738,STU00738,Kemi Okafor,Male,28,Lagos,Technology,Active,2024-10-29
+739,STU00739,Uche Balogun,Male,24,Port Harcourt,Business,Graduated,2024-05-15
+740,STU00740,Kunle Aliyu,Male,20,Lagos,Science,Active,2024-03-19
+741,STU00741,Amaka Balogun,Male,26,Ibadan,Business,Active,2024-08-18
+742,STU00742,Uche Aliyu,Female,26,Port Harcourt,Business,Active,2024-11-14
+743,STU00743,Ibrahim Okeke,Female,22,Enugu,Business,Active,2024-11-06
+744,STU00744,Ibrahim Ibrahim,Female,22,Enugu,Arts,Active,2024-05-30
+745,STU00745,Bola Adewale,Male,27,Lagos,Technology,Active,2024-02-21
+746,STU00746,Ngozi Okeke,Female,22,Ibadan,Science,Graduated,2024-10-19
+747,STU00747,Emeka Okeke,Male,23,Abuja,Science,Active,2024-05-13
+748,STU00748,Chinedu Adewale,Female,20,Abuja,Business,Active,2024-07-21
+749,STU00749,Seyi Okafor,Male,18,Enugu,Arts,Active,2023-12-05
+750,STU00750,Kemi Abdullahi,Female,18,Ibadan,Technology,Active,2023-10-16
+751,STU00751,Fatima Nwosu,Female,28,Ibadan,Arts,Active,2024-12-16
+752,STU00752,Ada Okeke,Female,28,Lagos,Science,Active,2024-12-17
+753,STU00753,Ngozi Ibrahim,Male,17,Lagos,Science,Active,2024-08-13
+754,STU00754,Ngozi Okafor,Female,22,Ibadan,Business,Active,2023-11-19
+755,STU00755,Zainab Ogunleye,Male,17,Enugu,Science,Active,2024-05-18
+756,STU00756,Zainab Adewale,Male,16,Ibadan,Business,Active,2023-11-09
+757,STU00757,Seyi Okafor,Male,21,Lagos,Science,Active,2024-06-17
+758,STU00758,Kemi Okafor,Female,18,Lagos,Technology,Withdrawn,2024-04-21
+759,STU00759,Ifeoma Ogunleye,Male,21,Ibadan,Science,Active,2023-10-11
+760,STU00760,Kemi Okafor,Male,17,Enugu,Science,Active,2024-04-14
+761,STU00761,Zainab Eze,Female,20,Enugu,Science,Active,2024-10-30
+762,STU00762,Hassan Balogun,Female,22,Ibadan,Science,Active,2023-11-16
+763,STU00763,Tunde Adewale,Male,18,Lagos,Science,Active,2024-12-08
+764,STU00764,Tunde Okeke,Male,19,Enugu,Science,Active,2024-04-14
+765,STU00765,Ifeoma Adewale,Male,18,Port Harcourt,Technology,Active,2024-02-05
+766,STU00766,Tunde Ogunleye,Female,24,Ibadan,Business,Graduated,2024-07-28
+767,STU00767,Seyi Okeke,Female,20,Ibadan,Business,Active,2024-07-17
+768,STU00768,Chinedu Ibrahim,Male,20,Enugu,Business,Active,2024-10-28
+769,STU00769,Ifeoma Nwosu,Male,25,Ibadan,Technology,Active,2023-11-07
+770,STU00770,Uche Adewale,Male,19,Abuja,Business,Active,2024-01-11
+771,STU00771,Amaka Ogunleye,Female,24,Lagos,Business,Active,2024-05-31
+772,STU00772,Ngozi Abdullahi,Female,19,Abuja,Business,Active,2024-12-20
+773,STU00773,Bola Ogunleye,Male,25,Ibadan,Business,Active,2023-11-20
+774,STU00774,Fatima Eze,Male,19,Ibadan,Technology,Active,2024-08-13
+775,STU00775,Bisi Ibrahim,Female,24,Ibadan,Science,Active,2024-03-28
+776,STU00776,Yusuf Nwosu,Female,24,Port Harcourt,Science,Active,2024-06-13
+777,STU00777,Ibrahim Ibrahim,Female,19,Abuja,Science,Active,2024-08-30
+778,STU00778,Ifeoma Ogunleye,Female,23,Lagos,Science,Active,2024-07-05
+779,STU00779,Bola Balogun,Male,25,Port Harcourt,Science,Active,2024-10-22
+780,STU00780,Kemi Ibrahim,Female,23,Lagos,Arts,Graduated,2024-07-07
+781,STU00781,Amaka Adewale,Male,24,Port Harcourt,Science,Graduated,2024-06-06
+782,STU00782,Emeka Okafor,Male,25,Lagos,Technology,Active,2024-08-29
+783,STU00783,Ngozi Ibrahim,Male,26,Enugu,Business,Active,2024-09-20
+784,STU00784,Ngozi Adewale,Male,23,Abuja,Science,Active,2024-11-06
+785,STU00785,Femi Ogunleye,Male,26,Port Harcourt,Business,Withdrawn,2024-11-17
+786,STU00786,Zainab Balogun,Female,22,Enugu,Arts,Graduated,2024-04-27
+787,STU00787,Zainab Eze,Male,24,Lagos,Business,Active,2024-04-01
+788,STU00788,Ngozi Okafor,Female,22,Lagos,Arts,Active,2024-11-01
+789,STU00789,Zainab Ibrahim,Female,22,Ibadan,Business,Active,2023-09-17
+790,STU00790,Amaka Adewale,Female,16,Lagos,Business,Active,2024-08-11
+791,STU00791,Halima Adewale,Female,22,Abuja,Business,Active,2024-04-07
+792,STU00792,Chinedu Okafor,Female,27,Lagos,Business,Active,2023-10-06
+793,STU00793,Emeka Okeke,Male,19,Port Harcourt,Business,Active,2024-11-04
+794,STU00794,Ada Adewale,Male,16,Enugu,Business,Active,2024-03-21
+795,STU00795,Ifeoma Ogunleye,Female,25,Abuja,Science,Active,2025-01-10
+796,STU00796,Fatima Okeke,Female,23,Port Harcourt,Arts,Active,2025-01-05
+797,STU00797,Ibrahim Eze,Male,17,Enugu,Business,Graduated,2024-08-15
+798,STU00798,Halima Abdullahi,Male,17,Enugu,Science,Active,2023-11-06
+799,STU00799,Kemi Okafor,Female,25,Enugu,Technology,Active,2024-06-03
+800,STU00800,Halima Okeke,Male,17,Lagos,Science,Active,2024-11-16
+801,STU00801,Emeka Adewale,Female,26,Enugu,Arts,Active,2023-10-23
+802,STU00802,Kunle Eze,Female,18,Ibadan,Business,Active,2023-10-01
+803,STU00803,Bisi Aliyu,Female,20,Lagos,Science,Active,2024-04-12
+804,STU00804,Chinedu Balogun,Female,24,Abuja,Technology,Active,2023-10-06
+805,STU00805,Bola Balogun,Female,16,Ibadan,Science,Active,2024-02-15
+806,STU00806,Hassan Abdullahi,Male,23,Enugu,Business,Active,2023-11-28
+807,STU00807,Femi Ogunleye,Male,16,Port Harcourt,Arts,Active,2024-09-01
+808,STU00808,Hassan Balogun,Female,20,Enugu,Business,Active,2024-11-08
+809,STU00809,Zainab Eze,Male,26,Lagos,Business,Active,2024-04-26
+810,STU00810,Amaka Adewale,Female,27,Abuja,Science,Active,2023-09-11
+811,STU00811,Tunde Ibrahim,Female,17,Lagos,Business,Active,2023-12-03
+812,STU00812,Emeka Okafor,Male,16,Port Harcourt,Technology,Active,2024-04-20
+813,STU00813,Hassan Ogunleye,Male,27,Port Harcourt,Technology,Active,2024-01-20
+814,STU00814,Femi Okeke,Female,21,Port Harcourt,Arts,Active,2024-10-12
+815,STU00815,Uche Ogunleye,Female,22,Lagos,Technology,Active,2024-10-08
+816,STU00816,Ifeoma Okafor,Male,21,Enugu,Science,Active,2024-11-02
+817,STU00817,Halima Okafor,Male,20,Lagos,Science,Active,2024-07-04
+818,STU00818,Kunle Balogun,Male,27,Enugu,Technology,Active,2023-12-18
+819,STU00819,Ibrahim Okafor,Female,16,Lagos,Business,Active,2023-10-08
+820,STU00820,Amaka Nwosu,Female,21,Lagos,Business,Active,2024-06-21
+821,STU00821,Yusuf Nwosu,Female,25,Lagos,Business,Active,2025-01-11
+822,STU00822,Kemi Balogun,Female,23,Lagos,Technology,Active,2024-02-20
+823,STU00823,Ada Okeke,Male,26,Abuja,Technology,Active,2024-01-08
+824,STU00824,Amaka Aliyu,Female,28,Enugu,Technology,Active,2024-09-28
+825,STU00825,Hassan Abdullahi,Male,23,Lagos,Science,Active,2024-07-06
+826,STU00826,Ifeoma Okeke,Female,16,Lagos,Technology,Graduated,2024-09-05
+827,STU00827,Kunle Balogun,Male,28,Abuja,Business,Active,2023-10-04
+828,STU00828,Emeka Okafor,Female,16,Enugu,Business,Active,2023-09-13
+829,STU00829,Ifeoma Balogun,Female,17,Ibadan,Science,Active,2024-06-11
+830,STU00830,Ngozi Ogunleye,Male,25,Port Harcourt,Business,Active,2024-11-12
+831,STU00831,Hassan Balogun,Male,16,Ibadan,Science,Active,2024-07-24
+832,STU00832,Kemi Aliyu,Male,28,Port Harcourt,Business,Active,2024-02-04
+833,STU00833,Femi Adewale,Male,23,Enugu,Technology,Active,2024-07-26
+834,STU00834,Hassan Balogun,Female,22,Ibadan,Science,Active,2024-06-21
+835,STU00835,Ada Adewale,Male,17,Port Harcourt,Science,Active,2024-05-14
+836,STU00836,Kemi Balogun,Female,25,Ibadan,Technology,Active,2023-12-07
+837,STU00837,Halima Okeke,Male,20,Abuja,Business,Active,2023-12-22
+838,STU00838,Uche Ogunleye,Male,19,Port Harcourt,Arts,Active,2023-11-17
+839,STU00839,Uche Adewale,Female,25,Abuja,Arts,Active,2024-05-17
+840,STU00840,Uche Nwosu,Male,18,Port Harcourt,Science,Active,2024-09-13
+841,STU00841,Emeka Eze,Male,25,Port Harcourt,Science,Active,2023-09-10
+842,STU00842,Kunle Okeke,Male,27,Port Harcourt,Technology,Active,2024-03-06
+843,STU00843,Bola Ibrahim,Male,16,Ibadan,Science,Active,2024-09-06
+844,STU00844,Kunle Eze,Male,22,Enugu,Science,Active,2023-09-07
+845,STU00845,Tunde Ibrahim,Male,18,Port Harcourt,Science,Active,2024-07-03
+846,STU00846,Tunde Ibrahim,Male,18,Port Harcourt,Science,Active,2023-11-09
+847,STU00847,Halima Ibrahim,Male,27,Enugu,Business,Active,2024-10-20
+848,STU00848,Ada Okeke,Male,26,Abuja,Science,Active,2023-12-28
+849,STU00849,Bola Okafor,Female,20,Lagos,Technology,Active,2024-11-12
+850,STU00850,Kunle Nwosu,Male,20,Port Harcourt,Business,Active,2024-05-02
+851,STU00851,Fatima Abdullahi,Male,28,Ibadan,Arts,Active,2024-07-23
+852,STU00852,Kemi Ibrahim,Male,17,Ibadan,Science,Active,2024-06-19
+853,STU00853,Femi Nwosu,Male,21,Abuja,Technology,Active,2024-02-11
+854,STU00854,Ifeoma Balogun,Male,18,Abuja,Technology,Active,2024-07-26
+855,STU00855,Chinedu Ogunleye,Male,19,Lagos,Science,Active,2024-07-20
+856,STU00856,Fatima Aliyu,Female,22,Enugu,Technology,Withdrawn,2023-12-28
+857,STU00857,Amaka Nwosu,Male,24,Enugu,Science,Active,2024-09-30
+858,STU00858,Zainab Adewale,Female,26,Lagos,Science,Active,2023-10-27
+859,STU00859,Halima Okeke,Male,27,Abuja,Science,Active,2025-01-11
+860,STU00860,Ada Ibrahim,Male,22,Lagos,Technology,Active,2024-05-04
+861,STU00861,Amaka Okafor,Male,21,Ibadan,Business,Active,2024-07-06
+862,STU00862,Bola Ibrahim,Male,21,Enugu,Arts,Active,2023-12-03
+863,STU00863,Bisi Okeke,Male,22,Enugu,Science,Active,2024-11-12
+864,STU00864,Kemi Ibrahim,Male,21,Enugu,Arts,Active,2024-01-28
+865,STU00865,Femi Okafor,Male,21,Enugu,Technology,Active,2024-09-21
+866,STU00866,Ada Okeke,Female,25,Enugu,Science,Active,2024-08-06
+867,STU00867,Emeka Eze,Male,20,Ibadan,Business,Active,2024-07-23
+868,STU00868,Fatima Okafor,Female,24,Port Harcourt,Science,Active,2024-11-06
+869,STU00869,Kunle Okafor,Female,16,Port Harcourt,Business,Active,2025-01-07
+870,STU00870,Uche Adewale,Male,28,Abuja,Arts,Active,2024-01-05
+871,STU00871,Kemi Okafor,Female,24,Abuja,Arts,Active,2023-09-01
+872,STU00872,Ibrahim Eze,Male,26,Port Harcourt,Science,Active,2024-08-28
+873,STU00873,Zainab Ogunleye,Male,19,Lagos,Technology,Active,2024-01-16
+874,STU00874,Hassan Aliyu,Male,25,Abuja,Business,Active,2023-09-19
+875,STU00875,Uche Ibrahim,Female,27,Enugu,Business,Active,2023-11-21
+876,STU00876,Yusuf Balogun,Female,26,Enugu,Business,Active,2023-10-10
+877,STU00877,Emeka Aliyu,Male,26,Enugu,Technology,Active,2024-10-29
+878,STU00878,Uche Eze,Female,22,Port Harcourt,Arts,Active,2024-11-30
+879,STU00879,Ifeoma Adewale,Male,22,Enugu,Science,Active,2024-08-30
+880,STU00880,Fatima Ogunleye,Male,21,Abuja,Science,Active,2023-11-30
+881,STU00881,Bola Aliyu,Female,27,Ibadan,Arts,Active,2025-01-06
+882,STU00882,Femi Ibrahim,Male,27,Enugu,Science,Withdrawn,2023-12-18
+883,STU00883,Ibrahim Abdullahi,Female,19,Lagos,Business,Active,2024-08-03
+884,STU00884,Hassan Adewale,Male,17,Port Harcourt,Business,Active,2024-06-01
+885,STU00885,Tunde Adewale,Male,28,Ibadan,Technology,Active,2024-07-16
+886,STU00886,Zainab Aliyu,Female,27,Enugu,Science,Active,2024-02-13
+887,STU00887,Seyi Adewale,Female,21,Ibadan,Science,Active,2024-02-10
+888,STU00888,Halima Okafor,Male,20,Lagos,Science,Active,2024-08-10
+889,STU00889,Uche Adewale,Female,16,Lagos,Science,Active,2024-04-24
+890,STU00890,Hassan Ogunleye,Male,27,Lagos,Science,Active,2023-12-17
+891,STU00891,Kemi Abdullahi,Male,26,Port Harcourt,Science,Active,2023-11-03
+892,STU00892,Bisi Abdullahi,Female,27,Lagos,Business,Active,2023-10-24
+893,STU00893,Tunde Aliyu,Male,27,Port Harcourt,Science,Active,2024-04-15
+894,STU00894,Fatima Nwosu,Male,26,Enugu,Technology,Active,2024-02-18
+895,STU00895,Emeka Balogun,Female,19,Enugu,Science,Active,2023-09-18
+896,STU00896,Emeka Balogun,Female,17,Port Harcourt,Science,Active,2023-11-06
+897,STU00897,Femi Ogunleye,Male,16,Abuja,Arts,Withdrawn,2024-09-15
+898,STU00898,Ngozi Ibrahim,Female,19,Abuja,Technology,Active,2024-04-14
+899,STU00899,Ada Nwosu,Male,19,Port Harcourt,Technology,Active,2024-08-29
+900,STU00900,Seyi Aliyu,Female,21,Lagos,Business,Active,2024-04-27

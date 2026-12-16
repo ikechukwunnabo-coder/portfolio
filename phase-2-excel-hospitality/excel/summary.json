@@ -1,0 +1,48 @@
+{
+  "kpis": {
+    "TotalBookings": 1000,
+    "ActiveBookings": 846,
+    "Guests": 486,
+    "RoomNightsSold": 4573,
+    "CapacityNights": 14600,
+    "OccupancyPct": 31.32,
+    "RoomRevenue": 548643340.0,
+    "TourRevenue": 17992318.0,
+    "TotalRevenue": 566635658.0,
+    "ADR": 119974.49,
+    "RevPAR": 38810.66,
+    "AvgNights": 5.41,
+    "Cancelled": 109,
+    "NoShow": 45,
+    "CancellationRatePct": 15.4,
+    "AvgRating": 3.64,
+    "RefundRows": 76
+  },
+  "log": {
+    "guest_blank_segment_filled": 18,
+    "bookings_before": 1015,
+    "bookings_after_dedup": 1000,
+    "duplicates_removed": 15,
+    "refund_rows": 76,
+    "invalid_ratings_nulled": 13
+  },
+  "top_country": {
+    "Country": "United States",
+    "Guests": 57,
+    "Bookings": 107,
+    "TotalRevenue": 85808752.0
+  },
+  "top_room_type": {
+    "RoomType": "Villa",
+    "Bookings": 130,
+    "RoomNights": 713,
+    "RoomRevenue": 186685843,
+    "ADR": 261831.48
+  },
+  "top_package": {
+    "PackageName": "No Package",
+    "Bookings": 189,
+    "TotalRevenue": 140325683.0,
+    "AvgRevenue": 742463.93
+  }
+}

@@ -1,0 +1,17 @@
+PositionID,PositionTitle,DepartmentID,Grade,MinSalary,MaxSalary
+1,Software Engineer,1,G3,4800,7200
+2,Senior Engineer,1,G4,7200,11000
+3,Account Executive,2,G2,3200,4800
+4,Sales Manager,2,G4,7200,11000
+5,Marketing Specialist,3,G2,3200,4800
+6,Marketing Manager,3,G4,7200,11000
+7,Financial Analyst,4,G3,4800,7200
+8,Finance Manager,4,G4,7200,11000
+9,Operations Coordinator,5,G1,2400,3200
+10,Operations Manager,5,G4,7200,11000
+11,HR Specialist,6,G2,3200,4800
+12,HR Manager,6,G4,7200,11000
+13,Customer Success Rep,7,G2,3200,4800
+14,Customer Success Manager,7,G3,4800,7200
+15,IT Support Analyst,8,G2,3200,4800
+16,IT Administrator,8,G3,4800,7200

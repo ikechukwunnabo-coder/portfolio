@@ -1,0 +1,530 @@
+{
+  "kpis": {
+    "Revenue2024": 1467826846.0,
+    "Revenue2025": 2663148406.0,
+    "GrossProfitTTM": 860318105.0,
+    "GrossMarginTTM": 0.323045498726893,
+    "EBITDATTM": 385292376.0,
+    "EBITDAMarginTTM": 0.144675518319575,
+    "OpExTTM": 416967000.0,
+    "BadDebtTTM": 58058729.0,
+    "CashBalanceDec2025": 349131974.0,
+    "DSO": 79.32885906040268,
+    "ARTOTAL": 682900972.0,
+    "Contracts": 138,
+    "Clients": 56,
+    "LowMarginContracts": 17,
+    "Top20PctClientRevenueShare": 0.40754875977526334,
+    "RevenueBudgetVariance": -140424748.0,
+    "BreakEvenAnnual": 1470460758.2277231,
+    "MarginOfSafety": 0.44784873613696646,
+    "Forecast2026RevenueBase": 2970658241.3326173,
+    "Forecast2026EBITDABase": 280723932.645858,
+    "Forecast2026CashBase": 447123620.0781603,
+    "OverallMarketShare": 5.93128820935412,
+    "TAM": 44900000000.0,
+    "HHI": 288.09017982242324
+  },
+  "monthly": [
+    {
+      "Month": "2024-01",
+      "Revenue": 54825802.0,
+      "GrossMargin": 0.6475624925650882,
+      "EBITDA": 808133.0
+    },
+    {
+      "Month": "2024-02",
+      "Revenue": 47802637.0,
+      "GrossMargin": 0.4189414069353538,
+      "EBITDA": -21939167.0
+    },
+    {
+      "Month": "2024-03",
+      "Revenue": 55975273.0,
+      "GrossMargin": 0.25012033438407705,
+      "EBITDA": -26563384.0
+    },
+    {
+      "Month": "2024-04",
+      "Revenue": 126836134.0,
+      "GrossMargin": 0.527139072214232,
+      "EBITDA": 28715282.0
+    },
+    {
+      "Month": "2024-05",
+      "Revenue": 106347569.0,
+      "GrossMargin": 0.26538114848680744,
+      "EBITDA": -10111360.0
+    },
+    {
+      "Month": "2024-06",
+      "Revenue": 143193342.0,
+      "GrossMargin": 0.4179464712821634,
+      "EBITDA": 24256152.0
+    },
+    {
+      "Month": "2024-07",
+      "Revenue": 131770034.0,
+      "GrossMargin": 0.2989146303172389,
+      "EBITDA": 530184.0
+    },
+    {
+      "Month": "2024-08",
+      "Revenue": 218071937.0,
+      "GrossMargin": 0.4979890053436816,
+      "EBITDA": 30767464.0
+    },
+    {
+      "Month": "2024-09",
+      "Revenue": 206916544.0,
+      "GrossMargin": 0.4677354750328712,
+      "EBITDA": 61007423.0
+    },
+    {
+      "Month": "2024-10",
+      "Revenue": 86049110.0,
+      "GrossMargin": -0.34463707991866505,
+      "EBITDA": -62365714.0
+    },
+    {
+      "Month": "2024-11",
+      "Revenue": 171040397.0,
+      "GrossMargin": 0.31648599365680846,
+      "EBITDA": 1943522.0
+    },
+    {
+      "Month": "2024-12",
+      "Revenue": 118998067.0,
+      "GrossMargin": 0.06269964872622678,
+      "EBITDA": -30307965.0
+    },
+    {
+      "Month": "2025-01",
+      "Revenue": 182152624.0,
+      "GrossMargin": 0.323845579078784,
+      "EBITDA": 22675364.0
+    },
+    {
+      "Month": "2025-02",
+      "Revenue": 202770536.0,
+      "GrossMargin": 0.2968119293229072,
+      "EBITDA": 23835714.0
+    },
+    {
+      "Month": "2025-03",
+      "Revenue": 236924021.0,
+      "GrossMargin": 0.34772724881281664,
+      "EBITDA": 25223662.0
+    },
+    {
+      "Month": "2025-04",
+      "Revenue": 313335261.0,
+      "GrossMargin": 0.45264238549902625,
+      "EBITDA": 91798034.0
+    },
+    {
+      "Month": "2025-05",
+      "Revenue": 267688913.0,
+      "GrossMargin": 0.42976906929275777,
+      "EBITDA": 77168774.0
+    },
+    {
+      "Month": "2025-06",
+      "Revenue": 217008328.0,
+      "GrossMargin": 0.3979308987625581,
+      "EBITDA": 50750319.0
+    },
+    {
+      "Month": "2025-07",
+      "Revenue": 192462079.0,
+      "GrossMargin": 0.30093134346740585,
+      "EBITDA": 17189474.0
+    },
+    {
+      "Month": "2025-08",
+      "Revenue": 162025241.0,
+      "GrossMargin": 0.16362524034141077,
+      "EBITDA": -6991581.0
+    },
+    {
+      "Month": "2025-09",
+      "Revenue": 178983169.0,
+      "GrossMargin": 0.04322521521562734,
+      "EBITDA": -28598565.0
+    },
+    {
+      "Month": "2025-10",
+      "Revenue": 274945913.0,
+      "GrossMargin": 0.36723935227216853,
+      "EBITDA": 68948959.0
+    },
+    {
+      "Month": "2025-11",
+      "Revenue": 240891406.0,
+      "GrossMargin": 0.33665358738451634,
+      "EBITDA": 35955437.0
+    },
+    {
+      "Month": "2025-12",
+      "Revenue": 193960915.0,
+      "GrossMargin": 0.21291807681975516,
+      "EBITDA": 7336785.0
+    }
+  ],
+  "service_lines": [
+    {
+      "ServiceLine": "Digital Transformation",
+      "Contracts": 28,
+      "Revenue": 1068062878.0,
+      "DirectCost": 690544125.0,
+      "GrossProfit": 377518753.0,
+      "Margin": 0.353461168603596
+    },
+    {
+      "ServiceLine": "Risk & Compliance",
+      "Contracts": 23,
+      "Revenue": 910792193.0,
+      "DirectCost": 610525435.0,
+      "GrossProfit": 300266758.0,
+      "Margin": 0.32967647319304594
+    },
+    {
+      "ServiceLine": "Operations",
+      "Contracts": 25,
+      "Revenue": 904250760.0,
+      "DirectCost": 611786088.0,
+      "GrossProfit": 292464672.0,
+      "Margin": 0.32343315033542247
+    },
+    {
+      "ServiceLine": "Data & Analytics",
+      "Contracts": 19,
+      "Revenue": 786667174.0,
+      "DirectCost": 505091801.0,
+      "GrossProfit": 281575373.0,
+      "Margin": 0.35793456534897944
+    },
+    {
+      "ServiceLine": "Strategy",
+      "Contracts": 24,
+      "Revenue": 682543750.0,
+      "DirectCost": 474316462.0,
+      "GrossProfit": 208227288.0,
+      "Margin": 0.30507537135897883
+    },
+    {
+      "ServiceLine": "Managed Services",
+      "Contracts": 19,
+      "Revenue": 675223388.0,
+      "DirectCost": 444261099.0,
+      "GrossProfit": 230962289.0,
+      "Margin": 0.34205315322993524
+    }
+  ],
+  "segments": [
+    {
+      "Segment": "Mid-Market",
+      "Contracts": 57,
+      "Revenue": 2159613446.0,
+      "DirectCost": 1437137383.0,
+      "GrossProfit": 722476063.0,
+      "Margin": 0.3345395280521883
+    },
+    {
+      "Segment": "SMB",
+      "Contracts": 39,
+      "Revenue": 1466244740.0,
+      "DirectCost": 981630930.0,
+      "GrossProfit": 484613810.0,
+      "Margin": 0.3305135880657959
+    },
+    {
+      "Segment": "Enterprise",
+      "Contracts": 42,
+      "Revenue": 1401681957.0,
+      "DirectCost": 917756697.0,
+      "GrossProfit": 483925260.0,
+      "Margin": 0.3452461220487837
+    }
+  ],
+  "regions": [
+    {
+      "Region": "Lagos",
+      "Contracts": 57,
+      "Revenue": 2174990162.0,
+      "DirectCost": 1503998180.0,
+      "GrossProfit": 670991982.0,
+      "Margin": 0.3085034561181615
+    },
+    {
+      "Region": "Abuja",
+      "Contracts": 28,
+      "Revenue": 1101555273.0,
+      "DirectCost": 688976031.0,
+      "GrossProfit": 412579242.0,
+      "Margin": 0.37454247836004867
+    },
+    {
+      "Region": "Remote",
+      "Contracts": 16,
+      "Revenue": 615972398.0,
+      "DirectCost": 410950120.0,
+      "GrossProfit": 205022278.0,
+      "Margin": 0.33284328756562237
+    },
+    {
+      "Region": "Port Harcourt",
+      "Contracts": 19,
+      "Revenue": 581241870.0,
+      "DirectCost": 369985621.0,
+      "GrossProfit": 211256249.0,
+      "Margin": 0.3634566948867603
+    },
+    {
+      "Region": "International",
+      "Contracts": 18,
+      "Revenue": 553780440.0,
+      "DirectCost": 362615058.0,
+      "GrossProfit": 191165382.0,
+      "Margin": 0.3452006755601552
+    }
+  ],
+  "top_clients": [
+    {
+      "ClientName": "Redstone Retail Group",
+      "Revenue": 241207350.0,
+      "GrossProfit": 66563647.0,
+      "Margin": 0.2759602765006954,
+      "AROutstanding": 35190191.0
+    },
+    {
+      "ClientName": "Westfield Technologies",
+      "Revenue": 191064380.0,
+      "GrossProfit": 70690876.0,
+      "Margin": 0.3699845884408177,
+      "AROutstanding": 9354211.0
+    },
+    {
+      "ClientName": "Keystone Partners",
+      "Revenue": 188979000.0,
+      "GrossProfit": 40501863.0,
+      "Margin": 0.21431938469353737,
+      "AROutstanding": 24049698.0
+    },
+    {
+      "ClientName": "Redstone Corporation",
+      "Revenue": 184304990.0,
+      "GrossProfit": 75467849.0,
+      "Margin": 0.40947263012249424,
+      "AROutstanding": 16971668.0
+    },
+    {
+      "ClientName": "Lighthouse Technologies",
+      "Revenue": 176716990.0,
+      "GrossProfit": 68586514.0,
+      "Margin": 0.38811499675271743,
+      "AROutstanding": 33954528.0
+    },
+    {
+      "ClientName": "Silverline Retail Group",
+      "Revenue": 167862720.0,
+      "GrossProfit": 69175750.0,
+      "Margin": 0.41209715891652415,
+      "AROutstanding": 34813220.0
+    },
+    {
+      "ClientName": "Pinnacle Retail Group",
+      "Revenue": 162115670.0,
+      "GrossProfit": 52552607.0,
+      "Margin": 0.3241673491526143,
+      "AROutstanding": 2555582.0
+    },
+    {
+      "ClientName": "Titan Logistics",
+      "Revenue": 158289840.0,
+      "GrossProfit": 40780028.0,
+      "Margin": 0.2576288408655919,
+      "AROutstanding": 23420468.0
+    },
+    {
+      "ClientName": "Juniper Industries",
+      "Revenue": 147269270.0,
+      "GrossProfit": 57348927.0,
+      "Margin": 0.38941543609199664,
+      "AROutstanding": 1651727.0
+    },
+    {
+      "ClientName": "Aurora Technologies",
+      "Revenue": 145261680.0,
+      "GrossProfit": 43413481.0,
+      "Margin": 0.29886396054348263,
+      "AROutstanding": 14507691.0
+    }
+  ],
+  "market": [
+    {
+      "ServiceLine": "Digital Transformation",
+      "MarketSize2025": 8900000000.0,
+      "GrowthPct": 0.16,
+      "OurRevenue2025": 570818181.0,
+      "SharePct": 6.413687426966293
+    },
+    {
+      "ServiceLine": "Risk & Compliance",
+      "MarketSize2025": 6200000000.0,
+      "GrowthPct": 0.11,
+      "OurRevenue2025": 451824530.0,
+      "SharePct": 7.287492419354839
+    },
+    {
+      "ServiceLine": "Managed Services",
+      "MarketSize2025": 7100000000.0,
+      "GrowthPct": 0.13,
+      "OurRevenue2025": 442910951.0,
+      "SharePct": 6.2381824084507045
+    },
+    {
+      "ServiceLine": "Data & Analytics",
+      "MarketSize2025": 7800000000.0,
+      "GrowthPct": 0.18,
+      "OurRevenue2025": 431972729.0,
+      "SharePct": 5.5381119102564105
+    },
+    {
+      "ServiceLine": "Operations",
+      "MarketSize2025": 5400000000.0,
+      "GrowthPct": 0.08,
+      "OurRevenue2025": 426496270.0,
+      "SharePct": 7.898079074074074
+    },
+    {
+      "ServiceLine": "Strategy",
+      "MarketSize2025": 9500000000.0,
+      "GrowthPct": 0.09,
+      "OurRevenue2025": 339125745.0,
+      "SharePct": 3.569744684210526
+    }
+  ],
+  "competitors": [
+    {
+      "Competitor": "Apex Consulting",
+      "MarketSharePct": 8.1,
+      "PricingIndex": 112,
+      "Positioning": "Premium strategy",
+      "Strength": "Brand and CXO access",
+      "Weakness": "High cost base",
+      "Rank": 1
+    },
+    {
+      "Competitor": "Global Matrix",
+      "MarketSharePct": 7.6,
+      "PricingIndex": 118,
+      "Positioning": "Full service",
+      "Strength": "Global playbook",
+      "Weakness": "Less local flexibility",
+      "Rank": 2
+    },
+    {
+      "Competitor": "BlueRidge Advisory",
+      "MarketSharePct": 6.4,
+      "PricingIndex": 98,
+      "Positioning": "Mid-market value",
+      "Strength": "Strong delivery",
+      "Weakness": "Thin digital bench",
+      "Rank": 3
+    },
+    {
+      "Competitor": "Meridian Advisory Partners",
+      "MarketSharePct": 5.93128820935412,
+      "PricingIndex": 100,
+      "Positioning": "Boutique advisory",
+      "Strength": "Data & analytics, sector depth",
+      "Weakness": "Scale",
+      "Rank": 4
+    },
+    {
+      "Competitor": "Crest Partners",
+      "MarketSharePct": 5.7,
+      "PricingIndex": 105,
+      "Positioning": "Risk & compliance",
+      "Strength": "Regulatory depth",
+      "Weakness": "Slow innovation",
+      "Rank": 5
+    },
+    {
+      "Competitor": "Delta Metrics",
+      "MarketSharePct": 4.9,
+      "PricingIndex": 91,
+      "Positioning": "Data & analytics",
+      "Strength": "Productised analytics",
+      "Weakness": "Limited scale",
+      "Rank": 6
+    },
+    {
+      "Competitor": "EastGate Consulting",
+      "MarketSharePct": 4.2,
+      "PricingIndex": 88,
+      "Positioning": "Operations",
+      "Strength": "Cost leadership",
+      "Weakness": "Low brand recall",
+      "Rank": 7
+    },
+    {
+      "Competitor": "Falcon Advisory",
+      "MarketSharePct": 3.8,
+      "PricingIndex": 102,
+      "Positioning": "Digital transformation",
+      "Strength": "Engineering talent",
+      "Weakness": "Weak sales Coverage",
+      "Rank": 8
+    }
+  ],
+  "scenarios": [
+    {
+      "Scenario": "Base",
+      "Revenue": 2970658241.3326173,
+      "EBITDA": 280723932.64585793,
+      "Cash": 447123620.0781603
+    },
+    {
+      "Scenario": "Best",
+      "Revenue": 3088777326.358173,
+      "EBITDA": 308517864.3448062,
+      "Cash": 560315084.4121013
+    },
+    {
+      "Scenario": "Worst",
+      "Revenue": 2767008494.9273286,
+      "EBITDA": 232804266.31190294,
+      "Cash": 218040341.60498637
+    }
+  ],
+  "tables": [
+    "DimClients.csv",
+    "DimCompetitor.csv",
+    "DimContracts.csv",
+    "DimDate.csv",
+    "DimScenario.csv",
+    "DimServiceLine.csv",
+    "FactBudget.csv",
+    "FactCashFlow.csv",
+    "FactContractCosts.csv",
+    "FactForecast.csv",
+    "FactInvoices.csv",
+    "FactOpex.csv"
+  ],
+  "row_counts": {
+    "DimClients": 64,
+    "DimCompetitor": 8,
+    "DimContracts": 140,
+    "DimDate": 1096,
+    "DimScenario": 3,
+    "DimServiceLine": 6,
+    "FactBudget": 24,
+    "FactCashFlow": 24,
+    "FactContractCosts": 1533,
+    "FactForecast": 36,
+    "FactInvoices": 980,
+    "FactOpex": 144
+  }
+}

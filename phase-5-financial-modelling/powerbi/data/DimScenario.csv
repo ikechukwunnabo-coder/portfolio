@@ -1,0 +1,4 @@
+ScenarioID,Scenario,Growth,CollectionRate
+1,Base,0.007,0.92
+2,Best,0.013,0.95
+3,Worst,-0.004,0.85
