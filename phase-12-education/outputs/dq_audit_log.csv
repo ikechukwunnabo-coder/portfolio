@@ -1,0 +1,23 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P12-DQ-002,Phase 12,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-003,Phase 12,StudentID_unique,StudentID unique in DimStudent.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-004,Phase 12,ClassID_unique,ClassID unique in DimClass.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-005,Phase 12,SubjectID_unique,SubjectID unique in DimSubject.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-006,Phase 12,TeacherID_unique,TeacherID unique in DimTeacher.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-007,Phase 12,EnrollmentID_unique,EnrollmentID unique in FactEnrollment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:05+00:00
+P12-DQ-008,Phase 12,AttendanceID_unique,AttendanceID unique in FactAttendance.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:06+00:00
+P12-DQ-009,Phase 12,AssessmentID_unique,AssessmentID unique in FactAssessment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:06+00:00
+P12-DQ-010,Phase 12,FeePaymentID_unique,FeePaymentID unique in FactFeePayment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-011,Phase 12,fk_factenrollment.csv_studentid,FactEnrollment.csv.StudentID -> DimStudent.csv.StudentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-012,Phase 12,fk_factenrollment.csv_classid,FactEnrollment.csv.ClassID -> DimClass.csv.ClassID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-013,Phase 12,fk_factattendance.csv_studentid,FactAttendance.csv.StudentID -> DimStudent.csv.StudentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-014,Phase 12,fk_factassessment.csv_studentid,FactAssessment.csv.StudentID -> DimStudent.csv.StudentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-015,Phase 12,fk_factfeepayment.csv_studentid,FactFeePayment.csv.StudentID -> DimStudent.csv.StudentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-016,Phase 12,fk_dimclass.csv_subjectid,DimClass.csv.SubjectID -> DimSubject.csv.SubjectID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-017,Phase 12,nonnull_factenrollment.csv,Required non-null columns in FactEnrollment.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-018,Phase 12,nonneg_factfeepayment.csv,Non-negative values in FactFeePayment.csv,0 negative values,"negative_values=0 (columns=['FeeAmountUsd', 'DiscountUsd', 'AmountDueUsd', 'AmountPaidUsd'])",0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-019,Phase 12,nonneg_factassessment.csv,Non-negative values in FactAssessment.csv,0 negative values,negative_values=0 (columns=['Score']),0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-020,Phase 12,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-021,Phase 12,dates_dimstudent.csv,Dates parseable in DimStudent.csv,0 unparseable non-empty dates,unparseable=0 (columns=['JoinDate']),0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-022,Phase 12,domain_presentflag,PresentFlag domain check,"subset of ['0', '1']",unexpected=[],0,PASS,2026-12-30T03:03:07+00:00
+P12-DQ-023,Phase 12,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:05+00:00

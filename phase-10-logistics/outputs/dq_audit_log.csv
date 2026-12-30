@@ -1,0 +1,21 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P10-DQ-002,Phase 10,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-003,Phase 10,WarehouseID_unique,WarehouseID unique in DimWarehouse.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-004,Phase 10,VehicleID_unique,VehicleID unique in DimVehicle.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-005,Phase 10,DriverID_unique,DriverID unique in DimDriver.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-006,Phase 10,RouteID_unique,RouteID unique in DimRoute.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-007,Phase 10,CustomerID_unique,CustomerID unique in DimCustomer.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-008,Phase 10,DeliveryID_unique,DeliveryID unique in FactDeliveries.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-009,Phase 10,WarehouseOpID_unique,WarehouseOpID unique in FactWarehouseOps.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-010,Phase 10,fk_factdeliveries.csv_warehouseid,FactDeliveries.csv.WarehouseID -> DimWarehouse.csv.WarehouseID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-011,Phase 10,fk_factdeliveries.csv_vehicleid,FactDeliveries.csv.VehicleID -> DimVehicle.csv.VehicleID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-012,Phase 10,fk_factdeliveries.csv_driverid,FactDeliveries.csv.DriverID -> DimDriver.csv.DriverID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-013,Phase 10,fk_factdeliveries.csv_routeid,FactDeliveries.csv.RouteID -> DimRoute.csv.RouteID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-014,Phase 10,fk_factdeliveries.csv_customerid,FactDeliveries.csv.CustomerID -> DimCustomer.csv.CustomerID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-015,Phase 10,fk_factwarehouseops.csv_warehouseid,FactWarehouseOps.csv.WarehouseID -> DimWarehouse.csv.WarehouseID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-016,Phase 10,nonnull_factdeliveries.csv,Required non-null columns in FactDeliveries.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-017,Phase 10,nonneg_factdeliveries.csv,Non-negative values in FactDeliveries.csv,0 negative values,"negative_values=0 (columns=['DistanceKm', 'FuelCostUsd', 'MaintenanceCostUsd', 'TollCostUsd', 'RevenueUsd'])",0,PASS,2026-12-30T03:02:52+00:00
+P10-DQ-018,Phase 10,dates_factdeliveries.csv,Dates parseable in FactDeliveries.csv,0 unparseable non-empty dates,"unparseable=0 (columns=['ShipDate', 'PlannedDelivery', 'ActualDelivery'])",0,PASS,2026-12-30T03:03:03+00:00
+P10-DQ-019,Phase 10,dates_factwarehouseops.csv,Dates parseable in FactWarehouseOps.csv,0 unparseable non-empty dates,unparseable=0 (columns=['Date']),0,PASS,2026-12-30T03:03:03+00:00
+P10-DQ-020,Phase 10,domain_ontime,OnTime domain check,"subset of ['0', '1']",unexpected=[],0,PASS,2026-12-30T03:03:03+00:00
+P10-DQ-021,Phase 10,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:02:51+00:00

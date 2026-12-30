@@ -1,0 +1,21 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P13-DQ-002,Phase 13,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:07+00:00
+P13-DQ-003,Phase 13,FarmID_unique,FarmID unique in DimFarm.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-004,Phase 13,CropID_unique,CropID unique in DimCrop.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-005,Phase 13,ProductionID_unique,ProductionID unique in FactProduction.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-006,Phase 13,ExpenseID_unique,ExpenseID unique in FactExpense.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-007,Phase 13,SaleID_unique,SaleID unique in FactSale.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-008,Phase 13,fk_factproduction.csv_farmid,FactProduction.csv.FarmID -> DimFarm.csv.FarmID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-009,Phase 13,fk_factproduction.csv_cropid,FactProduction.csv.CropID -> DimCrop.csv.CropID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-010,Phase 13,fk_factexpense.csv_farmid,FactExpense.csv.FarmID -> DimFarm.csv.FarmID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-011,Phase 13,fk_factexpense.csv_productionid,FactExpense.csv.ProductionID -> FactProduction.csv.ProductionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-012,Phase 13,fk_factsale.csv_farmid,FactSale.csv.FarmID -> DimFarm.csv.FarmID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-013,Phase 13,fk_factsale.csv_productionid,FactSale.csv.ProductionID -> FactProduction.csv.ProductionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-014,Phase 13,nonnull_factproduction.csv,Required non-null columns in FactProduction.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-015,Phase 13,nonneg_factproduction.csv,Non-negative values in FactProduction.csv,0 negative values,"negative_values=0 (columns=['AreaHa', 'YieldTonnes'])",0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-016,Phase 13,nonneg_factexpense.csv,Non-negative values in FactExpense.csv,0 negative values,negative_values=0 (columns=['AmountUsd']),0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-017,Phase 13,nonneg_factsale.csv,Non-negative values in FactSale.csv,0 negative values,"negative_values=0 (columns=['QuantityTonnes', 'RevenueUsd'])",0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-018,Phase 13,dates_factproduction.csv,Dates parseable in FactProduction.csv,0 unparseable non-empty dates,unparseable=0 (columns=['HarvestDate']),0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-019,Phase 13,dates_factsale.csv,Dates parseable in FactSale.csv,0 unparseable non-empty dates,unparseable=0 (columns=['SaleDate']),0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-020,Phase 13,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:03:08+00:00
+P13-DQ-021,Phase 13,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:07+00:00

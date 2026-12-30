@@ -1,0 +1,15 @@
+PORTFOLIO MASTER EXECUTION — QA SUMMARY
+Generated: 2026-12-30T03:02:45+00:00
+OS: Windows 10 | Python: 3.14.8
+Mode: checks_only_safeguard (dry_run=False, run_pipelines=False, allow_overwrite=False)
+
+Phases selected: 1 | Pipeline SUCCESS: 0 | Checks-only PASS: 1 | FAILED: 0 | SKIPPED: 0
+Tests: FAIL
+Overall success: False (note: pipeline runs skipped by write-protection are not counted as pipeline successes)
+
+Per-phase detail:
+- Phase  4 (phase-4-portfolio): status=SUCCESS_CHECKS_ONLY pipeline=SKIPPED dq=PASS parity=SKIPPED (no SQL/Python parity script for this phase) outputs=PASS
+    * static checks missing=[]
+    * existing dq_audit_log.csv checks=1 failures=0
+    * no Python pipeline configured (static/other phase)
+    * checks passed; pipeline execution not performed

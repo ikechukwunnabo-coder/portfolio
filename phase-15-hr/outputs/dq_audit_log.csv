@@ -1,0 +1,23 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P15-DQ-002,Phase 15,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P15-DQ-003,Phase 15,EmployeeID_unique,EmployeeID unique in DimEmployee.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P15-DQ-004,Phase 15,DepartmentID_unique,DepartmentID unique in DimDepartment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P15-DQ-005,Phase 15,PositionID_unique,PositionID unique in DimPosition.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P15-DQ-006,Phase 15,ApplicationID_unique,ApplicationID unique in FactApplication.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P15-DQ-007,Phase 15,AttendanceID_unique,AttendanceID unique in FactAttendance.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-008,Phase 15,ExitID_unique,ExitID unique in FactExit.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-009,Phase 15,PayrollID_unique,PayrollID unique in FactPayroll.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-010,Phase 15,ProductivityID_unique,ProductivityID unique in FactProductivity.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-011,Phase 15,fk_factattendance.csv_employeeid,FactAttendance.csv.EmployeeID -> DimEmployee.csv.EmployeeID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-012,Phase 15,fk_factpayroll.csv_employeeid,FactPayroll.csv.EmployeeID -> DimEmployee.csv.EmployeeID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-013,Phase 15,fk_factexit.csv_employeeid,FactExit.csv.EmployeeID -> DimEmployee.csv.EmployeeID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-014,Phase 15,fk_factproductivity.csv_employeeid,FactProductivity.csv.EmployeeID -> DimEmployee.csv.EmployeeID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-015,Phase 15,fk_factapplication.csv_departmentid,FactApplication.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-016,Phase 15,fk_dimemployee.csv_departmentid,DimEmployee.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-017,Phase 15,nonnull_factpayroll.csv,Required non-null columns in FactPayroll.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-018,Phase 15,nonneg_factpayroll.csv,Non-negative values in FactPayroll.csv,0 negative values,"negative_values=0 (columns=['BasePayUsd', 'BenefitsUsd', 'TotalCostUsd'])",0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-019,Phase 15,nonneg_factattendance.csv,Non-negative values in FactAttendance.csv,0 negative values,"negative_values=0 (columns=['WorkingDays', 'PresentDays'])",0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-020,Phase 15,dates_dimemployee.csv,Dates parseable in DimEmployee.csv,0 unparseable non-empty dates,"unparseable=0 (columns=['HireDate', 'ExitDate'])",0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-021,Phase 15,dates_factexit.csv,Dates parseable in FactExit.csv,0 unparseable non-empty dates,unparseable=0 (columns=['ExitDate']),0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-022,Phase 15,dates_factapplication.csv,Dates parseable in FactApplication.csv,0 unparseable non-empty dates,unparseable=0 (columns=['AppliedDate']),0,PASS,2026-12-30T03:03:10+00:00
+P15-DQ-023,Phase 15,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:09+00:00

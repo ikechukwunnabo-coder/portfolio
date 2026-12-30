@@ -1,0 +1,23 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P8-DQ-002,Phase 8,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:49+00:00
+P8-DQ-003,Phase 8,FieldID_unique,FieldID unique in DimField.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:49+00:00
+P8-DQ-004,Phase 8,WellID_unique,WellID unique in DimWell.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-005,Phase 8,EquipmentID_unique,EquipmentID unique in DimEquipment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-006,Phase 8,ProductionID_unique,ProductionID unique in FactProduction.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-007,Phase 8,DowntimeID_unique,DowntimeID unique in FactDowntime.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-008,Phase 8,MaintenanceID_unique,MaintenanceID unique in FactMaintenance.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-009,Phase 8,EnergyID_unique,EnergyID unique in FactEnergyConsumption.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-010,Phase 8,fk_factproduction.csv_wellid,FactProduction.csv.WellID -> DimWell.csv.WellID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-011,Phase 8,fk_factdowntime.csv_wellid,FactDowntime.csv.WellID -> DimWell.csv.WellID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-012,Phase 8,fk_factdowntime.csv_equipmentid,FactDowntime.csv.EquipmentID -> DimEquipment.csv.EquipmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-013,Phase 8,fk_factmaintenance.csv_equipmentid,FactMaintenance.csv.EquipmentID -> DimEquipment.csv.EquipmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-014,Phase 8,fk_factenergyconsumption.csv_fieldid,FactEnergyConsumption.csv.FieldID -> DimField.csv.FieldID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-015,Phase 8,fk_dimwell.csv_fieldid,DimWell.csv.FieldID -> DimField.csv.FieldID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-016,Phase 8,fk_dimequipment.csv_fieldid,DimEquipment.csv.FieldID -> DimField.csv.FieldID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-017,Phase 8,nonnull_factproduction.csv,Required non-null columns in FactProduction.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-018,Phase 8,nonnull_factdowntime.csv,Required non-null columns in FactDowntime.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-019,Phase 8,nonneg_factproduction.csv,Non-negative values in FactProduction.csv,0 negative values,"negative_values=0 (columns=['OilBbl', 'GasMcf', 'WaterBbl', 'OperatingHours', 'OpexUsd'])",0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-020,Phase 8,nonneg_factdowntime.csv,Non-negative values in FactDowntime.csv,0 negative values,"negative_values=0 (columns=['DowntimeHours', 'ProductionLossBbl', 'CostImpactUsd'])",0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-021,Phase 8,nonneg_factmaintenance.csv,Non-negative values in FactMaintenance.csv,0 negative values,negative_values=0 (columns=['TotalCostUsd']),0,PASS,2026-12-30T03:02:50+00:00
+P8-DQ-022,Phase 8,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:02:51+00:00
+P8-DQ-023,Phase 8,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:02:49+00:00

@@ -1,0 +1,38 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P7-DQ-002,Phase 7,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-003,Phase 7,AccountID_unique,AccountID unique in DimAccount.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-004,Phase 7,DepartmentID_unique,DepartmentID unique in DimDepartment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-005,Phase 7,VendorID_unique,VendorID unique in DimVendor.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-006,Phase 7,CustomerID_unique,CustomerID unique in DimCustomer.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-007,Phase 7,JournalLineID_unique,JournalLineID unique in FactJournalEntry.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-008,Phase 7,InvoiceID_unique,InvoiceID unique in FactInvoice.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-009,Phase 7,PaymentID_unique,PaymentID unique in FactPayment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-010,Phase 7,VendorInvoiceID_unique,VendorInvoiceID unique in FactVendorInvoice.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-011,Phase 7,VendorPaymentID_unique,VendorPaymentID unique in FactVendorPayment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-012,Phase 7,BankTransactionID_unique,BankTransactionID unique in FactBankTransaction.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-013,Phase 7,BudgetID_unique,BudgetID unique in FactBudget.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-014,Phase 7,fk_factjournalentry.csv_accountid,FactJournalEntry.csv.AccountID -> DimAccount.csv.AccountID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-015,Phase 7,fk_factjournalentry.csv_departmentid,FactJournalEntry.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-016,Phase 7,fk_factinvoice.csv_customerid,FactInvoice.csv.CustomerID -> DimCustomer.csv.CustomerID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-017,Phase 7,fk_factpayment.csv_invoiceid,FactPayment.csv.InvoiceID -> FactInvoice.csv.InvoiceID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-018,Phase 7,fk_factvendorinvoice.csv_vendorid,FactVendorInvoice.csv.VendorID -> DimVendor.csv.VendorID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-019,Phase 7,fk_factvendorpayment.csv_vendorinvoiceid,FactVendorPayment.csv.VendorInvoiceID -> FactVendorInvoice.csv.VendorInvoiceID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-020,Phase 7,fk_factbudget.csv_accountid,FactBudget.csv.AccountID -> DimAccount.csv.AccountID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-021,Phase 7,nonnull_factjournalentry.csv,Required non-null columns in FactJournalEntry.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-022,Phase 7,nonnull_factinvoice.csv,Required non-null columns in FactInvoice.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-023,Phase 7,nonneg_factinvoice.csv,Non-negative values in FactInvoice.csv,0 negative values,"negative_values=0 (columns=['InvoiceAmount', 'PaidAmount'])",0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-024,Phase 7,nonneg_factpayment.csv,Non-negative values in FactPayment.csv,0 negative values,negative_values=0 (columns=['Amount']),0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-025,Phase 7,nonneg_factvendorinvoice.csv,Non-negative values in FactVendorInvoice.csv,0 negative values,"negative_values=0 (columns=['InvoiceAmount', 'PaidAmount'])",0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-026,Phase 7,nonneg_factvendorpayment.csv,Non-negative values in FactVendorPayment.csv,0 negative values,negative_values=0 (columns=['Amount']),0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-027,Phase 7,nonneg_factbudget.csv,Non-negative values in FactBudget.csv,0 negative values,negative_values=0 (columns=['BudgetAmount']),0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-028,Phase 7,nonneg_factjournalentry.csv,Non-negative values in FactJournalEntry.csv,0 negative values,"negative_values=0 (columns=['Debit', 'Credit'])",0,PASS,2026-12-30T03:02:48+00:00
+P7-DQ-029,Phase 7,dates_factinvoice.csv,Dates parseable in FactInvoice.csv,0 unparseable non-empty dates,"unparseable=0 (columns=['InvoiceDate', 'DueDate'])",0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-030,Phase 7,dates_factpayment.csv,Dates parseable in FactPayment.csv,0 unparseable non-empty dates,unparseable=0 (columns=['PaymentDate']),0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-031,Phase 7,dates_factvendorinvoice.csv,Dates parseable in FactVendorInvoice.csv,0 unparseable non-empty dates,"unparseable=0 (columns=['InvoiceDate', 'DueDate'])",0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-032,Phase 7,dates_factvendorpayment.csv,Dates parseable in FactVendorPayment.csv,0 unparseable non-empty dates,unparseable=0 (columns=['PaymentDate']),0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-033,Phase 7,dates_factbanktransaction.csv,Dates parseable in FactBankTransaction.csv,0 unparseable non-empty dates,unparseable=0 (columns=['TransactionDate']),0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-034,Phase 7,dates_factbudget.csv,Dates parseable in FactBudget.csv,0 unparseable non-empty dates,unparseable=0 (columns=['PeriodStart']),0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-035,Phase 7,domain_reconciled,Reconciled domain check,"subset of ['False', 'True']",unexpected=[],0,PASS,2026-12-30T03:02:49+00:00
+P7-DQ-036,Phase 7,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:02:47+00:00
+P7-DQ-037,Phase 7,ar_recon_diff_reconciliation,"ar_recon_diff (subledger minus GL; summary dq_issues sums Step 45 orphan journal accounts + Step 46 negative amounts only, NOT Step 47/48 GL reconciliation variance)",0 (or documented definition),ar_recon_diff=-1455656.25,1,WARN,2026-12-30T03:02:47+00:00
+P7-DQ-038,Phase 7,ap_recon_diff_reconciliation,"ap_recon_diff (subledger minus GL; summary dq_issues sums Step 45 orphan journal accounts + Step 46 negative amounts only, NOT Step 47/48 GL reconciliation variance)",0 (or documented definition),ap_recon_diff=-14031102.5,1,WARN,2026-12-30T03:02:47+00:00

@@ -1,0 +1,7 @@
+{
+  "overlap_pairs": 0,
+  "duplicate_surrogate_keys": 0,
+  "business_keys_with_multiple_current": 0,
+  "business_keys_missing_current": 0,
+  "passed": true
+}

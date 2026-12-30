@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-30T03:02:45+00:00",
+  "os": "Windows 10",
+  "python_version": "3.14.8",
+  "mode": "checks_only_safeguard",
+  "dry_run": false,
+  "run_pipelines": false,
+  "allow_overwrite": false,
+  "selected_phases": [
+    4
+  ],
+  "counts": {
+    "passed": 0,
+    "checks_only": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": {
+    "status": "FAIL"
+  },
+  "overall_success": false,
+  "all_pipelines_executed_successfully": false,
+  "phases": [
+    {
+      "phase": 4,
+      "folder": "phase-4-portfolio",
+      "status": "SUCCESS_CHECKS_ONLY",
+      "pipeline_status": "SKIPPED",
+      "dq_status": "PASS",
+      "parity_status": "SKIPPED (no SQL/Python parity script for this phase)",
+      "sql_live_execution": "SKIPPED (live SQL Server execution disabled by default; requires sqlcmd and SQL Server)",
+      "output_validation": "PASS",
+      "messages": [
+        "static checks missing=[]",
+        "existing dq_audit_log.csv checks=1 failures=0",
+        "no Python pipeline configured (static/other phase)",
+        "checks passed; pipeline execution not performed"
+      ]
+    }
+  ]
+}

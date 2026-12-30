@@ -3,3 +3,7 @@
 .DS_Store
 Thumbs.db
 _tmp_*.py
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/

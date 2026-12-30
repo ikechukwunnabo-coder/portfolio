@@ -1,0 +1,109 @@
+{
+  "raw_source_rows": {
+    "customers": 1000,
+    "categories": 8,
+    "products": 50,
+    "branches": 6,
+    "orders": 10000,
+    "orderdetails": 22887
+  },
+  "loaded_rows": {
+    "customers": 1000,
+    "categories": 8,
+    "products": 50,
+    "branches": 6,
+    "orders": 10000,
+    "orderdetails": 22886
+  },
+  "staged_total": 33951,
+  "loaded_total": 33950,
+  "after_dedup_orderdetails": 22886,
+  "status_counts": {
+    "Completed": 8415,
+    "Pending": 777,
+    "Cancelled": 508,
+    "Returned": 300
+  },
+  "gender_counts": {
+    "Female": 504,
+    "Male": 496
+  },
+  "blank_cities": 3,
+  "payment_methods": {
+    "Bank Transfer": 3378,
+    "Card": 2818,
+    "Cash": 1786,
+    "Ussd": 1192,
+    "Mobile Wallet": 826
+  },
+  "duplicate_residual": 0,
+  "completed": {
+    "orders": 8415,
+    "lines": 19310,
+    "gross_revenue": 12161029417.52,
+    "discounts": 414262166.24,
+    "net_revenue": 11746767251.28,
+    "gross_profit": 2784574550.09,
+    "aov": 1395931.94
+  },
+  "monthly_extremes": {
+    "highest": {
+      "month": "May 2025",
+      "revenue": 1061552544.12
+    },
+    "lowest": {
+      "month": "Nov 2025",
+      "revenue": 900758818.33
+    }
+  },
+  "results_index": {
+    "1": "headline_kpis",
+    "2": "monthly_revenue",
+    "3": "mom_growth",
+    "4": "status_mix",
+    "5": "top_products",
+    "6": "category_performance",
+    "7": "product_margin",
+    "8": "branch_leaderboard",
+    "9": "region_contribution",
+    "10": "top_customers",
+    "11": "frequency_distribution",
+    "12": "rfm_segments",
+    "13": "one_time_vs_repeat",
+    "14": "customer_concentration",
+    "15": "payment_mix",
+    "16": "status_payment_crosstab",
+    "17": "status_exposure",
+    "18": "non_completed_exposure",
+    "19": "return_rate_category",
+    "20": "cancellation_rate_branch",
+    "21": "revenue_gender",
+    "22": "revenue_city",
+    "23": "aov_distribution",
+    "24": "aov_by_category",
+    "25": "discount_uptake",
+    "26": "discount_depth",
+    "27": "discount_burden",
+    "28": "top_discount_products",
+    "29": "discount_vs_margin",
+    "30": "profit_by_category",
+    "31": "top_profit_products",
+    "32": "profit_by_branch",
+    "33": "quarterly_revenue",
+    "34": "weekday_revenue",
+    "35": "weekend_vs_weekday",
+    "36": "weekday_payment",
+    "37": "aov_by_payment",
+    "38": "payment_share",
+    "39": "preferred_payment_branch",
+    "40": "frequency_summary",
+    "41": "clv_top10",
+    "42": "clv_by_segment",
+    "43": "branch_pareto",
+    "44": "product_pareto",
+    "45": "category_pareto",
+    "46": "customer_pareto",
+    "47": "top_decile",
+    "48": "reconciliation"
+  }
+}

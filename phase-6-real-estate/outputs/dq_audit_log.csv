@@ -1,0 +1,28 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P6-DQ-002,Phase 6,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-003,Phase 6,LocationID_unique,LocationID unique in DimLocation.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-004,Phase 6,AgentID_unique,AgentID unique in DimAgent.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-005,Phase 6,PropertyID_unique,PropertyID unique in DimProperty.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-006,Phase 6,ListingID_unique,ListingID unique in FactListing.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-007,Phase 6,SaleID_unique,SaleID unique in FactSale.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-008,Phase 6,ExpenseID_unique,ExpenseID unique in FactExpense.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:46+00:00
+P6-DQ-009,Phase 6,TransactionCostID_unique,TransactionCostID unique in FactTransactionCost.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-010,Phase 6,fk_factlisting.csv_propertyid,FactListing.csv.PropertyID -> DimProperty.csv.PropertyID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-011,Phase 6,fk_factlisting.csv_agentid,FactListing.csv.AgentID -> DimAgent.csv.AgentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-012,Phase 6,fk_factsale.csv_listingid,FactSale.csv.ListingID -> FactListing.csv.ListingID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-013,Phase 6,fk_factexpense.csv_propertyid,FactExpense.csv.PropertyID -> DimProperty.csv.PropertyID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-014,Phase 6,fk_facttransactioncost.csv_saleid,FactTransactionCost.csv.SaleID -> FactSale.csv.SaleID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-015,Phase 6,fk_dimproperty.csv_locationid,DimProperty.csv.LocationID -> DimLocation.csv.LocationID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-016,Phase 6,nonnull_factlisting.csv,Required non-null columns in FactListing.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-017,Phase 6,nonnull_factsale.csv,Required non-null columns in FactSale.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-018,Phase 6,nonneg_factlisting.csv,Non-negative values in FactListing.csv,0 negative values,"negative_values=0 (columns=['ListPrice', 'DaysOnMarket'])",0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-019,Phase 6,nonneg_factsale.csv,Non-negative values in FactSale.csv,0 negative values,negative_values=0 (columns=['SalePrice']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-020,Phase 6,nonneg_factexpense.csv,Non-negative values in FactExpense.csv,0 negative values,negative_values=0 (columns=['Amount']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-021,Phase 6,nonneg_facttransactioncost.csv,Non-negative values in FactTransactionCost.csv,0 negative values,negative_values=0 (columns=['Amount']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-022,Phase 6,dates_factlisting.csv,Dates parseable in FactListing.csv,0 unparseable non-empty dates,unparseable=0 (columns=['ListDate']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-023,Phase 6,dates_factsale.csv,Dates parseable in FactSale.csv,0 unparseable non-empty dates,"unparseable=0 (columns=['CloseDate', 'ContractDate'])",0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-024,Phase 6,dates_factexpense.csv,Dates parseable in FactExpense.csv,0 unparseable non-empty dates,unparseable=0 (columns=['ExpenseDate']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-025,Phase 6,dates_facttransactioncost.csv,Dates parseable in FactTransactionCost.csv,0 unparseable non-empty dates,unparseable=0 (columns=['CostDate']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-026,Phase 6,dates_dimagent.csv,Dates parseable in DimAgent.csv,0 unparseable non-empty dates,unparseable=0 (columns=['HireDate']),0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-027,Phase 6,domain_status,Status domain check,"subset of ['Active', 'Sold', 'Withdrawn']",unexpected=[],0,PASS,2026-12-30T03:02:47+00:00
+P6-DQ-028,Phase 6,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:02:46+00:00

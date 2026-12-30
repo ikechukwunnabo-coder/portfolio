@@ -1,0 +1,7 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P2-DQ-001,Phase 2,BookingID_unique,BookingID unique in raw bookings,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:40+00:00
+P2-DQ-002,Phase 2,booking_required_fields,Required booking fields non-null,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:40+00:00
+P2-DQ-003,Phase 2,booking_dates_parseable,Booking dates parseable,0 unparseable non-empty dates,"unparseable=0 (columns=['CheckInDate', 'CheckOutDate'])",0,PASS,2026-12-30T03:02:40+00:00
+P2-DQ-004,Phase 2,booking_room_fk,Booking RoomID exists in Rooms,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:40+00:00
+P2-DQ-005,Phase 2,booking_guest_fk,Booking GuestID exists in Guests,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:40+00:00
+P2-DQ-006,Phase 2,raw_row_count_expected,Raw bookings include planted issues (raw count = 1015),1015,1015,0,PASS,2026-12-30T03:02:40+00:00

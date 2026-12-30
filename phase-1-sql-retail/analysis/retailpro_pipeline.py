@@ -11,7 +11,9 @@ Currency: NGN.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +30,9 @@ from matplotlib.ticker import FuncFormatter
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent                       # phase-1-sql-retail
 ROOT = PROJECT.parent                       # portfolio
-SRC = ROOT.parent / "RetailPro_Project1_Dataset"
+PACKAGED_SRC = ROOT / "data" / "raw"
+LEGACY_SRC = ROOT.parent / "RetailPro_Project1_Dataset"
+SRC = Path(os.environ.get("RETAILPRO_DATA_DIR", str(PACKAGED_SRC if PACKAGED_SRC.exists() else LEGACY_SRC)))
 OUT = PROJECT / "outputs"
 CLEAN = OUT / "cleaned"
 RESULTS_DIR = OUT / "results"
@@ -80,14 +84,56 @@ def ngn_millions(x, _pos=None):
 # --------------------------------------------------------------------------- #
 # Load & clean
 # --------------------------------------------------------------------------- #
+
+
+REQUIRED_RAW_FILES = [
+    "Customers_Raw.csv",
+    "Categories.csv",
+    "Products.csv",
+    "Branches.csv",
+    "Orders_Raw.csv",
+    "OrderDetails_Raw.csv",
+]
+
+
+def resolve_source_dir() -> Path:
+    if not SRC.exists():
+        raise FileNotFoundError(
+            f"RetailPro raw data directory not found: {SRC}. "
+            "Set RETAILPRO_DATA_DIR or place the 6 required CSVs in phase-1-sql-retail/data/raw/."
+        )
+    missing = [name for name in REQUIRED_RAW_FILES if not (SRC / name).exists()]
+    if missing:
+        raise FileNotFoundError(f"Missing required RetailPro raw files in {SRC}: {', '.join(missing)}")
+    checksum_file = SRC / "SHA256SUMS.txt"
+    if checksum_file.exists():
+        expected = {}
+        for line in checksum_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split(None, 1)
+            if len(parts) != 2:
+                continue
+            digest, name = parts
+            expected[name.strip()] = digest.strip().lower()
+        for name, digest in expected.items():
+            path = SRC / name
+            if not path.exists():
+                raise FileNotFoundError(f"Checksum listed file missing: {path}")
+            actual = hashlib.sha256(path.read_bytes()).hexdigest().lower()
+            if actual != digest:
+                raise ValueError(f"Checksum mismatch for {name}: expected {digest}, got {actual}")
+    return SRC
 def load_raw() -> dict[str, pd.DataFrame]:
+    src = resolve_source_dir()
     return {
-        "customers": pd.read_csv(SRC / "Customers_Raw.csv"),
-        "categories": pd.read_csv(SRC / "Categories.csv"),
-        "products": pd.read_csv(SRC / "Products.csv"),
-        "branches": pd.read_csv(SRC / "Branches.csv"),
-        "orders": pd.read_csv(SRC / "Orders_Raw.csv"),
-        "orderdetails": pd.read_csv(SRC / "OrderDetails_Raw.csv"),
+        "customers": pd.read_csv(src / "Customers_Raw.csv"),
+        "categories": pd.read_csv(src / "Categories.csv"),
+        "products": pd.read_csv(src / "Products.csv"),
+        "branches": pd.read_csv(src / "Branches.csv"),
+        "orders": pd.read_csv(src / "Orders_Raw.csv"),
+        "orderdetails": pd.read_csv(src / "OrderDetails_Raw.csv"),
     }
 
 

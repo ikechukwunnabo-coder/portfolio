@@ -1,0 +1,2 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P4-DQ-001,Phase 4,presentation_docs_present,Required presentation docs exist,all present,missing=[],0,PASS,2026-12-30T03:02:42+00:00

@@ -1,0 +1,20 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P11-DQ-002,Phase 11,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:03+00:00
+P11-DQ-003,Phase 11,SubscriberID_unique,SubscriberID unique in DimSubscriber.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:03+00:00
+P11-DQ-004,Phase 11,PlanID_unique,PlanID unique in DimPlan.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:03+00:00
+P11-DQ-005,Phase 11,RegionID_unique,RegionID unique in DimRegion.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:03+00:00
+P11-DQ-006,Phase 11,SubscriberMonthID_unique,SubscriberMonthID unique in FactSubscriberMonthly.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-007,Phase 11,NetworkDayID_unique,NetworkDayID unique in FactNetworkDaily.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-008,Phase 11,fk_factsubscribermonthly.csv_subscriberid,FactSubscriberMonthly.csv.SubscriberID -> DimSubscriber.csv.SubscriberID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-009,Phase 11,fk_factsubscribermonthly.csv_planid,FactSubscriberMonthly.csv.PlanID -> DimPlan.csv.PlanID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-010,Phase 11,fk_factsubscribermonthly.csv_regionid,FactSubscriberMonthly.csv.RegionID -> DimRegion.csv.RegionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-011,Phase 11,fk_factnetworkdaily.csv_regionid,FactNetworkDaily.csv.RegionID -> DimRegion.csv.RegionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-012,Phase 11,fk_dimsubscriber.csv_planid,DimSubscriber.csv.PlanID -> DimPlan.csv.PlanID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-013,Phase 11,fk_dimsubscriber.csv_regionid,DimSubscriber.csv.RegionID -> DimRegion.csv.RegionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-014,Phase 11,nonnull_factsubscribermonthly.csv,Required non-null columns in FactSubscriberMonthly.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-015,Phase 11,nonneg_factsubscribermonthly.csv,Non-negative values in FactSubscriberMonthly.csv,0 negative values,"negative_values=0 (columns=['DataUsageGb', 'VoiceMins', 'RevenueUsd'])",0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-016,Phase 11,nonneg_factnetworkdaily.csv,Non-negative values in FactNetworkDaily.csv,0 negative values,negative_values=0 (columns=['DroppedCalls']),0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-017,Phase 11,dates_factsubscribermonthly.csv,Dates parseable in FactSubscriberMonthly.csv,0 unparseable non-empty dates,unparseable=0 (columns=['MonthStart']),0,PASS,2026-12-30T03:03:04+00:00
+P11-DQ-018,Phase 11,dates_dimsubscriber.csv,Dates parseable in DimSubscriber.csv,0 unparseable non-empty dates,unparseable=0 (columns=['JoinDate']),0,PASS,2026-12-30T03:03:05+00:00
+P11-DQ-019,Phase 11,domain_churnflag,ChurnFlag domain check,"subset of ['0', '1']",unexpected=[],0,PASS,2026-12-30T03:03:05+00:00
+P11-DQ-020,Phase 11,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:03+00:00

@@ -1,0 +1,14 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P14-DQ-002,Phase 14,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P14-DQ-003,Phase 14,CampaignID_unique,CampaignID unique in DimCampaign.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P14-DQ-004,Phase 14,ChannelID_unique,ChannelID unique in DimChannel.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:08+00:00
+P14-DQ-005,Phase 14,CustomerID_unique,CustomerID unique in DimCustomer.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-006,Phase 14,AdSpendID_unique,AdSpendID unique in FactAdSpend.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-007,Phase 14,CustMonthID_unique,CustMonthID unique in FactCustomerMonthly.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-008,Phase 14,fk_factadspend.csv_campaignid,FactAdSpend.csv.CampaignID -> DimCampaign.csv.CampaignID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-009,Phase 14,fk_dimcampaign.csv_channelid,DimCampaign.csv.ChannelID -> DimChannel.csv.ChannelID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-010,Phase 14,nonnull_factadspend.csv,Required non-null columns in FactAdSpend.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-011,Phase 14,nonneg_factadspend.csv,Non-negative values in FactAdSpend.csv,0 negative values,"negative_values=0 (columns=['SpendUsd', 'Impressions', 'Clicks'])",0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-012,Phase 14,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-013,Phase 14,dates_dimcampaign.csv,Dates parseable in DimCampaign.csv,0 unparseable non-empty dates,unparseable=0 (columns=['StartDate']),0,PASS,2026-12-30T03:03:09+00:00
+P14-DQ-014,Phase 14,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:08+00:00

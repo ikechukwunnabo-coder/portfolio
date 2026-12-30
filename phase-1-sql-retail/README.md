@@ -1,5 +1,11 @@
 # Phase 1 — Retail · SQL Analytics
 
+> **Synthetic data · simulated results.** All organisations, people and datasets in this case study are fictional. All revenue, profit, budget, cost and operational figures are **simulated results** that demonstrate analytics method — they are **not** real client, company, government or market performance.
+>
+> **Completion status:** Completed · Documented · Tested (48/48 SQL↔Python parity) · Not deployed.
+>
+> **Demonstration:** [dashboard screenshot](../assets/screenshots/phase-01.png) · [portfolio hub with all 16 screenshots](../index.html#gallery)
+
 **RetailPro Stores Ltd. — Sales & Customer Performance Analysis (2025)**
 
 A 48-step SQL analytics engagement that turns six raw operational files into a reconciled,
@@ -65,6 +71,14 @@ trustworthy, reconciled view of genuine sales and the levers behind them.
 | Gender variants | Normalise to Female / Male |
 | Payment casing | Normalise (e.g. Bank Transfer) |
 | **Result** | 22,887 → **22,886** OrderDetails; 0 duplicate residual; 0 orphan FKs |
+
+## Source data & reproducibility
+
+**Packaged reproducibility (default):** the six required raw CSVs are packaged in `data/raw/` with `data/raw/SHA256SUMS.txt` (SHA-256 checksums). `analysis/retailpro_pipeline.py` resolves data in this order: `RETAILPRO_DATA_DIR` env var (if set) -> `phase-1-sql-retail/data/raw/` (packaged) -> legacy sibling `../RetailPro_Project1_Dataset/`.
+
+- **To reproduce:** run from the `phase-1-sql-retail/` directory: `python analysis/retailpro_pipeline.py` (uses packaged `data/raw/` by default).
+- **Integrity:** when `SHA256SUMS.txt` is present, the pipeline verifies checksums before loading.
+- **Provenance:** packaged files are the RetailPro synthetic practice dataset (same schema used by the original project). Originals remain untouched; pipeline writes only to `outputs/`.
 
 ## Deliverables
 

@@ -1,0 +1,12 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P1-DQ-001,Phase 1,raw_files_packaged,Required 6 raw CSVs packaged in data/raw,all present,missing=[],0,PASS,2026-12-30T03:02:36+00:00
+P1-DQ-002,Phase 1,checksum_file_present,SHA256SUMS.txt exists for packaged raw data,present,present,0,PASS,2026-12-30T03:02:36+00:00
+P1-DQ-003,Phase 1,CustomerID_unique,Customers PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-004,Phase 1,OrderID_unique,Orders PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-005,Phase 1,OrderDetailID_unique,OrderDetails PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-006,Phase 1,orders_customer_fk,Orders.CustomerID in Customers,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-007,Phase 1,orderdetails_order_fk,OrderDetails.OrderID in Orders,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-008,Phase 1,orderdetails_product_fk,OrderDetails.ProductID in Products,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:38+00:00
+P1-DQ-009,Phase 1,order_dates_parseable,OrderDate parseable,0 unparseable non-empty dates,unparseable=0 (columns=['OrderDate']),0,PASS,2026-12-30T03:02:39+00:00
+P1-DQ-010,Phase 1,order_status_domain,OrderStatus in allowed set,"subset of ['Cancelled', 'Completed', 'Pending', 'Returned']",unexpected=[],0,PASS,2026-12-30T03:02:39+00:00
+P1-DQ-011,Phase 1,revenue_reconciliation,gross - discounts = net revenue,diff == 0,diff=0.000000,0,PASS,2026-12-30T03:02:36+00:00

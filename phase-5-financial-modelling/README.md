@@ -1,5 +1,12 @@
 # Phase 5 — Professional Services · Financial Modelling
 
+> **Synthetic data · simulated results.** All organisations, people and datasets in this case study are fictional. All revenue, profit, budget, cost and operational figures are **simulated results** that demonstrate analytics method — they are **not** real client, company, government or market performance.
+>
+> **Completion status:** Completed · Documented · Tested (36/36 KPI parity, 0 Excel error cells) · Requires Power BI Desktop (no .pbix shipped) · Not deployed.
+> **Reproducibility:** the dataset, DAX measures, schema and step-by-step build guide are committed; authoring the interactive `.pbix` requires **Power BI Desktop**. No `.pbix` binary is shipped.
+>
+> **Demonstration:** [dashboard screenshot](../assets/screenshots/phase-05.png) · [portfolio hub with all 16 screenshots](../index.html#gallery)
+
 **Meridian Advisory Partners — FP&A Model, Budget Control & 2026 Forecast (2024–2026)**
 
 An end-to-end FP&A project: a cleaned financial data mart, a 16-sheet Excel model, a
@@ -194,3 +201,9 @@ break-even, NPV, IRR and payback · market sizing and competitor benchmarking ·
 modelling · DAX · Excel dashboarding · board-level business writing.
 
 > Meridian Advisory Partners is a fictional business; all data is synthetic.
+
+---
+
+## SCD Type 2 Demonstration (isolated demo)
+
+A genuine Slowly Changing Dimension Type 2 demonstration for the **contract commercial-scope dimension** is provided in [`scd2/`](scd2/README.md) with T-SQL script `sql/06_scd2_contract_terms.sql`, reproducible dataset, current/historical lookups and automated tests (`tests/test_scd2.py`). **Scope:** this SCD Type 2 support is claimed for the demo only, not for the core Meridian pipeline or other phases.

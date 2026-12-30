@@ -1,0 +1,21 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P9-DQ-002,Phase 9,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-003,Phase 9,DepartmentID_unique,DepartmentID unique in DimDepartment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-004,Phase 9,DoctorID_unique,DoctorID unique in DimDoctor.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-005,Phase 9,MedicineID_unique,MedicineID unique in DimMedicine.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-006,Phase 9,PatientID_unique,PatientID unique in DimPatient.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-007,Phase 9,AdmissionID_unique,AdmissionID unique in FactAdmissions.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-008,Phase 9,InventoryID_unique,InventoryID unique in FactPharmacyInventory.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-009,Phase 9,TreatmentID_unique,TreatmentID unique in FactTreatment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-010,Phase 9,fk_factadmissions.csv_patientid,FactAdmissions.csv.PatientID -> DimPatient.csv.PatientID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-011,Phase 9,fk_factadmissions.csv_doctorid,FactAdmissions.csv.DoctorID -> DimDoctor.csv.DoctorID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-012,Phase 9,fk_factadmissions.csv_departmentid,FactAdmissions.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-013,Phase 9,fk_facttreatment.csv_admissionid,FactTreatment.csv.AdmissionID -> FactAdmissions.csv.AdmissionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-014,Phase 9,fk_factpharmacyinventory.csv_medicineid,FactPharmacyInventory.csv.MedicineID -> DimMedicine.csv.MedicineID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-015,Phase 9,fk_factpharmacyinventory.csv_departmentid,FactPharmacyInventory.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-016,Phase 9,nonnull_factadmissions.csv,Required non-null columns in FactAdmissions.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-017,Phase 9,nonneg_factadmissions.csv,Non-negative values in FactAdmissions.csv,0 negative values,"negative_values=0 (columns=['WaitingMinutes', 'LengthOfStayDays', 'BedDays', 'TreatmentCostUsd', 'TotalBillUsd'])",0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-018,Phase 9,nonneg_facttreatment.csv,Non-negative values in FactTreatment.csv,0 negative values,negative_values=0 (columns=['TreatmentCostUsd']),0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-019,Phase 9,nonneg_factpharmacyinventory.csv,Non-negative values in FactPharmacyInventory.csv,0 negative values,"negative_values=0 (columns=['OpeningStock', 'ReceivedQty', 'DispensedQty'])",0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-020,Phase 9,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:02:51+00:00
+P9-DQ-021,Phase 9,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:02:51+00:00

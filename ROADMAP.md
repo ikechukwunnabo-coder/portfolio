@@ -1,6 +1,10 @@
 # Data Analytics Portfolio - Master Roadmap
 
-**A five-phase, cross-industry analytics portfolio** built to show one analyst applying one method across retail, hospitality, education and professional services.
+**A sixteen-phase, cross-industry analytics portfolio** built to show one analyst applying one method across retail, hospitality, education, professional services and eleven additional industries.
+
+> **Synthetic data · simulated results.** Every organisation and dataset in this portfolio is fictional. All revenue, profit, budget, cost and operational figures are **simulated results** that demonstrate analytics method — they are **not** real client, company, government or market performance.
+>
+> **Status.** All 16 phases are **completed** and **documented**. Automated validation evidence is available for Phases 1, 5 and 6–16. Phases 2–4 have completed deliverables and documentation. **None are deployed**. Power BI reports in Phases 3 and 5 are authored from the shipped data, DAX and build guides in **Power BI Desktop** — no `.pbix` is distributed. See [`README.md`](README.md) and [`index.html`](index.html) for the 16-project overview and dashboard screenshots.
 
 | Field | Value |
 |---|---|
@@ -11,7 +15,7 @@
 | **Status** | Build-ready; figures reconciled to source pipelines |
 | **Last reviewed** | 2026-12-06 |
 | **Currency** | Nigerian Naira (₦) |
-| **Timeline** | 12 weeks (proposed) |
+| **Timeline** | Original 12-week development plan and project milestones (completed) |
 | **Formats** | This Markdown master, `ROADMAP.html`, `ROADMAP.pdf` |
 
 ---
@@ -34,7 +38,7 @@ Use the route that matches your review job. Every route starts with the same evi
 
 ## 2. Purpose and positioning {#positioning}
 
-This portfolio is not a set of unrelated exercises. It is one analytical method applied four times, then packaged for a hiring conversation:
+This portfolio is not a set of unrelated exercises. It is one analytical method applied across sixteen phases, then packaged for a hiring conversation:
 
 1. **Frame** the business problem and the decisions the work must support.
 2. **Audit** the data and record its quality.
@@ -61,6 +65,8 @@ Each phase proves a different stack while keeping the same standard: documented 
 
 Read the table by **build order**, not by phase number. Phase numbers are stable curriculum and folder labels. The build order shows what was actually delivered first.
 
+> **Currency note:** Phases 1–5 use Nigerian Naira (₦) to reflect local commercial scenarios, while Phases 6–16 use US Dollars ($) to demonstrate international cross-industry reporting scenarios. All datasets and business results are synthetic or simulated.
+
 | Phase | Folder | Build order | Industry | Core stack | Signature deliverable | Weeks | Milestone |
 |---|---|---|---:|---|---|---|---|
 | **1** | `phase-1-sql-retail` | 1 | Retail | SQL + Python | 48-step SQL analytics report | 1-3 | **M1** |
@@ -68,6 +74,7 @@ Read the table by **build order**, not by phase number. Phase numbers are stable
 | **3** | `phase-3-powerbi-training` | 3 | Education | Power BI + DAX | Star-schema BI dashboard | 6-8 | **M3** |
 | **4** | `phase-4-portfolio` | **5** | Portfolio presentation | HTML, PDF, CV, LinkedIn | Presentation pack and interview narrative | 12 | **M5** |
 | **5** | `phase-5-financial-modelling` | **4** | Professional services | SQL + Excel + Power BI + Python | FP&A model, 2026 forecast and board memo | 9-11 | **M4** |
+| **6–16** | `phase-6-real-estate` … `phase-16-government` | 6–16 | 11 industries | SQL + Python + Excel | 11 × 48-step SQL audits, HTML reports and dashboards | Extension | **M6–M16** |
 
 **Why the numbering and timing differ**
 
@@ -83,8 +90,9 @@ Read the table by **build order**, not by phase number. Phase numbers are stable
 - **Phase 3:** 2,500 clean enrolments; 54.8% completion; 74.6% fee collection.
 - **Phase 5:** ₦2.663bn 2025 revenue; 32.30% gross margin; ₦385.3m EBITDA; 138 valid contracts.
 - **Phase 4:** portfolio hub, case studies, CV bullets, LinkedIn copy and a five-minute demo script.
+- **Phases 6–16:** eleven 48-step cross-industry SQL audits — Real Estate `$182.12m` revenue, Finance `−$5.12m` net income, Oil & Gas `5.51m BOE`, Healthcare `3,500` admissions, Logistics `55.42%` on-time, Telecom `$3.16m` revenue, Education `87.38%` attendance, Agriculture `$14.81m` revenue, Marketing `3.14` ROAS, HR `40.2%` attrition, Government `$10.98bn` budget. All figures are simulated; all phases report 0 DQ issues.
 
-**Why four industries?** Retail proves transactional and relational depth; hospitality proves reporting and pivot craft; education proves dimensional modelling and dashboard design; professional services proves financial modelling, scenario analysis and board communication. Together they show adaptability, not a one-trick tool list.
+**Why sixteen industries?** Phases 1–5 prove transactional SQL, Excel pivot craft, dimensional modelling and dashboard design, financial modelling, scenario analysis and board communication. Phases 6–16 apply the same 48-step audit discipline across eleven more domains to show adaptability, not a one-trick tool list.
 
 ---
 
@@ -177,7 +185,7 @@ portfolio/
     └── README.md
 ```
 
-**External source dependency:** Phase 1 reads the fixed snapshot in `../RetailPro_Project1_Dataset/`, outside this folder. A published copy must either include a checksummed copy of the six source CSVs or document the exact source path. Do not silently replace the snapshot.
+**External source dependency:** Phase 1 reads the fixed snapshot in `../RetailPro_Project1_Dataset/`, outside this folder. It is **not self-contained** until those files are copied in. A published copy must either include the six source CSVs (with checksums) or document exactly how a reviewer can obtain and place them. Do not publish confidential or restricted source data, and do not silently replace the snapshot.
 
 ### 5.3 Naming and scope governance
 
@@ -879,9 +887,29 @@ Every table that mixes scope must carry the label `Revenue (life)` or the period
 
 ---
 
+## 12A. Phases 6–16 — Cross-industry SQL audits {#phases-6-16}
+
+These eleven phases extend the Phase 1 48-step audit standard to synthetic datasets exported from local SQL Server models. Each folder contains `REPORT.html` / `.pdf`, `DASHBOARD.html` / `.xlsx`, SQL scripts, a Python pipeline, result CSVs, charts, `summary.json` and a case-study `README.md`. **Every figure is a simulated result on synthetic data; 0 DQ issues were recorded in each phase; none are deployed.**
+
+| Phase | Folder | Industry | Simulated headline result | Status |
+|---|---|---|---|---|
+| 6 | `phase-6-real-estate` | Real estate | $182.12m revenue, $164.32m gross profit | Completed · Documented · Tested (DQ 0) |
+| 7 | `phase-7-finance` | Finance | $18.65m revenue, −$5.12m net income | Completed · Documented · Tested (DQ 0) |
+| 8 | `phase-8-oil-gas` | Oil, gas & energy | 5.51m BOE, $8.81m downtime cost | Completed · Documented · Tested (DQ 0) |
+| 9 | `phase-9-healthcare` | Healthcare | 3,500 admissions, 111 min avg wait | Completed · Documented · Tested (DQ 0) |
+| 10 | `phase-10-logistics` | Logistics | 12,000 deliveries, 55.42% on-time | Completed · Documented · Tested (DQ 0) |
+| 11 | `phase-11-telecom` | Telecom | $3.16m revenue, 3.28% churn | Completed · Documented · Tested (DQ 0) |
+| 12 | `phase-12-education` | Education | 900 students, 87.38% attendance | Completed · Documented · Tested (DQ 0) |
+| 13 | `phase-13-agriculture` | Agriculture | $14.81m revenue, $13.20m gross profit | Completed · Documented · Tested (DQ 0) |
+| 14 | `phase-14-marketing` | Marketing | $1.08m revenue, 3.14 blended ROAS | Completed · Documented · Tested (DQ 0) |
+| 15 | `phase-15-hr` | HR | 514 active headcount, 40.2% 2-yr attrition | Completed · Documented · Tested (DQ 0) |
+| 16 | `phase-16-government` | Government | $10.98bn budget, 82.7% collection efficiency | Completed · Documented · Tested (DQ 0) |
+
+---
+
 ## 13. Build sequence and milestones {#timeline}
 
-The 12-week plan follows build order. Phase 4 is the final packaging step even though it is numbered fourth.
+This is the original 12-week development plan and project milestones (now completed). It follows build order. Phase 4 is the final packaging step even though it is numbered fourth. Phases 6–16 were added as a cross-industry extension following the same 48-step standard.
 
 | Week | Build focus | Key output | Gate |
 |---|---|---|---|
@@ -897,6 +925,7 @@ The 12-week plan follows build order. Phase 4 is the final packaging step even t
 | 10 | Phase 5 - Excel model and Power BI pack | 16-sheet workbook and star schema | **M4a:** zero Excel errors |
 | 11 | Phase 5 - forecast, reports, QA | Board memo and market report | **M4:** forecast and investment case reconcile |
 | 12 | Phase 4 - GitHub, README, case studies, CV, LinkedIn, demo, final QA | Presentation pack | **M5:** all release gates pass |
+| Extension | Phases 6–16 - 11 × 48-step SQL audits | Reports, dashboards, case-study READMEs | **M6–M16:** DQ 0; synthetic/simulated labels present |
 
 **Milestones**
 
@@ -929,7 +958,7 @@ Legend: **I** = introduced, **A** = applied, **D** = demonstrated at portfolio l
 | Business storytelling | A | A | A | D | D |
 | Documentation | D | D | D | D | D |
 
-Read the matrix as evidence, not a self-rating. Each **D** should have a linked artefact in the phase section.
+Read the matrix as evidence, not a self-rating. Each **D** should have a linked artefact in the phase section. Phases 6–16 extend the same SQL, Python, Excel, visualisation, storytelling and documentation evidence across eleven additional industries.
 
 ---
 
@@ -939,7 +968,7 @@ Read the matrix as evidence, not a self-rating. Each **D** should have a linked 
 |---|---|---|
 | SQL Server unavailable locally | T-SQL scripts cannot be executed | Use SQL Server 2022 Developer or the official container; Python remains the runnable source of truth; mark SQL parity as unverified |
 | Environment drift | Results change without a code change | Use `requirements.txt`; run `pip check`; regenerate a reviewed lock in a clean venv |
-| Phase 1 source snapshot missing | Pipeline cannot rebuild from raw data | Keep the fixed `RetailPro_Project1_Dataset` snapshot with a checksum or publish a checksummed copy |
+| Phase 1 source snapshot missing | Pipeline cannot rebuild from raw data | Keep the fixed `RetailPro_Project1_Dataset` snapshot with a checksum or publish a checksummed copy; document the external dependency if data cannot be published |
 | Desktop application version drift | Excel or Power BI output differs | Record the exact Excel and Power BI builds; validate against `summary.json`; never rely on “latest” |
 | SQL versus Python divergence | Two versions of the truth | Run the parity gate; fail the release on row-count or tolerance mismatch |
 | Cost-outlier rule drift | Cleaning does not match the data dictionary | Code is canonical: `> 4 × ExpectedMonthly`; update the dictionary and audit log |
@@ -1012,6 +1041,8 @@ A deliverable is **done** only when all applicable gates pass. A clean script ru
 - Phase 2: 1,000 bookings; 846 active; 4,573 room nights; 31.32% occupancy; ₦566,635,658 total revenue.
 - Phase 3: 2,500 enrolments; 54.8% completion; 80.13% attendance; 86.66% pass rate; 74.6% collection.
 - Phase 5: 980 invoices; 138 valid contracts; ₦2,663,148,406 TTM revenue; 32.3045% gross margin; ₦385,292,376 EBITDA; ₦349,131,974 closing cash; 17 low-margin contracts.
+- Phases 6–16: 0 DQ issues per phase; every simulated headline figure traces to that phase's `summary.json`.
+  - **Scope clarification:** `0 DQ issues` refers to the narrow `dq_issues` fields in `summary.json` (e.g. Phase 7 counts Step 45 orphans + Step 46 negative amounts only). Expanded Python DQ checks (`293` checks in `outputs/dq_audit_log_consolidated.csv`: `288` PASS, `0` FAIL, `5` WARN, `0` SKIP) and pytest tests (`tests/`) now supplement this evidence. Phase 7 AR/AP subledger-vs-GL variances remain non-zero and are logged as `WARN` (see root `README.md` DQ scope note). Table labels `Tested (DQ 0)` denote data-quality evidence, not comprehensive unit-test coverage.
 - Every headline number in prose matches a value in a phase `summary.json`.
 
 ### 17.4 Spreadsheet and semantic-model gates
@@ -1029,6 +1060,7 @@ A deliverable is **done** only when all applicable gates pass. A clean script ru
 - Light and dark contrast pass; charts are legible with labelled axes and units.
 - PDF page count is stable; no navigation chrome appears in the PDF.
 - No placeholder names, secrets, private URLs or original-data mutations remain.
+- Every case study carries a synthetic-data disclaimer, labels financial figures as simulated results, states completion status and distinguishes reproducible work from what requires Power BI Desktop.
 
 ### 17.6 Release commands
 
@@ -1036,7 +1068,7 @@ Run these from `portfolio/`:
 
 ```powershell
 python -m pip check
-python -m compileall -q phase-1-sql-retail phase-2-excel-hospitality phase-3-powerbi-training phase-5-financial-modelling
+python -m compileall -q phase-1-sql-retail phase-2-excel-hospitality phase-3-powerbi-training phase-5-financial-modelling phase-6-real-estate phase-7-finance phase-8-oil-gas phase-9-healthcare phase-10-logistics phase-11-telecom phase-12-education phase-13-agriculture phase-14-marketing phase-15-hr phase-16-government
 python phase-1-sql-retail/analysis/retailpro_pipeline.py
 python phase-1-sql-retail/analysis/build_dashboard.py
 python phase-1-sql-retail/analysis/build_report.py

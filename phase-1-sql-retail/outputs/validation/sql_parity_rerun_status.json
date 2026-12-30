@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "server": "localhost",
+  "database": "RetailProAnalytics",
+  "reason": "Executed 48 SQL batches; failures=0",
+  "note": "Existing outputs/validation/sql_python_parity.csv was not overwritten."
+}

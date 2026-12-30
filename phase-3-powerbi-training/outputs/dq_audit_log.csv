@@ -1,0 +1,9 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P3-DQ-001,Phase 3,StudentID_unique,DimStudents PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-002,Phase 3,CourseID_unique,DimCourses PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-003,Phase 3,InstructorID_unique,DimInstructors PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-004,Phase 3,EnrollmentID_unique,FactEnrollments PK unique,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-005,Phase 3,enrollment_student_fk,Enrollment StudentID exists,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-006,Phase 3,enrollment_course_fk,Enrollment CourseID exists,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-007,Phase 3,enrollment_instructor_fk,Enrollment InstructorID exists,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:02:42+00:00
+P3-DQ-008,Phase 3,fee_paid_non_negative,FeePaid non-negative,0 negative values,negative_values=0 (columns=['FeePaid']),0,PASS,2026-12-30T03:02:42+00:00

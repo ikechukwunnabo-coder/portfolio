@@ -1,0 +1,22 @@
+check_id,project_phase,check_name,check_description,expected_result,actual_result,violation_count,status,execution_timestamp
+P16-DQ-002,Phase 16,DateKey_unique,DateKey unique in DimDate.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-003,Phase 16,DepartmentID_unique,DepartmentID unique in DimDepartment.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-004,Phase 16,RegionID_unique,RegionID unique in DimRegion.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-005,Phase 16,SourceID_unique,SourceID unique in DimRevenueSource.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-006,Phase 16,ServiceID_unique,ServiceID unique in DimService.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-007,Phase 16,BudgetID_unique,BudgetID unique in FactBudget.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-008,Phase 16,ExpenditureID_unique,ExpenditureID unique in FactExpenditure.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-009,Phase 16,RevenueID_unique,RevenueID unique in FactRevenueCollection.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-010,Phase 16,ServiceDeliveryID_unique,ServiceDeliveryID unique in FactServiceDelivery.csv,0 duplicates,duplicates=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-011,Phase 16,fk_factbudget.csv_departmentid,FactBudget.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-012,Phase 16,fk_factexpenditure.csv_departmentid,FactExpenditure.csv.DepartmentID -> DimDepartment.csv.DepartmentID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-013,Phase 16,fk_factexpenditure.csv_regionid,FactExpenditure.csv.RegionID -> DimRegion.csv.RegionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-014,Phase 16,fk_factrevenuecollection.csv_regionid,FactRevenueCollection.csv.RegionID -> DimRegion.csv.RegionID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-015,Phase 16,fk_factrevenuecollection.csv_sourceid,FactRevenueCollection.csv.SourceID -> DimRevenueSource.csv.SourceID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-016,Phase 16,fk_factservicedelivery.csv_serviceid,FactServiceDelivery.csv.ServiceID -> DimService.csv.ServiceID,0 orphan keys,orphans=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-017,Phase 16,nonnull_factbudget.csv,Required non-null columns in FactBudget.csv,0 null cells,null_cells=0,0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-018,Phase 16,nonneg_factbudget.csv,Non-negative values in FactBudget.csv,0 negative values,"negative_values=0 (columns=['OriginalBudgetUsd', 'RevisedBudgetUsd'])",0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-019,Phase 16,nonneg_factexpenditure.csv,Non-negative values in FactExpenditure.csv,0 negative values,negative_values=0 (columns=['AmountUsd']),0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-020,Phase 16,nonneg_factrevenuecollection.csv,Non-negative values in FactRevenueCollection.csv,0 negative values,"negative_values=0 (columns=['AssessedUsd', 'CollectedUsd'])",0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-021,Phase 16,dates_dimdate.csv,Dates parseable in DimDate.csv,0 unparseable non-empty dates,unparseable=0 (columns=['FullDate']),0,PASS,2026-12-30T03:03:11+00:00
+P16-DQ-022,Phase 16,pipeline_dq_issues_zero,Pipeline summary.dq_issues equals 0 (cross-check),0,0,0,PASS,2026-12-30T03:03:11+00:00

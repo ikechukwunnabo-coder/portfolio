@@ -1,0 +1,5 @@
+ContractSK,ContractID,ScopeTier,MonthlyFeeNgn,SLA_Tier,ValidFrom,ValidTo,IsCurrent,ChangeReason
+1,C-SCD2-001,Standard,1200000,Standard,2025-01-01,2025-05-31,False,Initial contract scope
+2,C-SCD2-002,Basic,800000,Standard,2025-01-01,9999-12-31,True,Initial contract scope
+3,C-SCD2-001,Premium,1650000,Priority,2025-06-01,2025-10-31,False,Client upgraded scope and SLA
+4,C-SCD2-001,Enterprise,2400000,Enterprise,2025-11-01,9999-12-31,True,Client expanded analytics scope

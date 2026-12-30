@@ -15,8 +15,8 @@ PHASE = ROOT / "phase-1-sql-retail"
 RESULTS = PHASE / "outputs" / "results"
 SQL_PARITY = PHASE / "outputs" / "sql_parity"
 VALIDATION = PHASE / "outputs" / "validation"
-SERVER = os.environ.get("SQLSERVER", "SOLUTION")
-DATABASE = "RetailProAnalytics"
+SERVER = os.environ.get("SQLSERVER", "localhost")
+DATABASE = os.environ.get("SQLSERVER_DATABASE", "RetailProAnalytics")
 TOLERANCE = 0.0100001
 
 
@@ -35,7 +35,7 @@ def find_sqlcmd() -> str:
     raise FileNotFoundError("sqlcmd not found; set the SQLCMD environment variable")
 
 
-SQLCMD = find_sqlcmd()
+SQLCMD = ""
 
 
 def split_batches(path: Path) -> list[str]:
@@ -175,12 +175,41 @@ def compare(
     return detail
 
 
+def write_rerun_status(status: str, reason: str) -> None:
+    VALIDATION.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "status": status,
+        "server": SERVER,
+        "database": DATABASE,
+        "reason": reason,
+        "note": "Existing outputs/validation/sql_python_parity.csv was not overwritten.",
+    }
+    import json
+    (VALIDATION / "sql_parity_rerun_status.json").write_text(
+        json.dumps(payload, indent=2), encoding="utf-8"
+    )
+
+
 def main() -> int:
+    global SQLCMD
     SQL_PARITY.mkdir(parents=True, exist_ok=True)
     VALIDATION.mkdir(parents=True, exist_ok=True)
+    try:
+        SQLCMD = find_sqlcmd()
+    except FileNotFoundError as exc:
+        write_rerun_status("UNVERIFIED", str(exc))
+        print(f"SKIPPED / UNVERIFIED: {exc}. Install SQL Server client tools or set SQLCMD.")
+        return 3
+    if not Path(SQLCMD).is_file():
+        reason = f"sqlcmd executable not found at {SQLCMD}; set SQLCMD or ensure sqlcmd is on PATH"
+        write_rerun_status("UNVERIFIED", reason)
+        print(f"SKIPPED / UNVERIFIED: {reason}")
+        return 3
+
     steps = collect_steps()
     records: list[list[object]] = []
     python_files = {path.stem.split("_")[0]: path for path in RESULTS.glob("q*.csv")}
+    sql_ok_count = 0
 
     for step in sorted(steps):
         key = f"q{step:02d}"
@@ -194,11 +223,17 @@ def main() -> int:
             python_rows = list(reader)
             columns = list(reader.fieldnames or [])
 
-        parsed = run_batch(steps[step])
+        try:
+            parsed = run_batch(steps[step])
+        except FileNotFoundError as exc:
+            write_rerun_status("UNVERIFIED", f"sqlcmd could not be launched: {exc}")
+            print(f"SKIPPED / UNVERIFIED: sqlcmd could not be launched ({exc})")
+            return 3
         if isinstance(parsed, str):
             records.append([step, python_file.stem, len(python_rows), 0, "SQL_ERROR", parsed[:300]])
             continue
 
+        sql_ok_count += 1
         header, sql_rows = parsed
         with (SQL_PARITY / f"{python_file.stem}.csv").open(
             "w", encoding="utf-8", newline=""
@@ -214,6 +249,15 @@ def main() -> int:
             [step, python_file.stem, len(python_rows), len(sql_rows), status, "; ".join(detail)]
         )
 
+    if steps and sql_ok_count == 0:
+        sample_err = next((r[5] for r in records if r[4] == "SQL_ERROR"), "SQL Server unavailable")
+        write_rerun_status(
+            "UNVERIFIED",
+            f"SQL Server batches could not execute on server='{SERVER}' db='{DATABASE}': {sample_err}",
+        )
+        print(f"SKIPPED / UNVERIFIED: SQL Server unavailable ({sample_err}). Existing parity CSV preserved.")
+        return 3
+
     with (VALIDATION / "sql_python_parity.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:
@@ -224,6 +268,7 @@ def main() -> int:
     for record in records:
         print(record)
     failures = sum(1 for record in records if record[4] != "PASS")
+    write_rerun_status("PASS" if failures == 0 else "FAIL", f"Executed {sql_ok_count} SQL batches; failures={failures}")
     print(f"FAILS: {failures}")
     return 1 if failures else 0
 
